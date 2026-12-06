@@ -78,6 +78,14 @@ This creates staff users and six sample vendors, one in each workflow state:
 | Vendor (clarification) | tenders@sungrid.example | Vendor2026pass |
 | Vendor (approved) | bids@gulfpiping.example | Vendor2026pass |
 
+### Browser-only demo
+
+```bash
+node scripts/build-demo.js    # writes dist/promergon-demo.html
+```
+
+This builds a single HTML file that runs the whole app in the browser, with sample data and a "View as" switch for each role. It needs no server and is meant for previews. The business rules in `server/lib` are bundled into it unchanged, and `scripts/demo/demo-api.js` stands in for the server routes. Downloads are turned off in the demo.
+
 ### Tests
 
 ```bash
