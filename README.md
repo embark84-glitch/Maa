@@ -49,6 +49,16 @@ DRAFT ──submit──► SUBMITTED ──► UNDER_REVIEW ──► APPROVED 
 
 On approval, the system assigns a vendor code (e.g. `PRM-SUB-00012`, `PRM-SUP-…`, `PRM-MFR-…`, `PRM-SRV-…`) and sets requalification due **3 years** later.
 
+## English and Arabic
+
+The interface is bilingual. Use the **العربية / English** button in the top bar, on the sign-in page, or under **Account → Language**. The choice is remembered per browser; first-time visitors with an Arabic browser get Arabic.
+
+- In Arabic, the layout switches to right-to-left. Dates use the Gregorian calendar with Western digits, so they match documents and certificates.
+- Company names, emails, vendor codes and certificate numbers keep their own text direction.
+- Everything users type (company details, notes, comments) is stored and shown in the language it was typed in. The CSV export is in English.
+- All translations are in `public/i18n.js`. English text is the key, and reference data (categories, documents, statuses, roles) is translated by code. Server messages are translated in the browser, so the API stays English.
+- `test/i18n.test.js` fails if a new interface string, catalog entry or server message is added without an Arabic translation.
+
 ## Running it
 
 Requires **Node.js 22.5+**. It uses Node's built-in SQLite, so no database server is needed.
@@ -118,7 +128,7 @@ server/
   lib/profile.js      profile normalisation, submission validation, prequalification scoring
   routes/vendor.js    vendor portal API
   routes/staff.js     back-office API (dashboard, review, AVL, users)
-public/               single-page front-end (no build step)
+public/               single-page front-end (no build step); i18n.js holds the Arabic translations
 scripts/seed-demo.js  demo data
 test/                 API and unit tests (node:test)
 ```
@@ -142,4 +152,3 @@ Business rules live in `server/lib/catalog.js`: categories, which documents are 
 - SSO (Azure AD) for PROMERGON staff
 - Integration with ERP vendor master data (SAP / Oracle)
 - Vendor performance ratings after each purchase order or subcontract
-- Arabic / bilingual interface

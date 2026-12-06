@@ -46,20 +46,27 @@ const demoCss = `
 `;
 
 const demoBar = `<div id="demo-bar" role="region" aria-label="Demo controls">
-  <span class="grow"><strong>Demo version.</strong> Runs in your browser with sample data; nothing is sent anywhere.</span>
-  <label for="demo-user">View as <select id="demo-user"></select></label>
+  <span class="grow"><strong id="demo-t1">Demo version.</strong> <span id="demo-t2">Runs in your browser with sample data; nothing is sent anywhere.</span></span>
+  <label for="demo-user"><span id="demo-t3">View as</span> <select id="demo-user"></select></label>
   <button type="button" id="demo-reset">Reset sample data</button>
 </div>`;
 
 const demoUi = `(function () {
   const sel = document.getElementById('demo-user');
-  const roleName = (u) => u.role === 'VENDOR' ? 'Vendor' : ({ ADMIN: 'Administrator', PROCUREMENT_MANAGER: 'Procurement manager', PROCUREMENT_OFFICER: 'Procurement officer', EVALUATOR: 'Evaluator' })[u.role];
+  const roleName = (u) => u.role === 'VENDOR' ? t('Vendor') : ((state.meta && state.meta.roles && state.meta.roles[u.role]) || u.role);
+  function labels() {
+    document.getElementById('demo-bar').setAttribute('aria-label', t('Demo version.'));
+    document.getElementById('demo-t1').textContent = t('Demo version.');
+    document.getElementById('demo-t2').textContent = t('Runs in your browser with sample data; nothing is sent anywhere.');
+    document.getElementById('demo-t3').textContent = t('View as');
+    document.getElementById('demo-reset').textContent = t('Reset sample data');
+  }
   async function fill() {
     const me = (await api('GET', '/api/auth/me')).user;
     const users = window.__prmDemo.users();
     const opt = (u) => '<option value="' + u.id + '">' + esc(roleName(u) + ' – ' + (u.role === 'VENDOR' ? u.email.split('@')[1].split('.')[0] : u.name)) + '</option>';
-    sel.innerHTML = '<option value="">— signed out —</option><optgroup label="PROMERGON staff">' + users.filter((u) => u.role !== 'VENDOR').map(opt).join('') +
-      '</optgroup><optgroup label="Vendors">' + users.filter((u) => u.role === 'VENDOR').map(opt).join('') + '</optgroup>';
+    sel.innerHTML = '<option value="">' + esc(t('— signed out —')) + '</option><optgroup label="' + esc(t('PROMERGON staff')) + '">' + users.filter((u) => u.role !== 'VENDOR').map(opt).join('') +
+      '</optgroup><optgroup label="' + esc(t('Vendors')) + '">' + users.filter((u) => u.role === 'VENDOR').map(opt).join('') + '</optgroup>';
     sel.value = me ? String(me.id) : '';
   }
   async function switchTo(uid) {
@@ -73,7 +80,7 @@ const demoUi = `(function () {
     window.__prmDemo.reset();
     await fill();
     switchTo(null);
-    toast('Sample data restored');
+    toast(t('Sample data restored'));
   });
   window.addEventListener('hashchange', fill);
   document.addEventListener('submit', () => setTimeout(fill, 300));
@@ -83,8 +90,10 @@ const demoUi = `(function () {
     const a = ev.target.closest('a[href^="/api/"]');
     if (!a) return;
     ev.preventDefault();
-    toast(a.href.includes('.csv') ? 'CSV export works in the installed app; it is switched off in this demo.' : 'File downloads work in the installed app; they are switched off in this demo.');
+    toast(a.href.includes('.csv') ? t('CSV export works in the installed app; it is switched off in this demo.') : t('File downloads work in the installed app; they are switched off in this demo.'));
   }, true);
+  window.addEventListener('langchange', () => setTimeout(() => { labels(); fill(); }, 0));
+  labels();
   fill();
 })();`;
 
@@ -103,6 +112,9 @@ ${esc(bundle)}
 </script>
 <script>
 ${esc(read('scripts/demo/demo-api.js'))}
+</script>
+<script>
+${esc(read('public/i18n.js'))}
 </script>
 <script>
 ${esc(appJs)}
