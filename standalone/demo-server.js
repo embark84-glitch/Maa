@@ -331,7 +331,9 @@ const TERMINAL = "('delivered', 'rejected', 'cancelled')";
 if (!SHARED) window.maaDemo = {
   password: DEMO_PASSWORD,
   accounts: [
+    { email: 'customer@maa.test', label: 'Customer' },
     { email: 'pharmacy@maa.test', label: 'Pharmacy' },
+    { email: 'pharmacy2@maa.test', label: 'Al Hayat (pharmacy)' },
     { email: 'supplier@maa.test', label: 'Al Wadi (supplier)' },
     { email: 'supplier2@maa.test', label: 'Sahara (supplier)' },
     { email: 'driver@maa.test', label: 'Driver' },

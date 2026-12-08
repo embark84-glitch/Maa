@@ -31,10 +31,11 @@
     active: ['active', 'listed', 'for sale', 'معروض', 'نشط', 'متاح للبيع'],
     barcode: ['barcode', 'gtin', 'ean', 'upc', 'الباركود', 'باركود', 'رمز الباركود'],
     image_url: ['image', 'image url', 'photo', 'picture', 'الصورة', 'رابط الصورة', 'صورة'],
+    rx_required: ['rx', 'prescription', 'prescription only', 'وصفة', 'وصفة طبية', 'يحتاج وصفة'],
   };
   const REQUIRED = ['sku', 'name', 'price'];
-  const TEMPLATE_HEADERS = ['رمز المنتج', 'الاسم التجاري', 'الاسم العلمي', 'الفئة', 'الشكل الدوائي', 'التركيز', 'حجم العبوة', 'السعر', 'الكمية المتوفرة', 'الحد الأدنى للطلب', 'تبريد', 'الباركود', 'رابط الصورة'];
-  const TEMPLATE_EXAMPLE = ['NP-PAN-500', 'Panadol', 'Paracetamol', 'مسكنات', 'أقراص', '500 mg', 'علبة 24', '4.50', '1200', '10', 'لا', '6221234567890', 'https://example.com/panadol.jpg'];
+  const TEMPLATE_HEADERS = ['رمز المنتج', 'الاسم التجاري', 'الاسم العلمي', 'الفئة', 'الشكل الدوائي', 'التركيز', 'حجم العبوة', 'السعر', 'الكمية المتوفرة', 'الحد الأدنى للطلب', 'تبريد', 'وصفة طبية', 'الباركود', 'رابط الصورة'];
+  const TEMPLATE_EXAMPLE = ['NP-PAN-500', 'Panadol', 'Paracetamol', 'مسكنات', 'أقراص', '500 mg', 'علبة 24', '4.50', '1200', '10', 'لا', 'لا', '6221234567890', 'https://example.com/panadol.jpg'];
 
   const norm = (s) => String(s).trim().toLowerCase().replace(/[\s_\-./()]+/g, ' ').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').trim();
   const LOOKUP = {};
@@ -145,6 +146,11 @@
         if (!/^https:\/\/\S+$/i.test(u) || u.length > 500) return fail('bad_image_url', 'image_url', 'Image link must start with https://');
         p.image_url = u;
       }
+      if ('rx_required' in r) {
+        const b = parseBool(r.rx_required, false);
+        if (b === null) return fail('bad_yes_no', 'rx_required', 'Prescription must be yes or no');
+        p.rx_required = b;
+      }
       if ('active' in r) {
         const b = parseBool(r.active, true);
         if (b === null) return fail('bad_yes_no', 'active', 'Listed must be yes or no');
@@ -160,7 +166,7 @@
     return { products, errors, unknownColumns: [...unknown] };
   }
 
-  const FIELDS = ['name', 'generic_name', 'category', 'form', 'strength', 'pack_size', 'price', 'stock', 'min_order_qty', 'cold_chain', 'active', 'barcode', 'image_url'];
+  const FIELDS = ['name', 'generic_name', 'category', 'form', 'strength', 'pack_size', 'price', 'stock', 'min_order_qty', 'cold_chain', 'active', 'barcode', 'image_url', 'rx_required'];
   const same = (a, b) => (typeof a === 'boolean' || typeof b === 'boolean' ? !!a === !!b : (a ?? null) === (b ?? null));
 
   /**

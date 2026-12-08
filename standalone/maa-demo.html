@@ -2,335 +2,455 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f766e">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#075a52">
   <title>Maa Pharmacy Supply</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
   <style>
+/*
+ * Maa — design system.
+ * Concept: "Maa" is water. Calm, clinical, trustworthy: deep teal for everything you can act on,
+ * cool mist surfaces, and one warm "sun" accent kept for good news (best price, savings).
+ * Layout: an app, not a web page — app bar on top, bottom tab bar on phones, content in cards.
+ */
 :root {
-  --bg: #f5f7f7;
+  /* colour */
+  --bg: #edf3f2;            /* cool mist */
   --surface: #ffffff;
-  --text: #15201f;
-  --muted: #5d6b6a;
-  --line: #dde4e3;
-  --brand: #0f766e;
+  --surface-2: #f5f9f8;
+  --text: #0d1f22;          /* ink */
+  --muted: #5b6f71;
+  --line: #dbe5e3;
+  --brand: #0b7a6f;         /* deep teal: actions */
+  --brand-strong: #075a52;
   --brand-ink: #ffffff;
-  --brand-soft: #e2f3f1;
-  --danger: #b42318;
-  --warn: #b54708;
-  --ok: #067647;
-  --pending-bg: #fef0c7; --pending-fg: #93370d;
-  --bad-bg: #fee4e2; --bad-fg: #912018;
-  --good-bg: #dcfae6; --good-fg: #085d3a;
-  --cold-bg: #e0f2fe; --cold-fg: #075985;
-  --toast-bg: #15201f; --toast-fg: #ffffff;
-  --ph-l: 90%; --ph-t: 28%; --overlay: rgb(10 20 19 / .45);
-  --radius: 10px;
-  font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+  --brand-soft: #dcf0ec;
+  --sun: #ffb648;           /* good news only */
+  --sun-ink: #4a2c00;
+  --sun-soft: #fff1d9;
+  --danger: #b4302a;
+  --warn: #a85500;
+  --ok: #0f7b45;
+  --pending-bg: #fff0d6; --pending-fg: #8a4500;
+  --bad-bg: #fde5e2; --bad-fg: #9b211b;
+  --good-bg: #dbf6e6; --good-fg: #0b5e33;
+  --cold-bg: #e0f0fd; --cold-fg: #0b5389;
+  --rx-bg: #ece8ff; --rx-fg: #4a33a8;
+  --toast-bg: #0d1f22; --toast-fg: #ffffff;
+  --ph-l: 90%; --ph-t: 28%;
+  --overlay: rgb(8 20 19 / .45);
+  --hero-a: #075a52; --hero-b: #0e8f81;
+  --shadow-1: 0 1px 2px rgb(13 31 34 / .06);
+  --shadow-2: 0 10px 30px rgb(13 31 34 / .08);
+  /* type */
+  --font-display: "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* shape */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  font-family: var(--font-body);
 }
-:lang(ar) body { line-height: 1.6; }
-bdi[dir="ltr"] { unicode-bidi: isolate; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f1514; --surface: #172120; --text: #e6eeed; --muted: #95a6a4; --line: #2a3735;
-    --brand: #2bb3a6; --brand-ink: #062522; --brand-soft: #173a37; --danger: #f97066; --warn: #fdb022; --ok: #47cd89;
-    --pending-bg: #4a2a0a; --pending-fg: #fec84b; --bad-bg: #55160c; --bad-fg: #fda29b;
-    --good-bg: #053321; --good-fg: #75e0a7; --cold-bg: #0b2a3d; --cold-fg: #7cd4fd;
-    --toast-bg: #e6eeed; --toast-fg: #0f1514;
-    --ph-l: 24%; --ph-t: 82%; --overlay: rgb(0 0 0 / .6);
+    --bg: #071110; --surface: #0f1b1a; --surface-2: #142322; --text: #e4efed; --muted: #93a8a5; --line: #213230;
+    --brand: #36c4b2; --brand-strong: #5fd8c8; --brand-ink: #032420; --brand-soft: #113a35;
+    --sun: #ffc163; --sun-ink: #3d2400; --sun-soft: #3a2a10;
+    --danger: #ff8a7d; --warn: #ffb35c; --ok: #5ad89a;
+    --pending-bg: #3d2a0c; --pending-fg: #ffcf87; --bad-bg: #4a1714; --bad-fg: #ffaaa0;
+    --good-bg: #0b3522; --good-fg: #85e6b0; --cold-bg: #0c2b40; --cold-fg: #8ccdfb; --rx-bg: #241d4d; --rx-fg: #c3b6ff;
+    --toast-bg: #e4efed; --toast-fg: #071110; --ph-l: 22%; --ph-t: 82%; --overlay: rgb(0 0 0 / .62);
+    --hero-a: #06302c; --hero-b: #0b5a51;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / .4); --shadow-2: 0 10px 30px rgb(0 0 0 / .35);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-    --bg: #0f1514; --surface: #172120; --text: #e6eeed; --muted: #95a6a4; --line: #2a3735;
-  --brand: #2bb3a6; --brand-ink: #062522; --brand-soft: #173a37; --danger: #f97066; --warn: #fdb022; --ok: #47cd89;
-  --pending-bg: #4a2a0a; --pending-fg: #fec84b; --bad-bg: #55160c; --bad-fg: #fda29b;
-  --good-bg: #053321; --good-fg: #75e0a7; --cold-bg: #0b2a3d; --cold-fg: #7cd4fd;
-  --toast-bg: #e6eeed; --toast-fg: #0f1514;
-  --ph-l: 24%; --ph-t: 82%; --overlay: rgb(0 0 0 / .6);
+  --bg: #071110; --surface: #0f1b1a; --surface-2: #142322; --text: #e4efed; --muted: #93a8a5; --line: #213230;
+  --brand: #36c4b2; --brand-strong: #5fd8c8; --brand-ink: #032420; --brand-soft: #113a35;
+  --sun: #ffc163; --sun-ink: #3d2400; --sun-soft: #3a2a10;
+  --danger: #ff8a7d; --warn: #ffb35c; --ok: #5ad89a;
+  --pending-bg: #3d2a0c; --pending-fg: #ffcf87; --bad-bg: #4a1714; --bad-fg: #ffaaa0;
+  --good-bg: #0b3522; --good-fg: #85e6b0; --cold-bg: #0c2b40; --cold-fg: #8ccdfb; --rx-bg: #241d4d; --rx-fg: #c3b6ff;
+  --toast-bg: #e4efed; --toast-fg: #071110; --ph-l: 22%; --ph-t: 82%; --overlay: rgb(0 0 0 / .62);
+  --hero-a: #06302c; --hero-b: #0b5a51;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .4); --shadow-2: 0 10px 30px rgb(0 0 0 / .35);
   color-scheme: dark;
 }
+
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.45; }
-a { color: var(--brand); }
-h1 { font-size: 1.35rem; margin: 0 0 1rem; }
-h2 { font-size: 1.05rem; margin: 0 0 .75rem; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 var(--font-body); }
+:lang(ar) body { line-height: 1.65; }
+a { color: var(--brand); text-underline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem); font-weight: 700; margin: 0 0 .9rem; }
+h2 { font-size: 1.06rem; font-weight: 600; margin: 0 0 .6rem; }
+h3 { font-size: .98rem; font-weight: 600; margin: 0; }
 .muted { color: var(--muted); }
-.small { font-size: .85rem; }
+.small { font-size: .86rem; }
+.err { color: var(--danger); }
+.warn-text { color: var(--warn); }
+.pre { white-space: pre-line; }
+bdi[dir="ltr"] { unicode-bidi: isolate; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--brand); }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 55%, transparent); outline-offset: 2px; }
+.price, .tile strong, .kv dd, td { font-variant-numeric: tabular-nums; }
 
+/* ---------- app bar ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
 .topbar {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
-  padding-block: .6rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: var(--surface); border-bottom: 1px solid var(--line);
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; align-items: center; gap: 1rem;
+  padding-block: .55rem; padding-left: var(--gutter-l); padding-right: var(--gutter-r);
+  background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--line);
 }
-.brand { display: flex; align-items: center; gap: .4rem; font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--brand); }
-.nav { display: flex; gap: .25rem; flex: 1; flex-wrap: wrap; }
-.nav a { padding: .4rem .7rem; border-radius: 8px; text-decoration: none; color: var(--muted); font-weight: 500; }
+.brand { display: flex; align-items: center; gap: .45rem; text-decoration: none; color: var(--text); font: 800 1.25rem/1 var(--font-display); letter-spacing: -.02em; }
+.brand .mark { width: 30px; height: 30px; flex: none; }
+.brand .sub { font: 500 .72rem/1 var(--font-body); color: var(--muted); letter-spacing: 0; padding: .2rem .45rem; border: 1px solid var(--line); border-radius: 99px; }
+.nav { display: flex; gap: .2rem; flex: 1; flex-wrap: wrap; }
+.nav a { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .75rem; border-radius: 99px; text-decoration: none; color: var(--muted); font-weight: 500; }
+.nav a svg { opacity: .8; }
+.nav a:hover { color: var(--text); background: var(--surface-2); }
 .nav a.active { background: var(--brand-soft); color: var(--brand); }
-.who { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
+.who { display: flex; align-items: center; gap: .6rem; font-size: .9rem; margin-inline-start: auto; }
+.cart-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); text-decoration: none; }
+.cart-btn .count { position: absolute; top: -4px; inset-inline-end: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; background: var(--sun); color: var(--sun-ink); font: 700 .72rem/20px var(--font-body); text-align: center; }
 
-.view { max-width: 1100px; margin: 0 auto; padding-block: 1.25rem 4rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; }
-.stack > * + * { margin-top: .75rem; }
-.row { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+/* bottom tab bar (phones) */
+.tabbar { display: none; }
+@media (max-width: 760px) {
+  .nav { display: none; }
+  .who .name { display: none; }
+  .tabbar:not(:empty) {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: fixed; z-index: 25; inset: auto 0 0 0;
+    background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: saturate(1.4) blur(14px);
+    border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);
+  }
+  .tabbar a { display: grid; justify-items: center; gap: 2px; padding: .5rem .25rem .45rem; color: var(--muted); text-decoration: none; font-size: .7rem; font-weight: 600; }
+  .tabbar a.active { color: var(--brand); }
+  .tabbar a.active svg { transform: translateY(-1px); }
+  body.has-tabbar .view { padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); }
+  body.has-tabbar .cartbar, body.has-tabbar .sticky-cta { bottom: calc(58px + env(safe-area-inset-bottom, 0px)); }
+}
+
+.view { max-width: 1120px; margin: 0 auto; padding-block: 1.25rem 4rem; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+
+/* ---------- surfaces ---------- */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; box-shadow: var(--shadow-1); }
+.stack { display: grid; gap: .8rem; align-content: start; }
+.row { display: flex; gap: .65rem; align-items: center; flex-wrap: wrap; }
 .spread { justify-content: space-between; }
-.grid { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.grid { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.empty { text-align: center; padding: 2.2rem 1rem; color: var(--muted); }
+.callout { border-inline-start: 4px solid var(--brand); background: var(--brand-soft); padding: .8rem 1rem; border-radius: var(--radius-sm); }
+.plain { list-style: none; padding: 0; margin: .25rem 0 0; display: grid; gap: .2rem; }
+.auth { max-width: 480px; margin: 1.5rem auto; }
 
+/* ---------- controls ---------- */
 button, .btn {
-  font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--text);
-  padding: .5rem .9rem; border-radius: 8px; font-weight: 500;
+  font: inherit; font-weight: 600; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  padding: .55rem 1rem; border-radius: 12px; transition: background .15s, border-color .15s, transform .05s; text-decoration: none;
 }
-button.primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+button:hover, .btn:hover { border-color: color-mix(in srgb, var(--brand) 40%, var(--line)); }
+button:active, .btn:active { transform: translateY(1px); }
+button.primary, .btn.primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); box-shadow: 0 6px 16px color-mix(in srgb, var(--brand) 25%, transparent); }
+button.primary:hover, .btn.primary:hover { background: var(--brand-strong); border-color: var(--brand-strong); }
 button.danger { color: var(--danger); }
-button:disabled { opacity: .5; cursor: not-allowed; }
-button.link { border: 0; background: none; color: var(--brand); padding: 0; }
-
+button:disabled, button:disabled:hover { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+button.link { border: 0; background: none; color: var(--brand); padding: 0; font-weight: 600; box-shadow: none; }
+button.big { padding: .8rem 1.2rem; font-size: 1.02rem; width: 100%; border-radius: 14px; }
+.small-btn { padding: .32rem .75rem; font-size: .85rem; }
+a.btn { display: inline-flex; align-items: center; gap: .4rem; }
+label.btn { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; }
 input, select, textarea {
-  font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
-  padding: .5rem .65rem; width: 100%;
+  font: inherit; color: inherit; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
+  padding: .6rem .75rem; width: 100%;
 }
-label { display: block; font-size: .85rem; color: var(--muted); }
-label > input, label > select, label > textarea { margin-top: .25rem; }
-.form-grid { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent); background: var(--surface); }
+label { display: block; font-size: .86rem; color: var(--muted); font-weight: 500; }
+label > input, label > select, label > textarea { margin-top: .3rem; }
+.form-grid { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+.check { display: flex; align-items: flex-start; gap: .55rem; color: inherit; font-size: .95rem; }
+.check input[type=checkbox], .check input[type=radio] { width: 18px; height: 18px; margin-top: .2rem; flex: none; accent-color: var(--brand); }
+input.num { width: 4.6rem; display: inline-block; padding: .35rem .5rem; }
+input.num.wide { width: 6.5rem; }
+.search { margin-bottom: .8rem; font-size: 1rem; padding: .75rem .9rem; border-radius: 14px; background: var(--surface); }
 .qty { width: 5.5rem; }
+details summary { cursor: pointer; padding-block: .25rem; }
+.codeblock { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: .8rem; overflow-x: auto; font: .8rem/1.5 var(--font-mono); text-align: left; }
+code.key { background: var(--surface-2); padding: .35rem .5rem; border-radius: 8px; word-break: break-all; font: .85rem var(--font-mono); }
 
-.product .name { font-weight: 600; }
-.price { font-weight: 700; }
-.tag { display: inline-block; font-size: .75rem; padding: .1rem .45rem; border-radius: 99px; background: var(--brand-soft); color: var(--brand); }
+/* segmented control */
+.seg { display: inline-flex; padding: 3px; gap: 3px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; }
+.seg button { border: 0; background: none; padding: .45rem .9rem; border-radius: 11px; color: var(--muted); }
+.seg button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow-1); }
+
+/* ---------- badges ---------- */
+.tag { display: inline-flex; align-items: center; gap: .25rem; font-size: .74rem; font-weight: 600; padding: .16rem .55rem; border-radius: 99px; background: var(--brand-soft); color: var(--brand); white-space: nowrap; }
 .tag.cold { background: var(--cold-bg); color: var(--cold-fg); }
-
-.status { display: inline-block; font-size: .78rem; font-weight: 600; padding: .15rem .55rem; border-radius: 99px; background: var(--brand-soft); color: var(--brand); white-space: nowrap; }
+.tag.rx { background: var(--rx-bg); color: var(--rx-fg); }
+.tag.sun { background: var(--sun-soft); color: var(--sun-ink); }
+:root[data-theme="dark"] .tag.sun { color: var(--sun); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag.sun { color: var(--sun); } }
+.status { display: inline-block; font-size: .76rem; font-weight: 700; padding: .2rem .6rem; border-radius: 99px; background: var(--brand-soft); color: var(--brand); white-space: nowrap; }
 .status.placed { background: var(--pending-bg); color: var(--pending-fg); }
 .status.rejected, .status.cancelled { background: var(--bad-bg); color: var(--bad-fg); }
 .status.delivered { background: var(--good-bg); color: var(--good-fg); }
+.price { font-weight: 700; font-family: var(--font-display); }
 
+/* ---------- tables, tabs, lists ---------- */
 table { width: 100%; border-collapse: collapse; }
-th, td { text-align: start; padding: .55rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-size: .8rem; color: var(--muted); font-weight: 600; }
+th, td { text-align: start; padding: .6rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .78rem; color: var(--muted); font-weight: 600; }
 .table-wrap { overflow-x: auto; }
-tr.clickable { cursor: pointer; }
-tr.clickable:hover td { background: var(--bg); }
-
-.tabs { display: flex; gap: .25rem; flex-wrap: wrap; margin-bottom: 1rem; }
-.tabs button { border-radius: 99px; }
+.tabs { display: flex; gap: .35rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.tabs button { border-radius: 99px; font-weight: 500; padding: .4rem .9rem; }
 .tabs button.on { background: var(--text); color: var(--surface); border-color: var(--text); }
-
+.chips { display: flex; gap: .4rem; overflow-x: auto; padding-bottom: .5rem; margin-bottom: .5rem; scrollbar-width: none; }
+.chip { flex: none; border-radius: 99px; padding: .35rem .85rem; font-size: .86rem; font-weight: 500; }
+.chip.on { background: var(--text); color: var(--surface); border-color: var(--text); }
 .timeline { list-style: none; padding: 0; margin: 0; }
-.timeline li { position: relative; padding-block: 0 .9rem; padding-inline: 1.4rem 0; }
-.timeline li::before { content: ""; position: absolute; inset-inline-start: .3rem; top: .4rem; width: .55rem; height: .55rem; border-radius: 50%; background: var(--brand); }
-.timeline li::after { content: ""; position: absolute; inset-inline-start: .55rem; top: 1rem; bottom: 0; width: 1px; background: var(--line); }
+.timeline li { position: relative; padding-block: 0 .95rem; padding-inline: 1.45rem 0; }
+.timeline li::before { content: ""; position: absolute; inset-inline-start: .3rem; top: .45rem; width: .6rem; height: .6rem; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+.timeline li::after { content: ""; position: absolute; inset-inline-start: .58rem; top: 1.1rem; bottom: 0; width: 1px; background: var(--line); }
 .timeline li:last-child::after { display: none; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1rem; margin: 0; font-size: .92rem; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; text-align: end; }
+.tiles { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: .7rem .85rem; display: grid; gap: .1rem; }
+.tile span { font-size: .78rem; color: var(--muted); }
+.tile strong { font: 700 clamp(1.05rem, 4.5vw, 1.4rem) var(--font-display); overflow-wrap: anywhere; }
+.tile.bad { border-color: var(--danger); }
+.tile.bad strong { color: var(--danger); }
 
-.code { direction: ltr; text-align: start; font-family: ui-monospace, monospace; font-size: 2rem; letter-spacing: .3em; font-weight: 700; color: var(--brand); }
-.callout { border-inline-start: 4px solid var(--brand); background: var(--brand-soft); padding: .75rem 1rem; border-radius: 8px; }
-.banner { background: var(--pending-bg); color: var(--pending-fg); padding: .75rem 1rem; border-radius: 8px; }
-
-.auth { max-width: 460px; margin: 2rem auto; }
-.demo button { font-size: .85rem; }
-.cart-badge { background: var(--brand); color: var(--brand-ink); border-radius: 99px; padding: 0 .45rem; font-size: .75rem; margin-inline-start: .25rem; }
-.empty { text-align: center; padding: 2rem 1rem; color: var(--muted); }
-
+/* ---------- code, toast, sheet ---------- */
+.code { direction: ltr; text-align: start; font: 800 2.1rem/1 var(--font-mono); letter-spacing: .32em; color: var(--brand); }
+.code-inline { font-family: var(--font-mono); font-weight: 700; letter-spacing: .1em; color: var(--brand); }
 .toast {
-  position: fixed; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(150%);
-  background: var(--toast-bg); color: var(--toast-fg); padding: .65rem 1rem; border-radius: 8px;
+  position: fixed; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(150%); z-index: 60;
+  background: var(--toast-bg); color: var(--toast-fg); padding: .7rem 1.1rem; border-radius: 14px; box-shadow: var(--shadow-2);
   max-width: calc(100% - 32px); opacity: 0; visibility: hidden; transition: transform .2s, opacity .2s, visibility .2s;
 }
+body.has-tabbar .toast { bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
 .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
 .toast.error { background: var(--bad-bg); color: var(--bad-fg); border: 1px solid var(--danger); }
+.sheet-back { position: fixed; inset: 0; z-index: 50; background: var(--overlay); display: grid; place-items: end center; }
+.sheet { background: var(--surface); color: var(--text); width: min(640px, 100%); max-height: 92vh; overflow-y: auto;
+  border-radius: 22px 22px 0 0; display: grid; gap: .85rem; padding-block: 1.1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  padding-left: var(--gutter-l); padding-right: var(--gutter-r); box-shadow: var(--shadow-2); }
+.sheet::before { content: ""; justify-self: center; width: 42px; height: 4px; border-radius: 99px; background: var(--line); margin-top: -.3rem; }
+@media (min-width: 700px) { .sheet-back { place-items: center; } .sheet { border-radius: 22px; } .sheet::before { display: none; } }
+.sheet h2 { margin: 0; }
 
-@media (max-width: 640px) {
-  .topbar { gap: .5rem; }
-  .nav { order: 3; flex-basis: 100%; overflow-x: auto; flex-wrap: nowrap; }
-  .who { margin-inline-start: auto; }
-  .who .name { display: none; }
+/* ---------- product imagery ---------- */
+.thumb { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; flex: none; background: var(--surface-2); border: 1px solid var(--line); }
+.thumb.sm { width: 40px; height: 40px; border-radius: 10px; }
+.thumb.lg { width: 96px; height: 96px; border-radius: 16px; }
+.thumb.xl { width: 100%; height: auto; aspect-ratio: 1; border-radius: 20px; }
+.thumb.ph { display: grid; place-items: center; font: 700 .95rem var(--font-display); background: hsl(var(--h) 45% var(--ph-l)); color: hsl(var(--h) 50% var(--ph-t)); border-color: transparent; }
+.thumb.sm.ph { font-size: .75rem; }
+.thumb.xl.ph { font-size: 3rem; }
+.with-thumb { display: flex; align-items: center; gap: .65rem; min-width: 0; }
+
+/* ---------- B2B: ordering flow ---------- */
+.wizard { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+.wizard li { display: flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .9rem; }
+.wizard li + li::before { content: ""; width: 1.25rem; height: 1px; background: var(--line); }
+.wizard a { display: flex; align-items: center; gap: .4rem; color: inherit; text-decoration: none; }
+.wizard .num { width: 1.65rem; height: 1.65rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .8rem; border: 1px solid var(--line); background: var(--surface); }
+.wizard li.current { color: var(--text); font-weight: 600; }
+.wizard li.current .num { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.wizard li.done .num { background: var(--good-bg); color: var(--good-fg); border-color: transparent; }
+.supplier-list { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.supplier-card { display: grid; gap: .5rem; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s, box-shadow .15s; }
+.supplier-card:hover, .supplier-card:focus-visible { border-color: var(--brand); box-shadow: var(--shadow-2); transform: translateY(-1px); }
+.supplier-name { font: 600 1.08rem var(--font-display); }
+.supplier-card .go { color: var(--brand); font-weight: 600; font-size: .9rem; }
+.shop-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: .8rem; }
+.shop-head h1 { margin-bottom: .35rem; }
+.quick-add { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .65rem; }
+.tool { display: flex; align-items: center; justify-content: center; gap: .45rem; padding: .75rem .8rem; font-weight: 600;
+  background: var(--brand-soft); color: var(--brand); border: 1px solid transparent; border-radius: 14px; cursor: pointer; text-align: center; }
+.tool:hover, .tool:focus-visible { border-color: var(--brand); }
+.product-list { display: grid; gap: .55rem; padding-bottom: 6rem; }
+.prow { display: flex; align-items: center; gap: .8rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .75rem .9rem; box-shadow: var(--shadow-1); }
+.prow.in { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+.prow.flash { animation: flash 1.2s ease-out; }
+@keyframes flash { 0% { background: var(--brand-soft); } 100% { background: var(--surface); } }
+.pinfo { flex: 1; min-width: 0; display: grid; gap: .15rem; }
+.pqty { flex: none; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.stepper button { border: 0; border-radius: 0; width: 2.6rem; height: 2.6rem; font-size: 1.25rem; padding: 0; background: var(--brand-soft); color: var(--brand); box-shadow: none; }
+.stepper input { width: 3.4rem; border: 0; border-radius: 0; text-align: center; font-weight: 700; font-size: 1rem; background: var(--surface); padding: .4rem 0; box-shadow: none; }
+.cartbar, .sticky-cta { position: fixed; inset: auto 0 0 0; z-index: 22; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgb(0 0 0 / .08); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.cartbar-inner, .sticky-cta > div { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .7rem; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.cartbar-inner button, .sticky-cta button { padding: .75rem 1.25rem; font-size: 1rem; white-space: nowrap; flex: none; }
+.checkout { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
+.totals { display: grid; gap: .35rem; border-top: 1px solid var(--line); padding-top: .65rem; }
+.totals .grand { font-size: 1.12rem; }
+fieldset.pay-options { border: 1px solid var(--line); margin: 0; min-width: 0; }
+fieldset.pay-options legend { padding: 0; float: left; width: 100%; }
+fieldset.pay-options legend + * { clear: both; }
+.pay-option { display: flex; gap: .7rem; align-items: flex-start; border: 1px solid var(--line); border-radius: 14px; padding: .8rem; cursor: pointer; color: var(--text); font-size: .95rem; }
+.pay-option > span { display: grid; gap: .2rem; }
+.pay-option input { width: 18px; height: 18px; margin-top: .25rem; flex: none; accent-color: var(--brand); }
+.pay-option:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); }
+.pay-option.disabled { opacity: .7; cursor: not-allowed; }
+.order-list { display: grid; gap: .6rem; }
+.order-card { display: grid; gap: .45rem; text-decoration: none; color: inherit; }
+.order-card:hover { border-color: var(--brand); }
+.progress { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(var(--steps, 5), 1fr); gap: .25rem; }
+.progress li { display: grid; justify-items: center; gap: .35rem; font-size: .78rem; color: var(--muted); text-align: center; position: relative; }
+.progress li::after { content: ""; position: absolute; top: .5rem; inset-inline-start: calc(50% + .65rem); width: calc(100% - 1.3rem); height: 3px; border-radius: 3px; background: var(--line); }
+.progress li:last-child::after { display: none; }
+.progress .dot { width: 1.05rem; height: 1.05rem; border-radius: 50%; background: var(--surface); border: 3px solid var(--line); position: relative; z-index: 1; }
+.progress li.done { color: var(--text); }
+.progress li.done .dot { background: var(--brand); border-color: var(--brand); }
+.progress li.done::after { background: var(--brand); }
+.progress li.current { color: var(--brand); font-weight: 700; }
+.progress li.current .dot { border-color: var(--brand); box-shadow: 0 0 0 5px var(--brand-soft); }
+.pay-form { border-top: 1px solid var(--line); padding-top: .8rem; }
+.actions { align-items: center; }
+.import-grid { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; margin-bottom: 1rem; }
+.drop { display: grid; justify-items: center; gap: .3rem; padding: 1.7rem 1rem; border: 2px dashed var(--line); border-radius: 16px; cursor: pointer; text-align: center; color: var(--text); }
+.drop:hover, .drop.over { border-color: var(--brand); background: var(--brand-soft); }
+.opt { border: 1px solid var(--line); border-radius: 14px; padding: .75rem; }
+.opt > span { display: grid; gap: .3rem; }
+.photo-edit { align-items: center; }
+.photo-wrap img { max-height: 190px; max-width: 100%; border-radius: 14px; display: block; margin-inline: auto; }
+.found-list { display: grid; gap: .45rem; }
+.found { display: flex; align-items: center; gap: .6rem; border: 1px solid var(--line); border-radius: 14px; padding: .55rem .65rem; color: var(--text); font-size: .95rem; }
+.found:has(input[type=checkbox]:checked) { border-color: var(--brand); background: var(--brand-soft); }
+.found input[type=checkbox] { width: 18px; height: 18px; flex: none; accent-color: var(--brand); }
+.found .pinfo { display: grid; gap: .1rem; }
+.qty-in { width: 4.6rem; text-align: center; font-weight: 700; flex: none; }
+.scan-wrap { position: relative; border-radius: 16px; overflow: hidden; background: #000; aspect-ratio: 4 / 3; max-width: 100%; }
+.scan-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.scan-line { position: absolute; inset-inline: 10%; top: 50%; height: 2px; background: var(--danger); box-shadow: 0 0 8px var(--danger); }
+
+/* ---------- B2C storefront ---------- */
+.hero {
+  position: relative; overflow: hidden; color: #fff; border-radius: 26px; padding: clamp(1.3rem, 4vw, 2.4rem);
+  background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); box-shadow: var(--shadow-2); margin-bottom: 1.2rem;
 }
+.hero::after { /* water ripples */
+  content: ""; position: absolute; inset: auto -10% -45% auto; width: 70%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, transparent 38%, rgb(255 255 255 / .07) 39%, transparent 41%, transparent 52%, rgb(255 255 255 / .06) 53%, transparent 55%, transparent 66%, rgb(255 255 255 / .05) 67%, transparent 69%);
+}
+.hero h1 { color: #fff; font-size: clamp(1.55rem, 1.1rem + 2.4vw, 2.5rem); font-weight: 800; margin: 0 0 .35rem; max-width: 22ch; }
+.hero p { margin: 0 0 1.1rem; color: rgb(255 255 255 / .82); max-width: 52ch; }
+.hero .searchbox { position: relative; z-index: 1; display: flex; gap: .5rem; max-width: 640px; }
+.searchbox input { background: #fff; color: #0d1f22; border: 0; border-radius: 16px; padding: .95rem 1rem; font-size: 1.02rem; box-shadow: 0 10px 30px rgb(0 0 0 / .18); }
+.searchbox input::placeholder { color: #6b7d7f; }
+.searchbox .camera { flex: none; width: 54px; border: 0; border-radius: 16px; background: rgb(255 255 255 / .16); color: #fff; display: grid; place-items: center; padding: 0; box-shadow: none; }
+.searchbox .camera:hover { background: rgb(255 255 255 / .26); }
+.trust { position: relative; z-index: 1; display: flex; gap: .5rem 1.2rem; flex-wrap: wrap; margin-top: 1rem; font-size: .84rem; color: rgb(255 255 255 / .86); }
+.trust span { display: inline-flex; align-items: center; gap: .35rem; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 1.4rem 0 .7rem; }
+.section-head h2 { margin: 0; font-size: 1.12rem; }
+.cat-grid { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(min(46%, 150px), 1fr)); }
+.cat-tile { display: flex; align-items: center; gap: .65rem; padding: .8rem .9rem; border-radius: 16px; background: var(--surface); border: 1px solid var(--line);
+  text-align: start; font-weight: 600; color: var(--text); box-shadow: var(--shadow-1); }
+.cat-tile .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; background: hsl(var(--h) 60% var(--ph-l)); color: hsl(var(--h) 55% var(--ph-t)); }
+.cat-tile small { display: block; font-weight: 500; color: var(--muted); font-size: .76rem; }
+.h-scroll { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(170px, 210px); gap: .75rem; overflow-x: auto; padding: .2rem .1rem 1rem; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.h-scroll > * { scroll-snap-align: start; }
+.med-card { display: grid; gap: .45rem; align-content: start; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 18px; padding: .7rem; box-shadow: var(--shadow-1); transition: transform .15s, box-shadow .15s, border-color .15s; cursor: pointer; text-align: start; font-weight: 400; }
+.med-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); border-color: color-mix(in srgb, var(--brand) 35%, var(--line)); }
+.med-card .thumb { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 14px; }
+.med-card .thumb.ph { font-size: 1.6rem; }
+.med-card .nm { font: 600 1rem/1.3 var(--font-display); }
+.med-card .from { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; }
+.results { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.result { display: flex; gap: .85rem; align-items: center; text-align: start; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: .75rem; box-shadow: var(--shadow-1); color: inherit; font-weight: 400; }
+.result:hover { border-color: var(--brand); }
+.result .thumb { width: 72px; height: 72px; }
+.result .pinfo { gap: .2rem; }
+.med-hero { display: grid; gap: 1.2rem; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: start; }
+.med-hero h1 { margin: 0 0 .2rem; }
+.best { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .85rem 1rem; border-radius: 16px; background: var(--sun-soft); border: 1px solid color-mix(in srgb, var(--sun) 50%, transparent); }
+.best .price { font-size: 1.45rem; }
+.offer { display: grid; grid-template-columns: 1fr auto; gap: .35rem .8rem; align-items: center; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.offer:last-child { border-bottom: 0; }
+.offer .price { font-size: 1.15rem; }
+.avail { display: inline-flex; align-items: center; gap: .3rem; font-size: .8rem; font-weight: 600; }
+.avail::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.avail.low::before { background: var(--warn); }
+.avail.low { color: var(--warn); }
+.pharm-card { display: grid; grid-template-columns: auto 1fr auto; gap: .8rem; align-items: center; text-decoration: none; color: inherit; }
+.pharm-card .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); }
+.safe-note { display: flex; gap: .6rem; align-items: flex-start; font-size: .86rem; color: var(--muted); background: var(--surface-2); border-radius: 12px; padding: .7rem .8rem; }
+.safe-note svg { flex: none; color: var(--brand); margin-top: .1rem; }
+.track-hero { display: grid; gap: .7rem; text-align: center; justify-items: center; padding: 1.4rem 1rem; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
+.track-hero .ic { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); }
+.track-hero h1 { margin: 0; }
+.codebox { display: grid; gap: .35rem; justify-items: center; padding: .9rem 1.4rem; border-radius: 18px; background: var(--brand-soft); }
+.rx-box { border: 1px dashed color-mix(in srgb, var(--rx-fg) 50%, transparent); background: var(--rx-bg); border-radius: 16px; padding: .9rem; display: grid; gap: .6rem; color: var(--text); }
+.rx-box img { max-height: 220px; max-width: 100%; border-radius: 12px; justify-self: start; }
+.landing { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: 1rem; }
+.landing .card { display: grid; gap: .6rem; align-content: start; }
+.feature { display: flex; gap: .6rem; align-items: flex-start; font-size: .92rem; }
+.feature svg { flex: none; color: var(--brand); margin-top: .15rem; }
 
-/* Demo guide (standalone demo only) */
+/* ---------- demo guide ---------- */
 .guide { background: var(--brand-soft); border-bottom: 1px solid var(--line); }
-.guide-inner { max-width: 1100px; margin: 0 auto; padding-block: .75rem; display: grid; gap: .6rem;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.guide-inner { max-width: 1120px; margin: 0 auto; padding-block: .75rem; display: grid; gap: .6rem; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
 .steps li { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; min-width: 0; }
-.steps .num { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center;
-  font-size: .8rem; font-weight: 700; background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+.steps .num { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; font-size: .8rem; font-weight: 700; background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
 .steps .txt { flex: 1 1 14rem; min-width: 0; }
 .steps li.done { color: var(--muted); }
 .steps li.done .num { background: var(--good-bg); color: var(--good-fg); border-color: transparent; }
 .steps li.current .num { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
 .steps li.current .txt { font-weight: 600; }
-.code-inline { font-family: ui-monospace, monospace; font-weight: 700; letter-spacing: .1em; color: var(--brand); }
-.small-btn { padding: .3rem .7rem; font-size: .85rem; }
-.guide-done { background: var(--good-bg); color: var(--good-fg); padding: .5rem .75rem; border-radius: 8px; }
+.guide-done { background: var(--good-bg); color: var(--good-fg); padding: .5rem .75rem; border-radius: 10px; }
 .switch { display: flex; gap: .4rem; align-items: center; overflow-x: auto; padding-bottom: 2px; }
 .switch > span { flex: none; white-space: nowrap; }
 .switch .chip { flex: none; border-radius: 99px; padding: .3rem .8rem; font-size: .85rem; }
 .switch .chip.on { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
-.hint { outline: 3px solid var(--warn); outline-offset: 3px; animation: hint-pulse 1.4s ease-in-out infinite; }
+.hint { outline: 3px solid var(--sun); outline-offset: 3px; animation: hint-pulse 1.4s ease-in-out infinite; }
 @keyframes hint-pulse { 50% { outline-color: transparent; } }
-@media (prefers-reduced-motion: reduce) { .hint { animation: none; } }
 
-/* ---------- v3: ordering flow, payments, import ---------- */
-a.btn { display: inline-flex; align-items: center; text-decoration: none; color: var(--text); }
-a.btn.primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
-button.big { padding: .75rem 1.2rem; font-size: 1.02rem; width: 100%; }
-.err { color: var(--danger); }
-.warn-text { color: var(--warn); }
-.pre { white-space: pre-line; }
-.plain { list-style: none; padding: 0; margin: .25rem 0 0; display: grid; gap: .2rem; }
-.search { margin-bottom: .75rem; font-size: 1rem; padding: .65rem .8rem; }
-.check { display: flex; align-items: flex-start; gap: .5rem; color: inherit; font-size: .95rem; }
-.check input[type=checkbox], .check input[type=radio] { width: auto; margin-top: .25rem; flex: none; }
-input.num { width: 4.5rem; display: inline-block; padding: .3rem .45rem; }
-input.num.wide { width: 6.5rem; }
-details summary { cursor: pointer; padding-block: .25rem; }
-.codeblock { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .75rem; overflow-x: auto; font-size: .8rem; text-align: left; }
-code.key { background: var(--bg); padding: .35rem .5rem; border-radius: 6px; word-break: break-all; font-size: .85rem; }
-
-/* step indicator for a new order */
-.wizard { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; gap: .5rem; flex-wrap: wrap; }
-.wizard li { display: flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .9rem; }
-.wizard li + li::before { content: ""; width: 1.25rem; height: 1px; background: var(--line); }
-.wizard a { display: flex; align-items: center; gap: .4rem; color: inherit; text-decoration: none; }
-.wizard .num { width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .8rem; border: 1px solid var(--line); background: var(--surface); }
-.wizard li.current { color: var(--text); font-weight: 600; }
-.wizard li.current .num { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
-.wizard li.done .num { background: var(--good-bg); color: var(--good-fg); border-color: transparent; }
-
-/* choose a company */
-.supplier-list { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
-.supplier-card { display: grid; gap: .45rem; text-decoration: none; color: inherit; transition: border-color .15s; }
-.supplier-card:hover, .supplier-card:focus-visible { border-color: var(--brand); }
-.supplier-name { font-size: 1.08rem; }
-.supplier-card .go { color: var(--brand); font-weight: 600; font-size: .9rem; }
-
-/* company catalogue */
-.shop-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: .75rem; }
-.shop-head h1 { margin-bottom: .35rem; }
-.chips { display: flex; gap: .4rem; overflow-x: auto; padding-bottom: .5rem; margin-bottom: .5rem; }
-.chip { flex: none; border-radius: 99px; padding: .3rem .8rem; font-size: .85rem; }
-.chip.on { background: var(--text); color: var(--surface); border-color: var(--text); }
-.product-list { display: grid; gap: .5rem; padding-bottom: 6rem; }
-.prow { display: flex; align-items: center; gap: .75rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .7rem .85rem; }
-.prow.in { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
-.pinfo { flex: 1; min-width: 0; display: grid; gap: .15rem; }
-.pqty { flex: none; }
-.stepper { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
-.stepper button { border: 0; border-radius: 0; width: 2.6rem; height: 2.6rem; font-size: 1.25rem; padding: 0; background: var(--brand-soft); color: var(--brand); }
-.stepper input { width: 3.6rem; border: 0; border-radius: 0; text-align: center; font-weight: 700; font-size: 1rem; background: var(--surface); padding: .4rem 0; }
-.cartbar { position: fixed; inset: auto 0 0 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--line);
-  box-shadow: 0 -6px 20px rgb(0 0 0 / .08); padding-bottom: env(safe-area-inset-bottom, 0px); }
-.cartbar-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .7rem;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.cartbar-inner button { padding: .7rem 1.2rem; font-size: 1rem; white-space: nowrap; flex: none; }
-
-/* checkout */
-.checkout { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
-.totals { display: grid; gap: .35rem; border-top: 1px solid var(--line); padding-top: .6rem; }
-.totals .grand { font-size: 1.1rem; }
-fieldset.pay-options { border: 1px solid var(--line); margin: 0; min-width: 0; }
-fieldset.pay-options legend { padding: 0; float: left; width: 100%; }
-fieldset.pay-options legend + * { clear: both; }
-.pay-option { display: flex; gap: .65rem; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px; padding: .75rem; cursor: pointer; color: var(--text); font-size: .95rem; }
-.pay-option > span { display: grid; gap: .2rem; }
-.pay-option input { width: auto; margin-top: .3rem; flex: none; }
-.pay-option:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); }
-.pay-option.disabled { opacity: .7; cursor: not-allowed; }
-
-/* orders */
-.order-list { display: grid; gap: .6rem; }
-.order-card { display: grid; gap: .4rem; text-decoration: none; color: inherit; }
-.order-card:hover { border-color: var(--brand); }
-.progress { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(5, 1fr); gap: .25rem; }
-.progress li { display: grid; justify-items: center; gap: .3rem; font-size: .78rem; color: var(--muted); text-align: center; position: relative; }
-.progress li::after { content: ""; position: absolute; top: .45rem; inset-inline-start: calc(50% + .6rem); width: calc(100% - 1.2rem); height: 2px; background: var(--line); }
-.progress li:last-child::after { display: none; }
-.progress .dot { width: .95rem; height: .95rem; border-radius: 50%; background: var(--surface); border: 2px solid var(--line); position: relative; z-index: 1; }
-.progress li.done { color: var(--text); }
-.progress li.done .dot { background: var(--brand); border-color: var(--brand); }
-.progress li.done::after { background: var(--brand); }
-.progress li.current { color: var(--brand); font-weight: 600; }
-.progress li.current .dot { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
-.kv { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin: 0; font-size: .92rem; }
-.kv dt { color: var(--muted); }
-.kv dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
-.pay-form { border-top: 1px solid var(--line); padding-top: .75rem; }
-.actions { align-items: center; }
-
-/* numbers at a glance */
-.tiles { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
-.tile { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; display: grid; gap: .1rem; }
-.tile span { font-size: .78rem; color: var(--muted); }
-.tile strong { font-size: clamp(1rem, 4.5vw, 1.3rem); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.tile.bad { border-color: var(--danger); }
-.tile.bad strong { color: var(--danger); }
-
-/* import */
-.import-grid { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; margin-bottom: 1rem; }
-.drop { display: grid; justify-items: center; gap: .3rem; padding: 1.6rem 1rem; border: 2px dashed var(--line); border-radius: 12px; cursor: pointer; text-align: center; color: var(--text); }
-.drop:hover, .drop.over { border-color: var(--brand); background: var(--brand-soft); }
-.opt { border: 1px solid var(--line); border-radius: 10px; padding: .7rem; }
-.opt > span { display: grid; gap: .3rem; }
-
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
 @media (max-width: 800px) {
-  .checkout, .import-grid { grid-template-columns: 1fr; }
+  .checkout, .import-grid, .med-hero { grid-template-columns: 1fr; }
+  .med-hero .thumb.xl { max-width: 240px; justify-self: center; }
 }
 @media (max-width: 640px) {
   .prow { flex-wrap: wrap; }
   .pqty { width: 100%; display: flex; justify-content: flex-end; }
   .progress li { font-size: .7rem; }
   .kv { grid-template-columns: 1fr auto; }
+  .topbar { gap: .5rem; }
 }
-
-/* ---------- v4: photos, order by photo, barcode scanning ---------- */
-.thumb { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; flex: none; background: var(--bg); border: 1px solid var(--line); }
-.thumb.sm { width: 40px; height: 40px; border-radius: 8px; }
-.thumb.lg { width: 96px; height: 96px; }
-.thumb.ph { display: grid; place-items: center; font-weight: 700; font-size: .95rem; letter-spacing: .02em;
-  background: hsl(var(--h) 45% var(--ph-l)); color: hsl(var(--h) 50% var(--ph-t)); border-color: transparent; }
-.thumb.sm.ph { font-size: .75rem; }
-.with-thumb { display: flex; align-items: center; gap: .6rem; min-width: 0; }
-.photo-edit { align-items: center; }
-
-.quick-add { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .6rem; }
-.tool { display: flex; align-items: center; justify-content: center; gap: .45rem; padding: .7rem .8rem; font-weight: 600;
-  background: var(--brand-soft); color: var(--brand); border: 1px solid transparent; border-radius: 10px; cursor: pointer; text-align: center; }
-.tool:hover, .tool:focus-visible { border-color: var(--brand); }
-label.btn { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; }
-.prow.flash { animation: flash 1.2s ease-out; }
-@keyframes flash { 0% { background: var(--brand-soft); } 100% { background: var(--surface); } }
-@media (prefers-reduced-motion: reduce) { .prow.flash { animation: none; } }
-
-.sheet-back { position: fixed; inset: 0; z-index: 50; background: var(--overlay); display: grid; place-items: end center; }
-.sheet { background: var(--surface); color: var(--text); width: min(640px, 100%); max-height: 92vh; overflow-y: auto;
-  border-radius: 16px 16px 0 0; display: grid; gap: .8rem; padding-block: 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-@media (min-width: 700px) { .sheet-back { place-items: center; } .sheet { border-radius: 16px; } }
-.sheet h2 { margin: 0; }
-.photo-wrap img { max-height: 180px; max-width: 100%; border-radius: 10px; display: block; margin-inline: auto; }
-.found-list { display: grid; gap: .45rem; }
-.found { display: flex; align-items: center; gap: .6rem; border: 1px solid var(--line); border-radius: 10px; padding: .5rem .6rem; color: var(--text); font-size: .95rem; }
-.found:has(input[type=checkbox]:checked) { border-color: var(--brand); background: var(--brand-soft); }
-.found input[type=checkbox] { width: auto; flex: none; }
-.found .pinfo { display: grid; gap: .1rem; }
-.qty-in { width: 4.5rem; text-align: center; font-weight: 700; flex: none; }
-.scan-wrap { position: relative; border-radius: 12px; overflow: hidden; background: #000; aspect-ratio: 4 / 3; max-width: 100%; }
-.scan-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.scan-line { position: absolute; inset-inline: 10%; top: 50%; height: 2px; background: var(--danger); box-shadow: 0 0 8px var(--danger); }
 
 </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="3" width="6" height="18" rx="1.5" fill="currentColor"/><rect x="3" y="9" width="18" height="6" rx="1.5" fill="currentColor"/></svg>
-      Maa
+    <a class="brand" href="#home" aria-label="Maa">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 2.5C16 2.5 5 14.2 5 20.5a11 11 0 0 0 22 0C27 14.2 16 2.5 16 2.5Z" fill="var(--brand)"/>
+        <path d="M14.2 14h3.6v4h4v3.6h-4v4h-3.6v-4h-4V18h4z" fill="var(--brand-ink)"/>
+      </svg>
+      <span>Maa</span><span class="sub" id="brandSub" hidden></span>
     </a>
     <nav id="nav" class="nav"></nav>
     <div id="who" class="who"></div>
   </header>
   <main id="view" class="view"></main>
+  <nav id="tabbar" class="tabbar" aria-label="Main"></nav>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   
@@ -673,7 +793,9 @@ const TERMINAL = "('delivered', 'rejected', 'cancelled')";
 if (!SHARED) window.maaDemo = {
   password: DEMO_PASSWORD,
   accounts: [
+    { email: 'customer@maa.test', label: 'Customer' },
     { email: 'pharmacy@maa.test', label: 'Pharmacy' },
+    { email: 'pharmacy2@maa.test', label: 'Al Hayat (pharmacy)' },
     { email: 'supplier@maa.test', label: 'Al Wadi (supplier)' },
     { email: 'supplier2@maa.test', label: 'Sahara (supplier)' },
     { email: 'driver@maa.test', label: 'Driver' },
@@ -902,7 +1024,7 @@ function attachUser({ db, secret }, verifyToken) {
     const payload = token && verifyToken(token, secret);
     if (payload) {
       const user = db.prepare(`
-        SELECT u.id, u.name, u.email, u.phone, u.role, u.org_id, u.vehicle, u.approved, o.verified AS org_verified
+        SELECT u.id, u.name, u.email, u.phone, u.role, u.org_id, u.vehicle, u.approved, u.address, u.city, o.verified AS org_verified
           FROM users u LEFT JOIN organizations o ON o.id = u.org_id WHERE u.id = ?`).get(payload.uid);
       if (user) req.user = user;
     }
@@ -951,7 +1073,7 @@ module.exports = { HttpError, attachUser, requireRole, errorBody, toBinary, from
 'use strict';
 /* Database schema and transaction helper. No Node-only APIs: also used by the browser demo. */
 
-const SCHEMA_VERSION = 4;
+const SCHEMA_VERSION = 5;
 
 const SCHEMA = `
 PRAGMA foreign_keys = ON;
@@ -975,6 +1097,11 @@ CREATE TABLE IF NOT EXISTS organizations (
   min_order_value  INTEGER NOT NULL DEFAULT 0 CHECK (min_order_value >= 0),
   bank_details     TEXT,
   products_updated_at TEXT,
+  -- pharmacy selling to the public (ignored for suppliers)
+  retail_enabled      INTEGER NOT NULL DEFAULT 0,
+  retail_markup       INTEGER NOT NULL DEFAULT 25 CHECK (retail_markup BETWEEN 0 AND 300),  -- % over cost for new shelf items
+  retail_delivery_fee INTEGER NOT NULL DEFAULT 1000 CHECK (retail_delivery_fee >= 0),
+  retail_hours        TEXT,
   created_at    TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
@@ -984,11 +1111,13 @@ CREATE TABLE IF NOT EXISTS users (
   email         TEXT NOT NULL UNIQUE COLLATE NOCASE,
   phone         TEXT,
   password_hash TEXT NOT NULL,
-  role          TEXT NOT NULL CHECK (role IN ('pharmacy','supplier','driver','admin')),
+  role          TEXT NOT NULL CHECK (role IN ('pharmacy','supplier','driver','admin','customer')),
   org_id        INTEGER REFERENCES organizations(id),
   vehicle       TEXT,
   approved      INTEGER NOT NULL DEFAULT 1,     -- drivers need admin approval
   claude_id     TEXT UNIQUE,                    -- shared-link pilot: the Claude account this login belongs to
+  address       TEXT,                           -- customers: default delivery address
+  city          TEXT,
   created_at    TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
@@ -1008,6 +1137,7 @@ CREATE TABLE IF NOT EXISTS products (
   cold_chain    INTEGER NOT NULL DEFAULT 0,
   active        INTEGER NOT NULL DEFAULT 1,
   barcode       TEXT,                             -- GTIN/EAN printed on the pack
+  rx_required   INTEGER NOT NULL DEFAULT 0,       -- prescription-only medicine
   image_url     TEXT,                             -- https link, bundled path, or api/product-images/<id>
   created_at    TEXT NOT NULL DEFAULT (datetime('now'))
 );
@@ -1093,6 +1223,79 @@ CREATE TABLE IF NOT EXISTS product_imports (
   created_at  TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+-- ---------- B2C: what a pharmacy sells to the public ----------
+-- A shelf item is filled automatically when a B2B order is delivered, or added by hand.
+-- Customers see its retail price and an availability level, never cost, supplier or exact stock.
+CREATE TABLE IF NOT EXISTS shelf_items (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  pharmacy_id   INTEGER NOT NULL REFERENCES organizations(id),
+  product_key   TEXT NOT NULL,                    -- same medicine across pharmacies: barcode, else name+strength+form
+  product_id    INTEGER REFERENCES products(id),  -- the wholesale product it came from, if any
+  name          TEXT NOT NULL,
+  generic_name  TEXT,
+  category      TEXT,
+  form          TEXT,
+  strength      TEXT,
+  pack_size     TEXT,
+  barcode       TEXT,
+  image_url     TEXT,
+  rx_required   INTEGER NOT NULL DEFAULT 0,
+  retail_price  INTEGER NOT NULL CHECK (retail_price >= 0),
+  qty           INTEGER NOT NULL DEFAULT 0 CHECK (qty >= 0),
+  visible       INTEGER NOT NULL DEFAULT 1,
+  updated_at    TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (pharmacy_id, product_key)
+);
+CREATE INDEX IF NOT EXISTS idx_shelf_key ON shelf_items(product_key);
+
+CREATE TABLE IF NOT EXISTS retail_orders (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  customer_id   INTEGER NOT NULL REFERENCES users(id),
+  pharmacy_id   INTEGER NOT NULL REFERENCES organizations(id),
+  status        TEXT NOT NULL,
+  fulfilment    TEXT NOT NULL CHECK (fulfilment IN ('delivery','pickup')),
+  subtotal      INTEGER NOT NULL,
+  delivery_fee  INTEGER NOT NULL,
+  total         INTEGER NOT NULL,
+  payment       TEXT NOT NULL DEFAULT 'cash' CHECK (payment IN ('cash')),
+  address       TEXT,
+  phone         TEXT NOT NULL,
+  notes         TEXT,
+  rx_status     TEXT NOT NULL DEFAULT 'none' CHECK (rx_status IN ('none','pending','approved','rejected')),
+  code          TEXT NOT NULL,                    -- the customer gives it at handover
+  driver_id     INTEGER REFERENCES users(id),
+  created_at    TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at    TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_retail_customer ON retail_orders(customer_id);
+CREATE INDEX IF NOT EXISTS idx_retail_pharmacy ON retail_orders(pharmacy_id);
+
+CREATE TABLE IF NOT EXISTS retail_order_items (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  order_id      INTEGER NOT NULL REFERENCES retail_orders(id) ON DELETE CASCADE,
+  shelf_item_id INTEGER NOT NULL REFERENCES shelf_items(id),
+  name          TEXT NOT NULL,
+  unit_price    INTEGER NOT NULL,
+  qty           INTEGER NOT NULL CHECK (qty > 0),
+  line_total    INTEGER NOT NULL,
+  rx_required   INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS retail_prescriptions (
+  order_id      INTEGER PRIMARY KEY REFERENCES retail_orders(id) ON DELETE CASCADE,
+  mime          TEXT NOT NULL,
+  data          BLOB NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS retail_events (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  order_id      INTEGER NOT NULL REFERENCES retail_orders(id) ON DELETE CASCADE,
+  status        TEXT NOT NULL,
+  note          TEXT,
+  actor_id      INTEGER REFERENCES users(id),
+  created_at    TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
 CREATE TABLE IF NOT EXISTS order_events (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   order_id    INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
@@ -1112,6 +1315,25 @@ const MIGRATIONS = {
   4: [
     'ALTER TABLE users ADD COLUMN claude_id TEXT',
     'CREATE UNIQUE INDEX IF NOT EXISTS idx_users_claude ON users(claude_id)',
+  ],
+  5: [
+    // Customers: the role check is part of the table, so the users table is rebuilt.
+    'PRAGMA foreign_keys = OFF',
+    `CREATE TABLE users_v5 (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE COLLATE NOCASE, phone TEXT,
+      password_hash TEXT NOT NULL, role TEXT NOT NULL CHECK (role IN ('pharmacy','supplier','driver','admin','customer')),
+      org_id INTEGER REFERENCES organizations(id), vehicle TEXT, approved INTEGER NOT NULL DEFAULT 1, claude_id TEXT UNIQUE,
+      address TEXT, city TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')))`,
+    `INSERT INTO users_v5 (id, name, email, phone, password_hash, role, org_id, vehicle, approved, claude_id, created_at)
+      SELECT id, name, email, phone, password_hash, role, org_id, vehicle, approved, claude_id, created_at FROM users`,
+    'DROP TABLE users',
+    'ALTER TABLE users_v5 RENAME TO users',
+    'PRAGMA foreign_keys = ON',
+    'ALTER TABLE products ADD COLUMN rx_required INTEGER NOT NULL DEFAULT 0',
+    'ALTER TABLE organizations ADD COLUMN retail_enabled INTEGER NOT NULL DEFAULT 0',
+    'ALTER TABLE organizations ADD COLUMN retail_markup INTEGER NOT NULL DEFAULT 25',
+    'ALTER TABLE organizations ADD COLUMN retail_delivery_fee INTEGER NOT NULL DEFAULT 1000',
+    'ALTER TABLE organizations ADD COLUMN retail_hours TEXT',
   ],
 };
 
@@ -1226,6 +1448,7 @@ module.exports = { POLICY_COLS, shapePolicy, getPolicy, creditOutstanding };
 /** Fill the database with demo accounts and a starter catalog. Safe to re-run. */
 const { tx } = require('./store');
 const { hashPassword } = require('./auth');
+const { productKey, suggestPrice } = require('./retail');
 
 const DEMO_PASSWORD = 'password123';
 
@@ -1292,6 +1515,30 @@ function seed(db) {
       [s2, 'Larypro', null, 'الحلق', 'أقراص استحلاب', null, 'علبة 20', 'ML-LAR-20', 700, 320, 10, 0, 'img/products/larypro.jpg'],
     ];
     items.forEach((it, i) => product.run(...it.slice(0, 12), demoBarcode(i + 1), it[12]));
+    // Prescription-only medicines (antibiotics, insulin, heart and diabetes treatment).
+    db.prepare(`UPDATE products SET rx_required = 1 WHERE sku IN ('NP-AUG-1G','NP-CLI-300','NP-GLU-850','NP-MEL-25','NP-TAB-160','ML-LAN-100','ML-CON-5')`).run();
+
+    // ---- B2C: a second pharmacy, a customer, and both pharmacies' customer shelves ----
+    const pharmacy2 = org('pharmacy', 'صيدلية الحياة', 'PH-20877', 'حي الأندلس، شارع جرابة', 'طرابلس', '+218 91 000 0002');
+    user('هدى (صيدلانية)', 'pharmacy2@maa.test', 'pharmacy', pharmacy2, '+218 91 000 0002');
+    user('أحمد (زبون)', 'customer@maa.test', 'customer', null, '+218 93 000 0001');
+    db.prepare("UPDATE users SET address = ?, city = ? WHERE email = 'customer@maa.test'").run('حي دمشق، عمارة 4، الدور الثاني', 'طرابلس');
+    const shop = db.prepare('UPDATE organizations SET retail_enabled = 1, retail_markup = ?, retail_delivery_fee = ?, retail_hours = ? WHERE id = ?');
+    shop.run(25, 700, 'كل يوم 9 ص – 11 م', pharmacy);
+    shop.run(30, 500, 'كل يوم 8 ص – 12 م', pharmacy2);
+    const shelf = db.prepare(`INSERT INTO shelf_items (pharmacy_id, product_key, product_id, name, generic_name, category, form, strength,
+      pack_size, barcode, image_url, rx_required, retail_price, qty) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+    const stock = (pharmacyId, markup, skus) => {
+      for (const [sku, qty] of skus) {
+        const p = db.prepare('SELECT * FROM products WHERE sku = ?').get(sku);
+        shelf.run(pharmacyId, productKey(p), p.id, p.name, p.generic_name, p.category, p.form, p.strength, p.pack_size,
+          p.barcode, p.image_url, p.rx_required, suggestPrice(p.price, markup), qty);
+      }
+    };
+    stock(pharmacy, 25, [['ML-DOL-VC', 40], ['ML-ACT-RH', 25], ['ML-RHI-20', 18], ['ML-123-20', 30], ['ML-LAR-20', 4],
+      ['NP-PAN-500', 60], ['NP-BRU-400', 22], ['NP-AUG-1G', 8], ['ML-ZYR-10', 15], ['ML-NEX-40', 10], ['NP-VEN-100', 6]]);
+    stock(pharmacy2, 30, [['ML-DOL-VC', 12], ['ML-ACT-RH', 3], ['ML-123-20', 20], ['ML-LAR-20', 14], ['ML-PAN-500', 35],
+      ['NP-CLI-300', 6], ['ML-CON-5', 9], ['NP-TAB-160', 5], ['NP-MEL-25', 4], ['NP-GLU-850', 12], ['ML-ZYR-10', 9]]);
   });
   return true;
 }
@@ -1317,6 +1564,7 @@ module.exports = function registerRoutes(app, ctx) {
   require('./orders')(app, ctx);
   require('./deliveries')(app, ctx);
   require('./admin')(app, ctx);
+  require('./shop')(app, ctx);
 };
 
 },
@@ -1332,7 +1580,7 @@ module.exports = (app, { db, secret }) => {
     const org = u.org_id ? db.prepare('SELECT * FROM organizations WHERE id = ?').get(u.org_id) : null;
     return {
       id: u.id, name: u.name, email: u.email, phone: u.phone, role: u.role,
-      vehicle: u.vehicle, approved: !!u.approved,
+      vehicle: u.vehicle, approved: !!u.approved, address: u.address ?? null, city: u.city ?? null,
       organization: org && { ...org, verified: !!org.verified },
     };
   };
@@ -1345,7 +1593,7 @@ module.exports = (app, { db, secret }) => {
   app.post('/api/auth/register', (req, res) => {
     const b = req.body || {};
     const role = b.role;
-    if (!['pharmacy', 'supplier', 'driver'].includes(role)) throw new HttpError(400, 'role must be pharmacy, supplier or driver');
+    if (!['pharmacy', 'supplier', 'driver', 'customer'].includes(role)) throw new HttpError(400, 'role must be pharmacy, supplier, driver or customer');
     const name = v.str(b.name, 'name', { max: 100 });
     const email = v.email(b.email);
     const phone = v.str(b.phone, 'phone', { max: 30 });
@@ -1356,7 +1604,7 @@ module.exports = (app, { db, secret }) => {
 
     const user = tx(db, () => {
       let orgId = null;
-      if (role !== 'driver') {
+      if (role !== 'driver' && role !== 'customer') {
         const o = b.organization || {};
         const r = db.prepare(
           'INSERT INTO organizations (type, name, license_no, address, city, phone) VALUES (?, ?, ?, ?, ?, ?)'
@@ -1370,11 +1618,14 @@ module.exports = (app, { db, secret }) => {
         );
         orgId = Number(r.lastInsertRowid);
       }
+      // Customers can buy straight away; drivers wait for approval.
       const r = db.prepare(
-        'INSERT INTO users (name, email, phone, password_hash, role, org_id, vehicle, approved) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+        'INSERT INTO users (name, email, phone, password_hash, role, org_id, vehicle, approved, address, city) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
       ).run(name, email, phone, hashPassword(password), role, orgId,
         role === 'driver' ? v.str(b.vehicle, 'vehicle', { required: false, max: 80 }) : null,
-        role === 'driver' ? 0 : 1);
+        role === 'driver' ? 0 : 1,
+        role === 'customer' ? v.str(b.address, 'address', { required: false, max: 300 }) : null,
+        role === 'customer' ? v.str(b.city, 'city', { required: false, max: 80 }) : null);
       return db.prepare('SELECT * FROM users WHERE id = ?').get(r.lastInsertRowid);
     });
 
@@ -1405,8 +1656,8 @@ const { POLICY_COLS, shapePolicy, creditOutstanding } = require('../policy');
 const v = require('../validate');
 
 const PRODUCT_COLS = `p.id, p.supplier_id, p.name, p.generic_name, p.category, p.form, p.strength, p.pack_size,
-  p.sku, p.price, p.stock, p.min_order_qty, p.cold_chain, p.active, p.barcode, p.image_url`;
-const shapeProduct = (p) => ({ ...p, cold_chain: !!p.cold_chain, active: !!p.active });
+  p.sku, p.price, p.stock, p.min_order_qty, p.cold_chain, p.active, p.barcode, p.image_url, p.rx_required`;
+const shapeProduct = (p) => ({ ...p, cold_chain: !!p.cold_chain, active: !!p.active, rx_required: !!p.rx_required });
 
 /** What pharmacies see: verified companies, their terms, and their products. */
 module.exports = (app, { db, recognize }) => {
@@ -1505,7 +1756,7 @@ const { normalizeProducts, planSync, toLatinDigits } = require('../../shared/imp
 const v = require('../validate');
 const { PRODUCT_COLS, shapeProduct } = require('./catalog');
 
-const EXISTING_COLS = 'id, sku, name, generic_name, category, form, strength, pack_size, price, stock, min_order_qty, cold_chain, active, barcode, image_url';
+const EXISTING_COLS = 'id, sku, name, generic_name, category, form, strength, pack_size, price, stock, min_order_qty, cold_chain, active, barcode, image_url, rx_required';
 const LIST_LIMIT = 300; // rows of detail returned in a preview; the counts are always complete
 
 /**
@@ -1534,11 +1785,11 @@ function runImport(db, orgId, rows, { hideMissing = false, dryRun = true, skipEr
 
   const bool = (b) => (b ? 1 : 0);
   tx(db, () => {
-    const ins = db.prepare(`INSERT INTO products (supplier_id, sku, name, generic_name, category, form, strength, pack_size, price, stock, min_order_qty, cold_chain, active, barcode, image_url)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+    const ins = db.prepare(`INSERT INTO products (supplier_id, sku, name, generic_name, category, form, strength, pack_size, price, stock, min_order_qty, cold_chain, active, barcode, image_url, rx_required)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
     for (const p of plan.create) {
       ins.run(orgId, p.sku, p.name, p.generic_name ?? null, p.category ?? null, p.form ?? null, p.strength ?? null, p.pack_size ?? null,
-        p.price, p.stock ?? 0, p.min_order_qty ?? 1, bool(p.cold_chain), p.active === false ? 0 : 1, p.barcode ?? null, p.image_url ?? null);
+        p.price, p.stock ?? 0, p.min_order_qty ?? 1, bool(p.cold_chain), p.active === false ? 0 : 1, p.barcode ?? null, p.image_url ?? null, bool(p.rx_required));
     }
     for (const u of plan.update) {
       const cols = Object.keys(u.changes);
@@ -1575,6 +1826,7 @@ module.exports = (app, { db }) => {
     take('stock', (x) => v.int(x ?? 0, 'stock', { min: 0, max: 10_000_000 }));
     take('min_order_qty', (x) => v.int(x ?? 1, 'min_order_qty', { min: 1, max: 100_000 }));
     take('cold_chain', (x) => (x ? 1 : 0));
+    take('rx_required', (x) => (x ? 1 : 0));
     take('active', (x) => (x === undefined ? 1 : x ? 1 : 0));
     take('barcode', (x) => {
       const b = x == null || x === '' ? null : toLatinDigits(String(x)).replace(/[\s-]/g, '');
@@ -1804,7 +2056,8 @@ function listOrders(db, user, statusFilter) {
     case 'pharmacy': where = 'o.pharmacy_id = ?'; args = [user.org_id]; break;
     case 'supplier': where = 'o.supplier_id = ?'; args = [user.org_id]; break;
     case 'driver': where = 'o.driver_id = ?'; args = [user.id]; break;
-    default: where = '1 = 1'; args = [];
+    case 'admin': where = '1 = 1'; args = []; break;
+    default: where = '0 = 1'; args = []; // anyone else sees nothing
   }
   if (statusFilter) {
     const list = String(statusFilter).split(',').filter((s) => Object.values(STATUS).includes(s));
@@ -1888,11 +2141,13 @@ module.exports = (app, { db, deliveryFee }) => {
     res.status(201).json({ order: loadOrder(db, orderId, req.user) });
   });
 
-  app.get('/api/orders', requireRole(), (req, res) => {
+  // B2B orders: business roles only (customers have their own orders under /api/shop).
+  const business = requireRole('pharmacy', 'supplier', 'driver', 'admin');
+  app.get('/api/orders', business, (req, res) => {
     res.json({ orders: listOrders(db, req.user, req.query.status) });
   });
 
-  app.get('/api/orders/:id', requireRole(), (req, res) => {
+  app.get('/api/orders/:id', business, (req, res) => {
     const o = loadOrder(db, v.int(req.params.id, 'id', { min: 1 }), req.user);
     if (!o) throw new HttpError(404, 'Order not found');
     res.json({ order: o });
@@ -1989,6 +2244,7 @@ const { tx } = require('../store');
 const v = require('../validate');
 const { STATUS, setStatus, loadOrder } = require('./orders');
 const { collectOnDelivery } = require('../../shared/payment');
+const { stockShelfFromOrder } = require('../retail');
 
 /** Driver side: pick up packed orders from suppliers and hand them to pharmacies. */
 module.exports = (app, { db }) => {
@@ -2043,7 +2299,10 @@ module.exports = (app, { db }) => {
     const note = v.str(req.body?.note, 'note', { required: false, max: 300 });
     // Credit terms start counting from the day the goods arrive.
     const extra = o.payment_terms === 'credit' ? { due_date: new Date(Date.now() + o.credit_days * 86_400_000).toISOString().slice(0, 10) } : {};
-    tx(db, () => setStatus(db, o.id, [STATUS.PICKED_UP], STATUS.DELIVERED, req.user.id, note || 'Handed over to pharmacy', extra));
+    tx(db, () => {
+      setStatus(db, o.id, [STATUS.PICKED_UP], STATUS.DELIVERED, req.user.id, note || 'Handed over to pharmacy', extra);
+      stockShelfFromOrder(db, o.id); // the goods are now on the pharmacy's customer shelf
+    });
     respond(req, res, o.id);
   });
 };
@@ -2088,6 +2347,431 @@ module.exports = (app, { db }) => {
     res.json({ ok: true });
   });
 };
+
+},
+"src/routes/shop": function (module, exports, require) {
+'use strict';
+/*
+ * B2C: customers find medicine across pharmacies and order from one of them.
+ *
+ * Privacy by design: customers only ever see a pharmacy's name, area, hours,
+ * retail price and an availability level. Wholesale cost, suppliers and exact
+ * stock stay with the pharmacy. A customer's address, phone and prescription
+ * are shown only to the pharmacy that serves the order (and the address and
+ * phone to the driver who carries it).
+ */
+const { HttpError, requireRole, toBinary, parseDataUrl } = require('../http');
+const { deliveryCode } = require('../auth');
+const { tx } = require('../store');
+const { availability, productKey, suggestPrice } = require('../retail');
+const { buildPrompt, parseMatches } = require('../../shared/recognize');
+const v = require('../validate');
+
+const ST = {
+  PLACED: 'placed', CONFIRMED: 'confirmed', REJECTED: 'rejected', CANCELLED: 'cancelled',
+  READY: 'ready', ASSIGNED: 'assigned', PICKED_UP: 'picked_up', DELIVERED: 'delivered',
+};
+const OPEN_SHOP = "o.type = 'pharmacy' AND o.verified = 1 AND o.retail_enabled = 1";
+const LISTED = `s.visible = 1 AND s.qty > 0 AND ${OPEN_SHOP}`;
+const MED_COLS = `s.product_key, MAX(s.name) AS name, MAX(s.generic_name) AS generic_name, MAX(s.category) AS category,
+  MAX(s.form) AS form, MAX(s.strength) AS strength, MAX(s.pack_size) AS pack_size, MAX(s.image_url) AS image_url,
+  MAX(s.rx_required) AS rx_required, MIN(s.retail_price) AS min_price, COUNT(DISTINCT s.pharmacy_id) AS pharmacies`;
+
+const like = (q) => `%${q.replace(/[%_\\]/g, (c) => '\\' + c)}%`;
+const shapeMed = (m, city) => ({ ...m, rx_required: !!m.rx_required, city_pharmacies: m.city_pharmacies ?? undefined, city: city || undefined });
+const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+
+function addEvent(db, orderId, status, actorId, note = null) {
+  db.prepare('INSERT INTO retail_events (order_id, status, note, actor_id) VALUES (?, ?, ?, ?)').run(orderId, status, note, actorId);
+}
+function move(db, id, from, to, actorId, note = null, extra = {}) {
+  const sets = ['status = ?', "updated_at = datetime('now')", ...Object.keys(extra).map((k) => `${k} = ?`)];
+  const r = db.prepare(`UPDATE retail_orders SET ${sets.join(', ')} WHERE id = ? AND status IN (${from.map(() => '?').join(',')})`)
+    .run(to, ...Object.values(extra), id, ...from);
+  if (r.changes !== 1) throw new HttpError(409, `Order cannot move to "${to}" from its current status`);
+  addEvent(db, id, to, actorId, note);
+}
+function restock(db, orderId) {
+  for (const it of db.prepare('SELECT shelf_item_id, qty FROM retail_order_items WHERE order_id = ?').all(orderId)) {
+    db.prepare('UPDATE shelf_items SET qty = qty + ? WHERE id = ?').run(it.qty, it.shelf_item_id);
+  }
+}
+
+/** The order as this viewer may see it. */
+function loadRetail(db, id, user) {
+  const o = db.prepare(`
+    SELECT r.*, ph.name AS pharmacy_name, ph.address AS pharmacy_address, ph.city AS pharmacy_city, ph.phone AS pharmacy_phone,
+           c.name AS customer_name, d.name AS driver_name, d.phone AS driver_phone, d.vehicle AS driver_vehicle,
+           EXISTS (SELECT 1 FROM retail_prescriptions p WHERE p.order_id = r.id) AS has_prescription
+      FROM retail_orders r JOIN organizations ph ON ph.id = r.pharmacy_id JOIN users c ON c.id = r.customer_id
+      LEFT JOIN users d ON d.id = r.driver_id WHERE r.id = ?`).get(id);
+  if (!o) return null;
+  const role = user.role;
+  const mine = (role === 'customer' && o.customer_id === user.id)
+    || (role === 'pharmacy' && o.pharmacy_id === user.org_id)
+    || (role === 'driver' && o.fulfilment === 'delivery' && (o.driver_id === user.id || o.status === ST.READY))
+    || role === 'admin';
+  if (!mine) return null;
+  if (role !== 'customer' && role !== 'admin') delete o.code;                    // only the customer holds the handover code
+  if (role === 'driver' && o.driver_id !== user.id) { delete o.phone; delete o.customer_name; } // contact only once the job is theirs
+  if (role === 'driver') delete o.has_prescription;
+  o.has_prescription = !!o.has_prescription;
+  o.items = db.prepare(`SELECT i.shelf_item_id, i.name, i.unit_price, i.qty, i.line_total, i.rx_required, s.image_url
+    FROM retail_order_items i LEFT JOIN shelf_items s ON s.id = i.shelf_item_id WHERE i.order_id = ?`).all(id)
+    .map((i) => ({ ...i, rx_required: !!i.rx_required }));
+  o.events = db.prepare(`SELECT e.status, e.note, e.created_at, u.name AS actor_name, u.role AS actor_role
+    FROM retail_events e LEFT JOIN users u ON u.id = e.actor_id WHERE e.order_id = ? ORDER BY e.id`).all(id);
+  return o;
+}
+
+module.exports = (app, { db, recognize }) => {
+  const customer = requireRole('customer');
+  const pharmacy = requireRole('pharmacy');
+
+  // ---------------------------------------------------------------- browsing (no account needed)
+
+  app.get('/api/shop/home', (req, res) => {
+    const categories = db.prepare(`SELECT s.category AS name, COUNT(DISTINCT s.product_key) AS n FROM shelf_items s
+      JOIN organizations o ON o.id = s.pharmacy_id WHERE ${LISTED} AND s.category IS NOT NULL GROUP BY s.category ORDER BY n DESC`).all();
+    const popular = db.prepare(`SELECT ${MED_COLS} FROM shelf_items s JOIN organizations o ON o.id = s.pharmacy_id
+      WHERE ${LISTED} GROUP BY s.product_key ORDER BY pharmacies DESC, name LIMIT 8`).all();
+    const pharmacies = db.prepare(`SELECT o.id, o.name, o.city, o.retail_hours AS hours,
+        (SELECT COUNT(*) FROM shelf_items s WHERE s.pharmacy_id = o.id AND s.visible = 1 AND s.qty > 0) AS items
+      FROM organizations o WHERE ${OPEN_SHOP} ORDER BY o.name`).all();
+    res.json({ categories, popular: popular.map((m) => shapeMed(m)), pharmacies });
+  });
+
+  app.get('/api/shop/search', (req, res) => {
+    const where = [LISTED]; const args = [];
+    const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+    if (q) {
+      where.push("(s.name LIKE ?1 ESCAPE '\\' OR s.generic_name LIKE ?1 ESCAPE '\\' OR s.category LIKE ?1 ESCAPE '\\' OR s.barcode = ?2)");
+      args.push(like(q), q.replace(/\D/g, '') || '-');
+    }
+    if (typeof req.query.category === 'string' && req.query.category) { where.push('s.category = ?'); args.push(req.query.category); }
+    if (req.query.pharmacy) { where.push('s.pharmacy_id = ?'); args.push(v.int(req.query.pharmacy, 'pharmacy', { min: 1 })); }
+    const rows = db.prepare(`SELECT ${MED_COLS} FROM shelf_items s JOIN organizations o ON o.id = s.pharmacy_id
+      WHERE ${where.join(' AND ')} GROUP BY s.product_key ORDER BY name LIMIT 80`).all(...args);
+    res.json({ results: rows.map((m) => shapeMed(m)) });
+  });
+
+  /** One medicine: every pharmacy that has it, cheapest first, and cheaper alternatives with the same active ingredient. */
+  app.get('/api/shop/medicine', (req, res) => {
+    const key = v.str(req.query.key, 'key', { max: 300 });
+    const med = db.prepare(`SELECT ${MED_COLS} FROM shelf_items s JOIN organizations o ON o.id = s.pharmacy_id
+      WHERE ${LISTED} AND s.product_key = ? GROUP BY s.product_key`).get(key);
+    if (!med) throw new HttpError(404, 'This medicine is not available right now');
+    const offers = db.prepare(`SELECT s.id AS item_id, s.retail_price AS price, s.qty, o.id AS pharmacy_id, o.name AS pharmacy_name,
+        o.city, o.address, o.retail_hours AS hours, o.retail_delivery_fee AS delivery_fee
+      FROM shelf_items s JOIN organizations o ON o.id = s.pharmacy_id WHERE ${LISTED} AND s.product_key = ? ORDER BY s.retail_price, o.name`).all(key)
+      .map(({ qty, ...o }) => ({ ...o, availability: availability(qty) }));
+    const alternatives = med.generic_name ? db.prepare(`SELECT ${MED_COLS} FROM shelf_items s JOIN organizations o ON o.id = s.pharmacy_id
+      WHERE ${LISTED} AND lower(s.generic_name) = lower(?) AND s.product_key != ? GROUP BY s.product_key ORDER BY min_price LIMIT 6`)
+      .all(med.generic_name, key) : [];
+    res.json({ medicine: shapeMed(med), offers, alternatives: alternatives.map((m) => shapeMed(m)) });
+  });
+
+  /** A pharmacy's shop page: its listed items (prices and availability only). */
+  app.get('/api/shop/pharmacies/:id', (req, res) => {
+    const o = db.prepare(`SELECT o.id, o.name, o.city, o.address, o.retail_hours AS hours, o.retail_delivery_fee AS delivery_fee
+      FROM organizations o WHERE o.id = ? AND ${OPEN_SHOP}`).get(v.int(req.params.id, 'id', { min: 1 }));
+    if (!o) throw new HttpError(404, 'This pharmacy is not selling online right now');
+    const items = db.prepare(`SELECT s.id AS item_id, s.product_key, s.name, s.generic_name, s.category, s.form, s.strength, s.pack_size,
+        s.image_url, s.rx_required, s.retail_price AS price, s.qty FROM shelf_items s JOIN organizations o ON o.id = s.pharmacy_id
+      WHERE ${LISTED} AND s.pharmacy_id = ? ORDER BY s.name`).all(o.id)
+      .map(({ qty, ...i }) => ({ ...i, rx_required: !!i.rx_required, availability: availability(qty) }));
+    res.json({ pharmacy: o, items });
+  });
+
+  /** Find by photo: a box, a strip or a prescription. Suggests medicines on sale; the customer chooses. */
+  app.post('/api/shop/recognize', async (req, res) => {
+    if (!recognize) throw new HttpError(503, 'Photo ordering is not set up on this server', { code: 'recognition_unavailable' });
+    const img = parseDataUrl(req.body?.image);
+    if (!img || !PHOTO_TYPES.includes(img.mime)) throw new HttpError(400, 'Upload a JPEG, PNG or WebP photo');
+    if (img.bytes.length > 4_500_000) throw new HttpError(413, 'Upload is too large');
+    const meds = db.prepare(`SELECT ${MED_COLS} FROM shelf_items s JOIN organizations o ON o.id = s.pharmacy_id
+      WHERE ${LISTED} GROUP BY s.product_key ORDER BY name`).all();
+    const catalog = meds.map((m, i) => ({ ...m, id: i + 1 }));
+    const answer = await recognize({ prompt: buildPrompt(catalog), mime: img.mime, b64: img.b64, bytes: img.bytes });
+    const { matches, not_found: notFound } = parseMatches(answer, catalog);
+    res.json({ results: matches.map((m) => shapeMed(meds[m.product_id - 1])), not_found: notFound });
+  });
+
+  // ---------------------------------------------------------------- customer orders
+
+  app.post('/api/shop/orders', customer, (req, res) => {
+    const b = req.body || {};
+    const pharmacyId = v.int(b.pharmacy_id, 'pharmacy_id', { min: 1 });
+    const shop = db.prepare(`SELECT o.* FROM organizations o WHERE o.id = ? AND ${OPEN_SHOP}`).get(pharmacyId);
+    if (!shop) throw new HttpError(400, 'This pharmacy is not selling online right now');
+    if (!Array.isArray(b.items) || !b.items.length) throw new HttpError(400, 'items must be a non-empty list');
+    if (b.items.length > 100) throw new HttpError(400, 'Too many items in one order');
+    const fulfilment = b.fulfilment === 'pickup' ? 'pickup' : 'delivery';
+    const address = fulfilment === 'delivery' ? v.str(b.address, 'address', { max: 300 }) : null;
+    const phone = v.str(b.phone, 'phone', { max: 30 });
+    const notes = v.str(b.notes, 'notes', { required: false, max: 500 });
+    const qtyById = new Map();
+    for (const it of b.items) {
+      const id = v.int(it?.item_id, 'item_id', { min: 1 });
+      qtyById.set(id, (qtyById.get(id) || 0) + v.int(it?.qty, 'qty', { min: 1, max: 50 }));
+    }
+
+    const orderId = tx(db, () => {
+      const lines = [];
+      for (const [id, qty] of qtyById) {
+        const s = db.prepare('SELECT * FROM shelf_items WHERE id = ? AND pharmacy_id = ? AND visible = 1').get(id, pharmacyId);
+        if (!s) throw new HttpError(400, 'One of the medicines is no longer available');
+        const r = db.prepare("UPDATE shelf_items SET qty = qty - ?, updated_at = datetime('now') WHERE id = ? AND qty >= ?").run(qty, id, qty);
+        if (r.changes !== 1) throw new HttpError(409, `Not enough ${s.name} at this pharmacy right now`, { code: 'stock', item_id: id });
+        lines.push({ s, qty });
+      }
+      const rx = lines.some((l) => l.s.rx_required);
+      let prescription = null;
+      if (rx) {
+        prescription = parseDataUrl(b.prescription);
+        if (!prescription || !PHOTO_TYPES.includes(prescription.mime)) throw new HttpError(400, 'A photo of the prescription is needed for prescription medicines', { code: 'prescription_required' });
+        if (prescription.bytes.length > 4_500_000) throw new HttpError(413, 'Upload is too large');
+      }
+      const subtotal = lines.reduce((sum, l) => sum + l.s.retail_price * l.qty, 0);
+      const fee = fulfilment === 'delivery' ? shop.retail_delivery_fee : 0;
+      const r = db.prepare(`INSERT INTO retail_orders (customer_id, pharmacy_id, status, fulfilment, subtotal, delivery_fee, total, address, phone, notes, rx_status, code)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(req.user.id, pharmacyId, ST.PLACED, fulfilment, subtotal, fee, subtotal + fee,
+        address, phone, notes, rx ? 'pending' : 'none', deliveryCode());
+      const id = Number(r.lastInsertRowid);
+      for (const { s, qty } of lines) {
+        const label = [s.name, s.strength, s.form, s.pack_size].filter(Boolean).join(' · ');
+        db.prepare('INSERT INTO retail_order_items (order_id, shelf_item_id, name, unit_price, qty, line_total, rx_required) VALUES (?, ?, ?, ?, ?, ?, ?)')
+          .run(id, s.id, label, s.retail_price, qty, s.retail_price * qty, s.rx_required);
+      }
+      if (prescription) db.prepare('INSERT INTO retail_prescriptions (order_id, mime, data) VALUES (?, ?, ?)').run(id, prescription.mime, prescription.bytes);
+      if (address) db.prepare('UPDATE users SET address = COALESCE(address, ?) WHERE id = ?').run(address, req.user.id);
+      addEvent(db, id, ST.PLACED, req.user.id);
+      return id;
+    });
+    res.status(201).json({ order: loadRetail(db, orderId, req.user) });
+  });
+
+  app.get('/api/shop/orders', requireRole('customer', 'pharmacy', 'driver', 'admin'), (req, res) => {
+    const u = req.user;
+    const [where, args] = u.role === 'customer' ? ['r.customer_id = ?', [u.id]]
+      : u.role === 'pharmacy' ? ['r.pharmacy_id = ?', [u.org_id]]
+        : u.role === 'driver' ? ['r.driver_id = ?', [u.id]] : ['1 = 1', []];
+    const st = String(req.query.status || '').split(',').filter((x) => Object.values(ST).includes(x));
+    const filter = st.length ? ` AND r.status IN (${st.map(() => '?').join(',')})` : '';
+    const rows = db.prepare(`SELECT r.id FROM retail_orders r WHERE ${where}${filter} ORDER BY r.id DESC LIMIT 100`).all(...args, ...st);
+    res.json({ orders: rows.map((r) => loadRetail(db, r.id, u)) });
+  });
+
+  app.get('/api/shop/orders/:id', requireRole('customer', 'pharmacy', 'driver', 'admin'), (req, res) => {
+    const o = loadRetail(db, v.int(req.params.id, 'id', { min: 1 }), req.user);
+    if (!o) throw new HttpError(404, 'Order not found');
+    res.json({ order: o });
+  });
+
+  /** The prescription photo: only the customer who sent it and the pharmacy that serves the order. */
+  app.get('/api/shop/orders/:id/prescription', requireRole('customer', 'pharmacy'), (req, res) => {
+    const id = v.int(req.params.id, 'id', { min: 1 });
+    const o = db.prepare('SELECT customer_id, pharmacy_id FROM retail_orders WHERE id = ?').get(id);
+    const allowed = o && ((req.user.role === 'customer' && o.customer_id === req.user.id) || (req.user.role === 'pharmacy' && o.pharmacy_id === req.user.org_id));
+    const img = allowed && db.prepare('SELECT mime, data FROM retail_prescriptions WHERE order_id = ?').get(id);
+    if (!img) throw new HttpError(404, 'Not found');
+    res.set('Cache-Control', 'private, no-store');
+    res.type(img.mime).send(toBinary(img.data));
+  });
+
+  const ownOrder = (req, field, value) => {
+    const o = db.prepare(`SELECT * FROM retail_orders WHERE id = ? AND ${field} = ?`).get(v.int(req.params.id, 'id', { min: 1 }), value);
+    if (!o) throw new HttpError(404, 'Order not found');
+    return o;
+  };
+  const respond = (req, res, id) => res.json({ order: loadRetail(db, id, req.user) });
+
+  app.post('/api/shop/orders/:id/cancel', requireRole('customer', 'pharmacy'), (req, res) => {
+    const isCustomer = req.user.role === 'customer';
+    const o = isCustomer ? ownOrder(req, 'customer_id', req.user.id) : ownOrder(req, 'pharmacy_id', req.user.org_id);
+    const reason = v.str(req.body?.reason, 'reason', { required: false, max: 300 });
+    tx(db, () => { move(db, o.id, isCustomer ? [ST.PLACED] : [ST.CONFIRMED, ST.READY], ST.CANCELLED, req.user.id, reason); restock(db, o.id); });
+    respond(req, res, o.id);
+  });
+
+  // ---------------------------------------------------------------- the pharmacy serves the order
+
+  app.post('/api/shop/orders/:id/confirm', pharmacy, (req, res) => {
+    const o = ownOrder(req, 'pharmacy_id', req.user.org_id);
+    // Prescription medicines: confirming means the pharmacist checked the prescription.
+    const extra = o.rx_status === 'pending' ? { rx_status: 'approved' } : {};
+    tx(db, () => move(db, o.id, [ST.PLACED], ST.CONFIRMED, req.user.id, o.rx_status === 'pending' ? 'Prescription checked' : null, extra));
+    respond(req, res, o.id);
+  });
+
+  app.post('/api/shop/orders/:id/reject', pharmacy, (req, res) => {
+    const o = ownOrder(req, 'pharmacy_id', req.user.org_id);
+    const reason = v.str(req.body?.reason, 'reason', { max: 300 });
+    const extra = o.rx_status === 'pending' && req.body?.prescription_problem ? { rx_status: 'rejected' } : {};
+    tx(db, () => { move(db, o.id, [ST.PLACED], ST.REJECTED, req.user.id, reason, extra); restock(db, o.id); });
+    respond(req, res, o.id);
+  });
+
+  app.post('/api/shop/orders/:id/ready', pharmacy, (req, res) => {
+    const o = ownOrder(req, 'pharmacy_id', req.user.org_id);
+    tx(db, () => move(db, o.id, [ST.CONFIRMED], ST.READY, req.user.id, o.fulfilment === 'pickup' ? 'Ready for pickup at the pharmacy' : 'Packed, waiting for a driver'));
+    respond(req, res, o.id);
+  });
+
+  /** Pickup at the counter: the customer shows their code. */
+  app.post('/api/shop/orders/:id/handover', pharmacy, (req, res) => {
+    const o = ownOrder(req, 'pharmacy_id', req.user.org_id);
+    if (o.fulfilment !== 'pickup') throw new HttpError(409, 'This order is delivered by a driver');
+    if (o.status !== ST.READY) throw new HttpError(409, 'Order cannot move to "delivered" from its current status');
+    if (v.str(req.body?.code, 'code', { max: 10 }) !== o.code) throw new HttpError(400, 'Delivery code is incorrect');
+    tx(db, () => move(db, o.id, [ST.READY], ST.DELIVERED, req.user.id, 'Collected at the pharmacy'));
+    respond(req, res, o.id);
+  });
+
+  // ---------------------------------------------------------------- drivers
+
+  app.get('/api/shop/deliveries/available', requireRole('driver'), (req, res) => {
+    const rows = db.prepare(`SELECT r.id FROM retail_orders r WHERE r.status = ? AND r.fulfilment = 'delivery' ORDER BY r.updated_at`).all(ST.READY);
+    res.json({ jobs: rows.map((r) => loadRetail(db, r.id, req.user)) });
+  });
+
+  app.post('/api/shop/deliveries/:id/:act', requireRole('driver'), (req, res) => {
+    const id = v.int(req.params.id, 'id', { min: 1 });
+    const o = db.prepare("SELECT * FROM retail_orders WHERE id = ? AND fulfilment = 'delivery'").get(id);
+    if (!o) throw new HttpError(404, 'Delivery not found');
+    const act = req.params.act;
+    if (act === 'claim') {
+      tx(db, () => move(db, id, [ST.READY], ST.ASSIGNED, req.user.id, `Driver ${req.user.name} assigned`, { driver_id: req.user.id }));
+    } else {
+      if (o.driver_id !== req.user.id) throw new HttpError(404, 'Delivery not found');
+      if (act === 'pickup') tx(db, () => move(db, id, [ST.ASSIGNED], ST.PICKED_UP, req.user.id, 'Collected from the pharmacy, on the way'));
+      else if (act === 'deliver') {
+        if (o.status !== ST.PICKED_UP) throw new HttpError(409, 'Order has not been picked up yet');
+        if (v.str(req.body?.code, 'code', { max: 10 }) !== o.code) throw new HttpError(400, 'Delivery code is incorrect');
+        tx(db, () => move(db, id, [ST.PICKED_UP], ST.DELIVERED, req.user.id, 'Handed over to the customer'));
+      } else throw new HttpError(404, 'Not found');
+    }
+    respond(req, res, id);
+  });
+
+  // ---------------------------------------------------------------- the pharmacy's shelf and shop settings
+
+  app.get('/api/pharmacy/shelf', pharmacy, (req, res) => {
+    const items = db.prepare('SELECT * FROM shelf_items WHERE pharmacy_id = ? ORDER BY visible DESC, name').all(req.user.org_id)
+      .map((i) => ({ ...i, rx_required: !!i.rx_required, visible: !!i.visible }));
+    const s = db.prepare('SELECT retail_enabled, retail_markup, retail_delivery_fee, retail_hours FROM organizations WHERE id = ?').get(req.user.org_id);
+    res.json({ items, settings: { ...s, retail_enabled: !!s.retail_enabled } });
+  });
+
+  app.patch('/api/pharmacy/shelf/:id', pharmacy, (req, res) => {
+    const id = v.int(req.params.id, 'id', { min: 1 });
+    if (!db.prepare('SELECT 1 FROM shelf_items WHERE id = ? AND pharmacy_id = ?').get(id, req.user.org_id)) throw new HttpError(404, 'Product not found');
+    const b = req.body || {}; const p = {};
+    if (b.retail_price !== undefined) p.retail_price = v.money(b.retail_price, 'retail_price');
+    if (b.qty !== undefined) p.qty = v.int(b.qty, 'qty', { min: 0, max: 1_000_000 });
+    if (b.visible !== undefined) p.visible = b.visible ? 1 : 0;
+    if (b.rx_required !== undefined) p.rx_required = b.rx_required ? 1 : 0;
+    if (Object.keys(p).length) {
+      db.prepare(`UPDATE shelf_items SET ${Object.keys(p).map((k) => `${k} = ?`).join(', ')}, updated_at = datetime('now') WHERE id = ?`).run(...Object.values(p), id);
+    }
+    const item = db.prepare('SELECT * FROM shelf_items WHERE id = ?').get(id);
+    res.json({ item: { ...item, rx_required: !!item.rx_required, visible: !!item.visible } });
+  });
+
+  /** Add something to the shelf by hand (bought outside Maa). */
+  app.post('/api/pharmacy/shelf', pharmacy, (req, res) => {
+    const b = req.body || {};
+    const item = {
+      name: v.str(b.name, 'name', { max: 150 }), generic_name: v.str(b.generic_name, 'generic_name', { required: false, max: 150 }),
+      category: v.str(b.category, 'category', { required: false, max: 60 }), form: v.str(b.form, 'form', { required: false, max: 60 }),
+      strength: v.str(b.strength, 'strength', { required: false, max: 60 }), pack_size: v.str(b.pack_size, 'pack_size', { required: false, max: 60 }),
+      barcode: b.barcode ? String(b.barcode).replace(/\D/g, '') || null : null,
+    };
+    const price = v.money(b.retail_price, 'retail_price');
+    const qty = v.int(b.qty ?? 0, 'qty', { min: 0, max: 1_000_000 });
+    try {
+      const r = db.prepare(`INSERT INTO shelf_items (pharmacy_id, product_key, name, generic_name, category, form, strength, pack_size, barcode, rx_required, retail_price, qty)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(req.user.org_id, productKey(item), item.name, item.generic_name, item.category, item.form,
+        item.strength, item.pack_size, item.barcode, b.rx_required ? 1 : 0, price, qty);
+      res.status(201).json({ item: db.prepare('SELECT * FROM shelf_items WHERE id = ?').get(r.lastInsertRowid) });
+    } catch (e) {
+      if (/UNIQUE/.test(e.message)) throw new HttpError(409, 'This medicine is already on your shelf');
+      throw e;
+    }
+  });
+
+  app.put('/api/pharmacy/retail-settings', pharmacy, (req, res) => {
+    const b = req.body || {};
+    db.prepare('UPDATE organizations SET retail_enabled = ?, retail_markup = ?, retail_delivery_fee = ?, retail_hours = ? WHERE id = ?').run(
+      b.retail_enabled ? 1 : 0, v.int(b.retail_markup ?? 25, 'retail_markup', { min: 0, max: 300 }),
+      v.money(b.retail_delivery_fee ?? 0, 'retail_delivery_fee'), v.str(b.retail_hours, 'retail_hours', { required: false, max: 120 }), req.user.org_id);
+    res.json({ ok: true });
+  });
+
+  /** Reprice everything on the shelf from its wholesale cost with the current markup. */
+  app.post('/api/pharmacy/shelf/reprice', pharmacy, (req, res) => {
+    const markup = db.prepare('SELECT retail_markup FROM organizations WHERE id = ?').get(req.user.org_id).retail_markup;
+    const rows = db.prepare(`SELECT s.id, p.price AS cost FROM shelf_items s JOIN products p ON p.id = s.product_id WHERE s.pharmacy_id = ?`).all(req.user.org_id);
+    tx(db, () => { for (const r of rows) db.prepare('UPDATE shelf_items SET retail_price = ? WHERE id = ?').run(suggestPrice(r.cost, markup), r.id); });
+    res.json({ repriced: rows.length });
+  });
+};
+
+module.exports.RETAIL_STATUS = ST;
+
+},
+"src/retail": function (module, exports, require) {
+'use strict';
+/*
+ * B2C helpers shared by the routes: how the same medicine is recognised across
+ * pharmacies, how a pharmacy's shelf fills itself from its wholesale purchases,
+ * and what a customer is allowed to see.
+ */
+
+/** The same medicine in every pharmacy: its barcode, or else name + strength + form. */
+function productKey(p) {
+  if (p.barcode) return `b:${p.barcode}`;
+  const norm = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  return `n:${norm(p.name)}|${norm(p.strength)}|${norm(p.form)}`;
+}
+
+/** A first retail price: cost plus the pharmacy's markup, rounded up to 0.25 LYD. */
+function suggestPrice(cost, markupPercent) {
+  return Math.ceil((cost * (100 + markupPercent)) / 100 / 25) * 25;
+}
+
+/** Customers see an availability level, never the exact stock. */
+const availability = (qty) => (qty <= 0 ? 'out' : qty <= 5 ? 'low' : 'in_stock');
+
+/**
+ * A delivered wholesale order goes onto the pharmacy's shelf: known medicines get
+ * more stock, new ones are added with a suggested price (hidden until the pharmacy
+ * turns selling on, which it controls per item and for the whole shop).
+ */
+function stockShelfFromOrder(db, orderId) {
+  const order = db.prepare('SELECT pharmacy_id FROM orders WHERE id = ?').get(orderId);
+  const markup = db.prepare('SELECT retail_markup FROM organizations WHERE id = ?').get(order.pharmacy_id).retail_markup;
+  const lines = db.prepare(`
+    SELECT i.qty, i.unit_price, p.id AS product_id, p.name, p.generic_name, p.category, p.form, p.strength,
+           p.pack_size, p.barcode, p.image_url, p.rx_required
+      FROM order_items i JOIN products p ON p.id = i.product_id WHERE i.order_id = ?`).all(orderId);
+  for (const l of lines) {
+    const key = productKey(l);
+    const found = db.prepare('SELECT id FROM shelf_items WHERE pharmacy_id = ? AND product_key = ?').get(order.pharmacy_id, key);
+    if (found) {
+      db.prepare(`UPDATE shelf_items SET qty = qty + ?, image_url = COALESCE(image_url, ?), updated_at = datetime('now') WHERE id = ?`)
+        .run(l.qty, l.image_url, found.id);
+    } else {
+      db.prepare(`INSERT INTO shelf_items (pharmacy_id, product_key, product_id, name, generic_name, category, form, strength,
+          pack_size, barcode, image_url, rx_required, retail_price, qty) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+        .run(order.pharmacy_id, key, l.product_id, l.name, l.generic_name, l.category, l.form, l.strength, l.pack_size,
+          l.barcode, l.image_url, l.rx_required, suggestPrice(l.unit_price, markup), l.qty);
+    }
+  }
+  return lines.length;
+}
+
+module.exports = { productKey, suggestPrice, availability, stockShelfFromOrder };
 
 },
 "shared/payment": function (module, exports, require) {
@@ -2184,10 +2868,11 @@ module.exports = (app, { db }) => {
     active: ['active', 'listed', 'for sale', 'معروض', 'نشط', 'متاح للبيع'],
     barcode: ['barcode', 'gtin', 'ean', 'upc', 'الباركود', 'باركود', 'رمز الباركود'],
     image_url: ['image', 'image url', 'photo', 'picture', 'الصورة', 'رابط الصورة', 'صورة'],
+    rx_required: ['rx', 'prescription', 'prescription only', 'وصفة', 'وصفة طبية', 'يحتاج وصفة'],
   };
   const REQUIRED = ['sku', 'name', 'price'];
-  const TEMPLATE_HEADERS = ['رمز المنتج', 'الاسم التجاري', 'الاسم العلمي', 'الفئة', 'الشكل الدوائي', 'التركيز', 'حجم العبوة', 'السعر', 'الكمية المتوفرة', 'الحد الأدنى للطلب', 'تبريد', 'الباركود', 'رابط الصورة'];
-  const TEMPLATE_EXAMPLE = ['NP-PAN-500', 'Panadol', 'Paracetamol', 'مسكنات', 'أقراص', '500 mg', 'علبة 24', '4.50', '1200', '10', 'لا', '6221234567890', 'https://example.com/panadol.jpg'];
+  const TEMPLATE_HEADERS = ['رمز المنتج', 'الاسم التجاري', 'الاسم العلمي', 'الفئة', 'الشكل الدوائي', 'التركيز', 'حجم العبوة', 'السعر', 'الكمية المتوفرة', 'الحد الأدنى للطلب', 'تبريد', 'وصفة طبية', 'الباركود', 'رابط الصورة'];
+  const TEMPLATE_EXAMPLE = ['NP-PAN-500', 'Panadol', 'Paracetamol', 'مسكنات', 'أقراص', '500 mg', 'علبة 24', '4.50', '1200', '10', 'لا', 'لا', '6221234567890', 'https://example.com/panadol.jpg'];
 
   const norm = (s) => String(s).trim().toLowerCase().replace(/[\s_\-./()]+/g, ' ').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').trim();
   const LOOKUP = {};
@@ -2298,6 +2983,11 @@ module.exports = (app, { db }) => {
         if (!/^https:\/\/\S+$/i.test(u) || u.length > 500) return fail('bad_image_url', 'image_url', 'Image link must start with https://');
         p.image_url = u;
       }
+      if ('rx_required' in r) {
+        const b = parseBool(r.rx_required, false);
+        if (b === null) return fail('bad_yes_no', 'rx_required', 'Prescription must be yes or no');
+        p.rx_required = b;
+      }
       if ('active' in r) {
         const b = parseBool(r.active, true);
         if (b === null) return fail('bad_yes_no', 'active', 'Listed must be yes or no');
@@ -2313,7 +3003,7 @@ module.exports = (app, { db }) => {
     return { products, errors, unknownColumns: [...unknown] };
   }
 
-  const FIELDS = ['name', 'generic_name', 'category', 'form', 'strength', 'pack_size', 'price', 'stock', 'min_order_qty', 'cold_chain', 'active', 'barcode', 'image_url'];
+  const FIELDS = ['name', 'generic_name', 'category', 'form', 'strength', 'pack_size', 'price', 'stock', 'min_order_qty', 'cold_chain', 'active', 'barcode', 'image_url', 'rx_required'];
   const same = (a, b) => (typeof a === 'boolean' || typeof b === 'boolean' ? !!a === !!b : (a ?? null) === (b ?? null));
 
   /**
@@ -2717,6 +3407,87 @@ const I18N = (() => {
     'Try again': 'حاول مجدداً', 'Maa': 'Maa',
     'In this version the API cannot be reached from outside the browser.': 'في هذه النسخة لا يمكن الوصول إلى الـ API من خارج المتصفح.',
 
+    // B2C storefront & redesign (v5)
+    'Purchases': 'المشتريات', 'Customer orders': 'طلبات الزبائن', 'My shelf': 'رفّي', 'Home': 'الرئيسية', 'Account': 'حسابي',
+    'Business': 'أعمال', 'Customer': 'زبون', 'Maa Business': 'Maa للأعمال', 'Al Hayat (pharmacy)': 'صيدلية الحياة',
+    'Sign in or create an account to place your order. Your cart is kept.': 'سجّل الدخول أو أنشئ حساباً لإتمام طلبك. سلتك محفوظة.',
+    'New here?': 'جديد هنا؟', 'For pharmacies, medicine companies and drivers.': 'للصيدليات وشركات الأدوية والسائقين.',
+    'Pharmacies order from every company in one place, by list, photo or barcode.': 'تطلب الصيدليات من كل الشركات في مكان واحد، من القائمة أو بالتصوير أو الباركود.',
+    'Each company sets its own terms: full payment, deposit or credit.': 'كل شركة تحدد شروطها: دفع كامل أو دفعة مقدمة أو آجل.',
+    'What a pharmacy receives goes straight onto its shelf for customers.': 'ما تستلمه الصيدلية يُضاف مباشرة إلى رفّها المعروض للزبائن.',
+    'Drivers deliver, confirmed with a code at the door.': 'يوصل السائقون الطلبات ويؤكَّد التسليم برمز عند الباب.',
+    'Register your business': 'سجّل منشأتك',
+    'Customer (buying medicine for myself or my family)': 'زبون (أشتري الدواء لي أو لعائلتي)',
+    'Delivery address': 'عنوان التوصيل', 'Area, street, building': 'المنطقة، الشارع، المبنى', 'Already have an account?': 'لديك حساب؟',
+    'Customer deliveries': 'توصيلات الزبائن', 'Prescription medicine': 'دواء بوصفة طبية', 'No customer deliveries waiting.': 'لا توجد توصيلات زبائن بانتظارك.',
+    'Pharmacy supplies': 'توريدات الصيدليات', 'Customer: find and buy medicine': 'الزبون: ابحث عن دواء واشترِه',
+    'Start a new cart?': 'بدء سلة جديدة؟',
+    'Your cart has medicines from {name}. An order comes from one pharmacy, so adding this one empties the cart.': 'في سلتك أدوية من {name}. الطلب يكون من صيدلية واحدة، لذا ستُفرَّغ السلة عند إضافة هذا الدواء.',
+    'Start a new cart': 'ابدأ سلة جديدة', 'Added {name} to your cart': 'أُضيف {name} إلى سلتك',
+    'Limited stock': 'كمية محدودة', 'Available': 'متوفر', 'Prescription': 'وصفة طبية', 'Find by photo': 'ابحث بالصورة',
+    'Finding by photo is not set up yet.': 'البحث بالصورة غير مفعّل بعد.',
+    'Hello {name}. What do you need today?': 'أهلاً {name}، ماذا تحتاج اليوم؟',
+    'Your medicine, found and delivered.': 'دواؤك، نجده ونوصله إليك.',
+    'Search every pharmacy on Maa at once, compare prices, and get it delivered or ready for pickup.': 'ابحث في كل صيدليات Maa دفعة واحدة، قارن الأسعار، واطلبه توصيلاً أو استلمه من الصيدلية.',
+    'Medicine name, active ingredient or symptom': 'اسم الدواء أو المادة الفعالة أو العَرَض',
+    'Licensed pharmacies only': 'صيدليات مرخّصة فقط', 'Prescriptions checked by a pharmacist': 'الوصفات يراجعها صيدلي', 'Pay on delivery': 'الدفع عند الاستلام',
+    'Shop by need': 'تسوّق حسب حاجتك', 'Popular now': 'الأكثر طلباً', 'See all': 'عرض الكل', 'Pharmacies on Maa': 'صيدليات على Maa',
+    '{n} medicines': 'عدد الأدوية: {n}', '1 medicine': 'دواء واحد', 'from': 'يبدأ من', 'at 1 pharmacy': 'في صيدلية واحدة', 'at {n} pharmacies': 'في {n} صيدليات',
+    'No pharmacies are selling online yet.': 'لا توجد صيدليات تبيع عبر الإنترنت بعد.',
+    'Are you a pharmacy or a medicine company?': 'هل أنت صيدلية أو شركة أدوية؟',
+    'Order stock, get paid on your terms and sell to customers, all in Maa Business.': 'اطلب بضاعتك، واقبض بشروطك، وبِع للزبائن، كل ذلك في Maa للأعمال.',
+    'Results from your photo': 'نتائج من صورتك', 'Not found on Maa:': 'غير متوفر على Maa:', 'Clear': 'مسح',
+    'Nothing found. Try the active ingredient (for example Paracetamol) or another spelling.': 'لا نتائج. جرّب اسم المادة الفعالة (مثل Paracetamol) أو كتابة أخرى.',
+    'Back to search': 'العودة للبحث', 'Best price': 'أفضل سعر',
+    'Prescription medicine: you will add a photo of your prescription at checkout, and the pharmacist checks it before preparing your order.': 'دواء بوصفة طبية: ستضيف صورة وصفتك عند إتمام الطلب، ويراجعها الصيدلي قبل تجهيز طلبك.',
+    'Available at 1 pharmacy': 'متوفر في صيدلية واحدة', 'Available at {n} pharmacies': 'متوفر في {n} صيدليات', 'Delivery {fee}': 'التوصيل {fee}',
+    'Same active ingredient': 'بنفس المادة الفعالة',
+    'These contain the same active ingredient. Ask your pharmacist before switching, especially for long-term treatment.': 'هذه الأدوية تحتوي على نفس المادة الفعالة. استشر الصيدلي قبل التبديل، خاصة في العلاج طويل المدى.',
+    'Save {amount}': 'وفّر {amount}', 'Search this pharmacy': 'ابحث في هذه الصيدلية', 'Nothing on sale here right now.': 'لا يوجد شيء معروض هنا الآن.',
+    'Your cart is empty': 'سلتك فارغة', 'Find a medicine and add it from the pharmacy with the best price.': 'ابحث عن دواء وأضفه من الصيدلية ذات أفضل سعر.',
+    'Find medicine': 'ابحث عن دواء', 'Your cart': 'سلتك', 'Add more from this pharmacy': 'أضف المزيد من هذه الصيدلية', 'Medicines': 'الأدوية', 'Free': 'مجاناً',
+    'Pick up at the pharmacy': 'استلام من الصيدلية', 'Pickup': 'استلام', 'Pickup at the pharmacy': 'استلام من الصيدلية',
+    'The pharmacy tells you when it is ready. Show your code at the counter.': 'تُعلمك الصيدلية عندما يجهز طلبك. أظهر رمزك عند الاستلام.',
+    'Prescription needed': 'مطلوب وصفة طبية',
+    'Add a clear photo of your prescription. Only the pharmacist preparing your order can see it.': 'أضف صورة واضحة لوصفتك. لا يراها إلا الصيدلي الذي يجهّز طلبك.',
+    'Add prescription photo': 'أضف صورة الوصفة', 'Notes for the pharmacy (optional)': 'ملاحظات للصيدلية (اختياري)',
+    'You pay in cash when you receive your order. Prices are set by the pharmacy.': 'تدفع نقداً عند استلام طلبك. الأسعار تحددها الصيدلية.',
+    'Place order · {amount}': 'تأكيد الطلب · {amount}', 'Sign in to order': 'سجّل الدخول لإتمام الطلب',
+    'Add a photo of your prescription first.': 'أضف صورة الوصفة أولاً.', 'Order placed. The pharmacy has it now.': 'تم إرسال طلبك إلى الصيدلية.',
+    'Waiting for the pharmacy': 'بانتظار الصيدلية', 'Not accepted': 'لم يُقبل', 'Ready': 'جاهز',
+    'Driver on the way to the pharmacy': 'السائق في الطريق إلى الصيدلية', 'On the way to you': 'في الطريق إليك',
+    'Waiting for a driver': 'بانتظار سائق', 'Collected': 'تم الاستلام', 'Preparing': 'قيد التجهيز', 'No orders yet': 'لا توجد طلبات بعد',
+    'The pharmacist is checking your prescription.': 'الصيدلي يراجع وصفتك.', 'The pharmacy will confirm your order shortly.': 'ستؤكد الصيدلية طلبك قريباً.',
+    'Your medicines are being prepared.': 'يجري تجهيز أدويتك.', 'Come to the pharmacy and show your code at the counter.': 'تعال إلى الصيدلية وأظهر رمزك عند الاستلام.',
+    'A driver will collect it soon.': 'سيستلمه سائق قريباً.', 'A driver is collecting your order from the pharmacy.': 'السائق يستلم طلبك من الصيدلية.',
+    'Your order is on its way. Give the driver your code when it arrives.': 'طلبك في الطريق. أعطِ السائق رمزك عند الوصول.',
+    'Get well soon.': 'نتمنى لك الشفاء العاجل.', 'Your pickup code': 'رمز الاستلام', 'Your delivery code': 'رمز التسليم الخاص بك',
+    'Total, paid in cash': 'الإجمالي، يُدفع نقداً', 'Cancel this order?': 'إلغاء هذا الطلب؟',
+    'The pharmacy has not started preparing it yet.': 'لم تبدأ الصيدلية تجهيزه بعد.', 'Order cancelled': 'تم إلغاء الطلب',
+    'Your address, phone and prescriptions are shared only with the pharmacy that serves your order, and the driver who delivers it.': 'عنوانك وهاتفك ووصفاتك لا يراها إلا الصيدلية التي تخدم طلبك والسائق الذي يوصله.',
+    'Check prescription': 'راجع الوصفة', 'I checked the prescription and it matches the order': 'راجعتُ الوصفة وهي مطابقة للطلب',
+    'Accept and prepare': 'قبول وتجهيز', 'Decline': 'رفض', 'Packed · call a driver': 'تم التجهيز · اطلب سائقاً',
+    'Code the customer shows': 'الرمز الذي يظهره الزبون', 'Hand over': 'تسليم', 'Collected from the pharmacy': 'تم الاستلام من الصيدلية',
+    'Collect {amount} in cash from the customer': 'حصّل {amount} نقداً من الزبون', 'Visible only to your pharmacy.': 'لا تراها إلا صيدليتك.',
+    'Shown once you take the job': 'يظهر بعد استلامك المهمة', 'Check the prescription first, then tick the box.': 'راجع الوصفة أولاً ثم علّم المربع.',
+    'Decline this order': 'رفض هذا الطلب', 'Reason (the customer sees it)': 'السبب (يراه الزبون)', 'The problem is the prescription': 'المشكلة في الوصفة',
+    'The medicines go back on your shelf.': 'تعود الأدوية إلى رفّك.',
+    '6-digit code from the customer': 'رمز الزبون (6 أرقام)',
+    'What customers can buy from you. Medicines you receive through Maa are added here automatically with a suggested price.': 'ما يمكن للزبائن شراؤه منك. الأدوية التي تستلمها عبر Maa تُضاف هنا تلقائياً بسعر مقترح.',
+    'Sell to customers on Maa': 'البيع للزبائن على Maa',
+    'Customers see your prices and whether something is available, never your costs, suppliers or stock counts.': 'يرى الزبائن أسعارك وتوفّر الصنف فقط، ولا يرون أبداً تكلفتك أو مورّديك أو كميات مخزونك.',
+    'Markup for new items (%)': 'هامش الربح للأصناف الجديدة (%)', 'Delivery fee ({currency})': 'رسوم التوصيل ({currency})', 'Opening hours': 'ساعات العمل',
+    'e.g. Every day 9 am – 11 pm': 'مثال: كل يوم 9 ص – 11 م',
+    'Save shop settings': 'حفظ إعدادات المتجر', 'Reprice all from cost': 'إعادة التسعير من التكلفة', 'Add an item': 'إضافة صنف',
+    'Search your shelf': 'ابحث في رفّك', 'On sale': 'معروض للبيع', '{n} items on your shelf': 'الأصناف على رفّك: {n}',
+    'Your shelf fills up as your Maa orders are delivered. You can also add items by hand.': 'يمتلئ رفّك كلما وصلتك طلباتك عبر Maa، ويمكنك أيضاً إضافة أصناف يدوياً.',
+    'Shop settings saved': 'تم حفظ إعدادات المتجر', 'Reprice your shelf?': 'إعادة تسعير رفّك؟',
+    'Every item bought through Maa gets cost plus your markup. Prices you set by hand are replaced.': 'كل صنف اشتريته عبر Maa يُسعَّر بالتكلفة مع هامش ربحك، وتُستبدل الأسعار التي عدّلتها يدوياً.',
+    'Reprice': 'إعادة التسعير', 'Saved': 'تم الحفظ', 'Price ({currency})': 'السعر ({currency})', 'Added': 'تمت الإضافة', '{n} prices updated': 'تم تحديث الأسعار: {n}',
+    // retail timeline notes written by the server
+    'Prescription checked': 'تمت مراجعة الوصفة', 'Ready for pickup at the pharmacy': 'جاهز للاستلام من الصيدلية', 'Packed, waiting for a driver': 'تم التجهيز، بانتظار سائق',
+    'Collected from the pharmacy, on the way': 'تم الاستلام من الصيدلية، في الطريق', 'Handed over to the customer': 'تم التسليم للزبون', 'Collected at the pharmacy': 'استُلم من الصيدلية',
+
     'Request failed ({status})': 'تعذّر تنفيذ العملية ({status})',
   };
 
@@ -2768,6 +3539,14 @@ const I18N = (() => {
     [/^Saving failed/, 'فشل الحفظ. تحقّق من الاتصال وحاول مجدداً.'],
     [/^Could not load the shared data/, 'تعذّر تحميل البيانات المشتركة. تحقّق من الاتصال وأعد تحميل الصفحة.'],
     [/^The shared data is not available$/, 'البيانات المشتركة غير متاحة'],
+    [/^This medicine is not available right now$/, 'هذا الدواء غير متوفر الآن'],
+    [/^This pharmacy is not selling online right now$/, 'هذه الصيدلية لا تبيع عبر الإنترنت الآن'],
+    [/^One of the medicines is no longer available$/, 'أحد الأدوية لم يعد متوفراً'],
+    [/^Not enough (.+) at this pharmacy right now$/, 'الكمية المتوفرة من $1 في هذه الصيدلية لا تكفي الآن'],
+    [/^A photo of the prescription is needed/, 'يلزم إرفاق صورة الوصفة الطبية لأدوية الوصفة'],
+    [/^This medicine is already on your shelf$/, 'هذا الدواء موجود على رفّك بالفعل'],
+    [/^This order is delivered by a driver$/, 'هذا الطلب يُوصَّل بواسطة سائق'],
+    [/^Order cannot move to "delivered"/, 'لا يمكن تسليم الطلب في حالته الحالية'],
     [/^Internal (server )?error$/, 'حدث خطأ في الخادم. حاول مرة أخرى.'],
   ];
 
@@ -2846,7 +3625,7 @@ const when = (iso) => new Date(iso.replace(' ', 'T') + (iso.length > 10 ? 'Z' : 
 const day = (iso) => new Date(iso.slice(0, 10) + 'T00:00:00Z').toLocaleDateString(I18N.locale, { dateStyle: 'medium', timeZone: 'UTC' });
 const ltr = (s) => `<bdi dir="ltr">${esc(s)}</bdi>`;
 /** A product name keeps its own direction ("1-2-3" must not read "3-2-1" in Arabic). */
-const nm = (s) => `<bdi>${esc(s)}</bdi>`;
+const nm = (s) => (/[\u0600-\u06FF]/.test(String(s)) ? `<bdi>${esc(s)}</bdi>` : `<bdi dir="ltr">${esc(s)}</bdi>`);
 const phone = (p) => (p ? `<div><a href="tel:${esc(p.replace(/\s+/g, ''))}">${ltr(p)}</a></div>` : '');
 /** Whole number from user input, accepting Arabic-Indic digits. NaN when not a whole number. */
 const toInt = (s) => { const n = MaaImport.parseNumber(String(s ?? '').trim()); return Number.isInteger(n) ? n : NaN; };
@@ -2971,20 +3750,37 @@ function action(fn) {
 function logout() {
   state.token = null; state.user = null;
   localSet('maa.token', null);
-  location.hash = '#login';
+  location.hash = '#home';
   render();
 }
 
 // ---------------------------------------------------------------- routing
 
 const NAV = {
-  pharmacy: [['#new', 'New order'], ['#orders', 'My orders']],
-  supplier: [['#incoming', 'Orders'], ['#products', 'Products'], ['#import', 'Update products'], ['#settings', 'Payment & API']],
-  driver: [['#jobs', 'Available jobs'], ['#my-deliveries', 'My deliveries']],
-  admin: [['#admin', 'Verification'], ['#orders', 'All orders']],
+  pharmacy: [['#new', 'New order', 'box'], ['#orders', 'Purchases', 'list'], ['#shop-orders', 'Customer orders', 'bag'], ['#shelf', 'My shelf', 'store']],
+  supplier: [['#incoming', 'Orders', 'list'], ['#products', 'Products', 'box'], ['#import', 'Update products', 'upload'], ['#settings', 'Payment & API', 'card']],
+  driver: [['#jobs', 'Available jobs', 'truck'], ['#my-deliveries', 'My deliveries', 'list']],
+  admin: [['#admin', 'Verification', 'shield'], ['#orders', 'All orders', 'list']],
+  customer: [['#home', 'Home', 'home'], ['#search', 'Search', 'search'], ['#my-orders', 'My orders', 'bag'], ['#account', 'Account', 'user']],
+  guest: [['#home', 'Home', 'home'], ['#search', 'Search', 'search'], ['#login', 'Sign in', 'user']],
 };
-const HOME = { pharmacy: '#new', supplier: '#incoming', driver: '#jobs', admin: '#admin' };
-const ACTIVE_NAV = { shop: '#new', checkout: '#new', order: null };
+const HOME = { pharmacy: '#new', supplier: '#incoming', driver: '#jobs', admin: '#admin', customer: '#home' };
+const ACTIVE_NAV = { shop: '#new', checkout: '#new', order: null, medicine: '#search', pharmacy: '#home', cart: '#home', track: '#my-orders', sorder: '#shop-orders', register: '#login' };
+/** Pages anyone can open without an account: the storefront. */
+const PUBLIC_ROUTES = ['home', 'search', 'medicine', 'pharmacy', 'cart', 'login', 'register', 'business'];
+
+function drawChrome(role, route) {
+  const items = NAV[role] || [];
+  const activeHref = ACTIVE_NAV[route] !== undefined ? ACTIVE_NAV[route] : `#${route}`;
+  const link = ([href, label, icon]) => `<a href="${href}" class="${href === activeHref ? 'active' : ''}" ${href === activeHref ? 'aria-current="page"' : ''}>${ICON[icon] || ''}<span>${t(label)}</span></a>`;
+  $('#nav').innerHTML = items.map(link).join('');
+  $('#tabbar').innerHTML = items.map(link).join('');
+  document.body.classList.toggle('has-tabbar', items.length > 0);
+  const sub = $('#brandSub');
+  const business = ['pharmacy', 'supplier', 'driver', 'admin'].includes(role);
+  sub.hidden = !business;
+  sub.textContent = business ? t('Business') : '';
+}
 
 async function render() {
   clearInterval(state.refreshTimer);
@@ -2993,37 +3789,51 @@ async function render() {
   I18N.apply();
   // Routes are '#name' or '#name-12' so they survive being shared as a link.
   const h = location.hash.replace(/^#\/?/, '');
-  const m = h.match(/^(order|shop|checkout)-(\d+)$/);
-  const [route, param] = m ? [m[1], m[2]] : [h, undefined];
+  const m = h.match(/^(order|shop|checkout|sorder|track|pharmacy)-(\d+)$/);
+  let [route, param] = m ? [m[1], m[2]] : [h, undefined];
 
   const langBtn = `<button class="link" id="lang">${I18N.lang === 'ar' ? 'English' : 'العربية'}</button>`;
   const bindLang = () => { $('#lang').onclick = () => { I18N.setLang(I18N.lang === 'ar' ? 'en' : 'ar'); render(); }; };
+  const cartBtn = () => {
+    const n = cartCount();
+    return `<a class="cart-btn" href="#cart" aria-label="${t('Cart')}">${ICON.bag}${n ? `<span class="count">${n}</span>` : ''}</a>`;
+  };
 
   renderGuide();
-  if (!state.user) {
-    $('#nav').innerHTML = ''; $('#who').innerHTML = langBtn; bindLang();
-    if (SHARED) return state.sharedProblem ? renderSharedProblem(view) : renderRegister(view);
-    return route === 'register' ? renderRegister(view) : renderLogin(view);
+  const u = state.user;
+  if (!u) {
+    // Shared pilot: people arrive by invitation, so they register first (no anonymous browsing).
+    if (SHARED) { drawChrome(null, route); $('#who').innerHTML = langBtn; bindLang(); return state.sharedProblem ? renderSharedProblem(view) : renderRegister(view); }
+    if (!PUBLIC_ROUTES.includes(route)) route = 'home';
+    drawChrome('guest', route);
+    $('#who').innerHTML = `${langBtn}${route === 'login' || route === 'register' ? '' : `<a class="btn small-btn" href="#login">${t('Sign in')}</a>`}${cartBtn()}`;
+    bindLang();
+  } else {
+    if (u.role === 'customer' && route === 'login') route = 'home';
+    drawChrome(u.role, route);
+    $('#who').innerHTML = `<span class="name muted">${esc(u.organization?.name || u.name)}</span>${langBtn}${u.role === 'customer' ? cartBtn() : ''}${SHARED || u.role === 'customer' ? '' : `<button class="link" id="logout">${t('Log out')}</button>`}`;
+    $('#logout')?.addEventListener('click', logout);
+    bindLang();
+    if ((u.organization && !u.organization.verified) || !u.approved) return renderPending(view);
   }
 
-  const u = state.user;
-  const activeHref = ACTIVE_NAV[route] !== undefined ? ACTIVE_NAV[route] : `#${route}`;
-  $('#nav').innerHTML = (NAV[u.role] || []).map(([href, label]) =>
-    `<a href="${href}" class="${href === activeHref ? 'active' : ''}">${t(label)}</a>`).join('');
-  $('#who').innerHTML = `<span class="name muted">${esc(u.organization?.name || u.name)}</span>${langBtn}${SHARED ? '' : `<button class="link" id="logout">${t('Log out')}</button>`}`;
-  if (!SHARED) $('#logout').onclick = logout;
-  bindLang();
-
-  if ((u.organization && !u.organization.verified) || !u.approved) return renderPending(view);
-
   const routes = {
+    // storefront (customers and visitors)
+    home: renderStoreHome, search: renderSearch, medicine: renderMedicine, pharmacy: renderPharmacyStore, cart: renderCart,
+    login: renderLogin, register: renderRegister, business: renderLogin,
+    track: renderTrack, 'my-orders': renderMyOrders, account: renderAccount,
+    // business
     new: renderChooseSupplier, shop: renderShop, checkout: renderCheckout,
     orders: renderOrders, order: renderOrderDetail, incoming: renderOrders, 'my-deliveries': renderOrders,
     products: renderProducts, import: renderImport, settings: renderSettings,
-    jobs: renderJobs, admin: renderAdmin,
+    jobs: renderJobs, admin: renderAdmin, 'shop-orders': renderShopOrders, sorder: renderRetailOrder, shelf: renderShelf,
   };
+  const allowed = !u ? PUBLIC_ROUTES : u.role === 'customer' ? [...PUBLIC_ROUTES, 'track', 'my-orders', 'account'] : null;
   const fn = routes[route];
-  if (!fn) { location.hash = HOME[u.role]; return; }
+  if (!fn || (allowed && !allowed.includes(route)) || (u && u.role !== 'customer' && ['home', 'search', 'medicine', 'pharmacy', 'cart', 'track', 'my-orders', 'account', 'login', 'register', 'business'].includes(route))) {
+    location.hash = u ? HOME[u.role] : '#home';
+    return;
+  }
   // Each render builds a fresh page and only the newest one is shown, so a slow
   // earlier render can never overwrite the page the person has since moved to.
   const page = `${route}-${param ?? ''}`;
@@ -3037,6 +3847,7 @@ async function render() {
   $('#view').replaceWith(next);
   hydrateImages(next);
   highlightStep();
+  if (render.lastPage !== page) { window.scrollTo(0, 0); render.lastPage = page; }
 }
 
 render.seq = 0;
@@ -3044,35 +3855,47 @@ window.addEventListener('hashchange', render);
 
 // ---------------------------------------------------------------- sign in
 
-const DEMO = [
-  ['Pharmacy', 'pharmacy@maa.test'], ['Supplier', 'supplier@maa.test'],
+const DEMO_ACCOUNTS = window.maaDemo ? [
+  ['Customer', 'customer@maa.test'], ['Pharmacy', 'pharmacy@maa.test'], ['Supplier', 'supplier@maa.test'],
   ['Driver', 'driver@maa.test'], ['Admin', 'admin@maa.test'],
-];
+] : [];
 
 async function signedIn({ token, user }) {
   state.token = token; state.user = user;
   localSet('maa.token', token);
-  location.hash = HOME[user.role];
-  render();
+  const back = state.afterLogin; state.afterLogin = null;
+  const target = user.role === 'customer' && back ? back : HOME[user.role];
+  if (location.hash === target) render(); else location.hash = target;
 }
 
 function renderLogin(view) {
+  const business = location.hash === '#business';
   view.innerHTML = `
-    <div class="auth stack">
+    <div class="landing">
       <div class="card stack">
-        <h1>${t('Sign in')}</h1>
+        <h1>${t(business ? 'Maa Business' : 'Sign in')}</h1>
+        ${state.afterLogin ? `<p class="callout small">${t('Sign in or create an account to place your order. Your cart is kept.')}</p>` : ''}
         <form id="f" class="stack">
           <label>${t('Email')}<input name="email" type="email" dir="ltr" autocomplete="username" required></label>
           <label>${t('Password')}<input name="password" type="password" dir="ltr" autocomplete="current-password" required></label>
-          <button class="primary" type="submit">${t('Sign in')}</button>
+          <button class="primary big" type="submit">${t('Sign in')}</button>
         </form>
-        <p class="small muted">${t('New pharmacy, supplier company or driver?')} <a href="#register">${t('Create an account')}</a></p>
+        <p class="small muted">${t('New here?')} <a href="#register">${t('Create an account')}</a></p>
       </div>
-      <div class="card stack demo">
+      <div class="card stack">
+        <h2>${t('Maa Business')}</h2>
+        <p class="small muted">${t('For pharmacies, medicine companies and drivers.')}</p>
+        <div class="feature">${ICON.box}<span>${t('Pharmacies order from every company in one place, by list, photo or barcode.')}</span></div>
+        <div class="feature">${ICON.card}<span>${t('Each company sets its own terms: full payment, deposit or credit.')}</span></div>
+        <div class="feature">${ICON.store}<span>${t('What a pharmacy receives goes straight onto its shelf for customers.')}</span></div>
+        <div class="feature">${ICON.truck}<span>${t('Drivers deliver, confirmed with a code at the door.')}</span></div>
+        <a class="btn" href="#register" data-role="pharmacy">${t('Register your business')}</a>
+      </div>
+      ${DEMO_ACCOUNTS.length && !SHARED ? `<div class="card stack demo">
         <h2>${t('Demo accounts')}</h2>
         <p class="small muted">${t('Password for all demo accounts:')} <code dir="ltr">password123</code></p>
-        <div class="row">${DEMO.map(([l, e]) => `<button data-email="${e}">${t(l)}</button>`).join('')}</div>
-      </div>
+        <div class="row">${DEMO_ACCOUNTS.map(([l, e]) => `<button data-email="${e}">${t(l)}</button>`).join('')}</div>
+      </div>` : ''}
     </div>`;
   const f = $('#f', view);
   f.onsubmit = action(async (ev) => {
@@ -3082,9 +3905,11 @@ function renderLogin(view) {
   $$('[data-email]', view).forEach((b) => {
     b.onclick = action(async () => signedIn(await api('POST', '/api/auth/login', { email: b.dataset.email, password: 'password123' })));
   });
+  $$('[data-role]', view).forEach((a) => { a.onclick = () => { state.registerRole = a.dataset.role; }; });
 }
 
 function renderRegister(view) {
+  const role0 = state.registerRole || 'customer';
   view.innerHTML = `
     <div class="auth card stack">
       <h1>${t(SHARED ? 'Welcome to Maa' : 'Create an account')}</h1>
@@ -3092,41 +3917,52 @@ function renderRegister(view) {
       <form id="f" class="stack">
         <label>${t('I am a')}
           <select name="role" id="role">
+            <option value="customer">${t('Customer (buying medicine for myself or my family)')}</option>
             <option value="pharmacy">${t('Pharmacy (buyer)')}</option>
             <option value="supplier">${t('Pharmaceutical company / distributor (seller)')}</option>
             <option value="driver">${t('Delivery driver')}</option>
           </select>
         </label>
-        <label>${t('Your name')}<input name="name" required></label>
-        <label>${t('Email')}<input name="email" type="email" dir="ltr" required></label>
-        <label>${t('Phone')}<input name="phone" type="tel" dir="ltr" placeholder="+218 9x xxx xxxx" required></label>
-        ${SHARED ? '' : `<label>${t('Password (min 8 characters)')}<input name="password" type="password" dir="ltr" minlength="8" required></label>`}
-        <div id="org" class="stack">
-          <label>${t('Business name')}<input name="org_name" required></label>
-          <label>${t('License number')}<input name="license_no" required></label>
-          <label>${t('Address')}<input name="address" required></label>
+        <label>${t('Your name')}<input name="name" autocomplete="name" required></label>
+        <label>${t('Phone')}<input name="phone" type="tel" dir="ltr" autocomplete="tel" placeholder="+218 9x xxx xxxx" required></label>
+        <label>${t('Email')}<input name="email" type="email" dir="ltr" autocomplete="email" required></label>
+        ${SHARED ? '' : `<label>${t('Password (min 8 characters)')}<input name="password" type="password" dir="ltr" autocomplete="new-password" minlength="8" required></label>`}
+        <div id="cust" class="stack">
+          <label>${t('Delivery address')}<input name="address" autocomplete="street-address" placeholder="${t('Area, street, building')}"></label>
+          <label>${t('City')}<input name="cust_city" autocomplete="address-level2"></label>
+        </div>
+        <div id="org" class="stack" hidden>
+          <label>${t('Business name')}<input name="org_name"></label>
+          <label>${t('License number')}<input name="license_no"></label>
+          <label>${t('Address')}<input name="org_address"></label>
           <label>${t('City')}<input name="city"></label>
+          <p class="small muted">${t('Licenses are checked by Maa before you can buy or sell.')}</p>
         </div>
         <div id="veh" hidden><label>${t('Vehicle')}<input name="vehicle" placeholder="${t('e.g. Motorbike, Van')}"></label></div>
-        <p class="small muted">${t('Licenses are checked by Maa before you can buy or sell.')}</p>
-        <button class="primary" type="submit">${t('Create an account')}</button>
+        <button class="primary big" type="submit">${t('Create an account')}</button>
       </form>
-      ${SHARED ? '' : `<p class="small"><a href="#login">${t('Back to sign in')}</a></p>`}
+      ${SHARED ? '' : `<p class="small">${t('Already have an account?')} <a href="#login">${t('Sign in')}</a></p>`}
     </div>`;
   const f = $('#f', view);
-  $('#role', view).onchange = () => {
-    const driver = $('#role', view).value === 'driver';
-    $('#org', view).hidden = driver;
-    $('#veh', view).hidden = !driver;
-    $$('input[name=org_name], input[name=license_no], input[name=address]', view).forEach((i) => { i.required = !driver; });
+  const sync = () => {
+    const role = $('#role', view).value;
+    const org = role === 'pharmacy' || role === 'supplier';
+    $('#org', view).hidden = !org;
+    $('#cust', view).hidden = role !== 'customer';
+    $('#veh', view).hidden = role !== 'driver';
+    $$('input[name=org_name], input[name=license_no], input[name=org_address]', view).forEach((i) => { i.required = org; });
   };
+  $('#role', view).value = role0;
+  $('#role', view).onchange = sync;
+  sync();
   f.onsubmit = action(async (ev) => {
     ev.preventDefault();
     const d = Object.fromEntries(new FormData(f));
     // In the shared pilot the Claude account is the login; the password is never used.
     const password = SHARED ? Array.from(crypto.getRandomValues(new Uint8Array(18)), (b) => b.toString(16).padStart(2, '0')).join('') : d.password;
     const body = { role: d.role, name: d.name, email: d.email, phone: d.phone, password, vehicle: d.vehicle };
-    if (d.role !== 'driver') body.organization = { name: d.org_name, license_no: d.license_no, address: d.address, city: d.city };
+    if (d.role === 'customer') Object.assign(body, { address: d.address || undefined, city: d.cust_city || undefined });
+    if (d.role === 'pharmacy' || d.role === 'supplier') body.organization = { name: d.org_name, license_no: d.license_no, address: d.org_address, city: d.city };
     signedIn(await api('POST', '/api/auth/register', body));
   });
 }
@@ -3557,7 +4393,35 @@ function openSheet(html) {
   return { el: back.querySelector('.sheet'), close, open: () => isOpen, onClose: (f) => closers.push(f) };
 }
 
+const svg = (d, extra = '') => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 const ICON = {
+  home: svg('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>'),
+  search: svg('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>'),
+  bag: svg('<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'),
+  user: svg('<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>'),
+  list: svg('<path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/>'),
+  box: svg('<path d="m3.5 7.5 8.5-4 8.5 4v9l-8.5 4-8.5-4z"/><path d="m3.5 7.5 8.5 4 8.5-4M12 11.5v9"/>'),
+  store: svg('<path d="M4 9.5V20h16V9.5"/><path d="M3 9.5 5 4h14l2 5.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0"/><path d="M10 20v-5h4v5"/>'),
+  truck: svg('<path d="M3 6.5h11v10H3zM14 10h3.8l3.2 3.4v3.1H14"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>'),
+  upload: svg('<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4.5 15v4.5h15V15"/>'),
+  card: svg('<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/>'),
+  shield: svg('<path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>'),
+  pill: svg('<rect x="3.5" y="8.5" width="17" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="m9.6 8.6 4.8 6.8"/>'),
+  check: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+  clock: svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  pin: svg('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>'),
+  rx: svg('<path d="M6 20V4.5h5.5a3.7 3.7 0 0 1 0 7.4H6M10.5 12l7 8M17.5 13.5l-4 5"/>'),
+  lock: svg('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>'),
+  cash: svg('<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>'),
+  heart: svg('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/>'),
+  drop: svg('<path d="M12 3.5S6 10.2 6 14a6 6 0 0 0 12 0c0-3.8-6-10.5-6-10.5Z"/>'),
+  thermo: svg('<path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0Z"/><path d="M12 9v7"/>'),
+  leaf: svg('<path d="M5 19c0-8 5-13.5 14-14 0 8.5-5 14-12.5 14"/><path d="M5 19c3-4 6-6.5 9.5-8"/>'),
+  stomach: svg('<path d="M9 3.5v4c0 2-2.5 2.5-2.5 6a5.5 5.5 0 0 0 11 .5c0-3-3-3.5-3-6V3.5"/>'),
+  lungs: svg('<path d="M12 4v8M12 12c-1.5 1-2.5.5-3.5-1M12 12c1.5 1 2.5.5 3.5-1"/><path d="M8.5 8C5 8 4 13 4 16.5S5.5 20 7.5 20 10 18.5 10 16V10M15.5 8c3.5 0 4.5 5 4.5 8.5S18.5 20 16.5 20 14 18.5 14 16V10"/>'),
+  throat: svg('<path d="M8 3.5c0 5 1.5 7 4 7s4-2 4-7M9.5 20.5V14h5v6.5"/>'),
+  capsule: svg('<rect x="7.5" y="3" width="9" height="18" rx="4.5"/><path d="M7.5 12h9"/>'),
+  arrow: svg('<path d="M14 6l-6 6 6 6"/>', 'class="flip"'),
   camera: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
   barcode: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6v12M7 6v12M11 6v12M14 6v12M17 6v12M20 6v12"/></svg>',
 };
@@ -3680,6 +4544,13 @@ async function renderOrders(view) {
   $$('[data-tab]', view).forEach((b) => {
     b.onclick = () => { tabState[role] = Number(b.dataset.tab); localSet('maa.tabs', JSON.stringify(tabState)); render(); };
   });
+  if (role === 'driver') {
+    const { orders: mine } = await api('GET', '/api/shop/orders');
+    view.insertAdjacentHTML('beforeend', `<div class="section-head"><h2>${t('Customer deliveries')}</h2></div>
+      ${mine.length ? `<div class="order-list">${mine.map((o) => `<a class="card order-card" href="#sorder-${o.id}">
+        <div class="row spread"><strong>${t('Order #{id}', { id: o.id })} · ${esc(o.pharmacy_name)}</strong>${retailPill(o)}</div>
+        <div class="small muted">${esc(o.address || '')}</div></a>`).join('')}</div>` : `<div class="card empty">${t('Nothing here yet.')}</div>`}`);
+  }
   state.refreshTimer = setInterval(() => { if (!document.hidden) render(); }, 20000);
 }
 
@@ -3945,6 +4816,7 @@ async function renderProducts(view) {
         </div>` : `<p class="small muted">${t('You can add a photo after saving the product.')}</p>`}
         <div class="row">
           <label class="check"><input type="checkbox" name="cold_chain" ${e.cold_chain ? 'checked' : ''}> ${t('Needs cold chain')}</label>
+          <label class="check"><input type="checkbox" name="rx_required" ${e.rx_required ? 'checked' : ''}> ${t('Prescription medicine')}</label>
           <label class="check"><input type="checkbox" name="active" ${!e.id || e.active ? 'checked' : ''}> ${t('Listed for sale')}</label>
         </div>
         <div class="row">
@@ -3978,7 +4850,7 @@ async function renderProducts(view) {
       const d = Object.fromEntries(new FormData(f));
       const body = {
         ...d, price: toAmount(d.price), stock: toInt(d.stock), min_order_qty: toInt(d.min_order_qty),
-        cold_chain: !!d.cold_chain, active: !!d.active,
+        cold_chain: !!d.cold_chain, rx_required: !!d.rx_required, active: !!d.active,
       };
       if (e.id) await api('PATCH', `/api/supplier/products/${e.id}`, body);
       else await api('POST', '/api/supplier/products', body);
@@ -4014,7 +4886,7 @@ async function renderProducts(view) {
 const FIELD_LABEL = {
   sku: 'Product code (SKU)', name: 'Brand name', generic_name: 'Generic name', category: 'Category', form: 'Form', strength: 'Strength',
   pack_size: 'Pack size', price: 'Price', stock: 'Stock', min_order_qty: 'Minimum order', cold_chain: 'Needs cold chain', active: 'Listed for sale',
-  barcode: 'Barcode', image_url: 'Photo link',
+  barcode: 'Barcode', image_url: 'Photo link', rx_required: 'Prescription medicine',
 };
 const IMPORT_ERROR = {
   missing_columns: 'Required columns are missing: {value}', missing_sku: 'Product code is empty', duplicate_sku: 'Product code {value} appears more than once',
@@ -4027,7 +4899,7 @@ const IMPORT_ERROR = {
 const importError = (e) => t(IMPORT_ERROR[e.code] || e.message, {
   value: e.code === 'missing_columns' ? String(e.value).split(', ').map((f) => t(FIELD_LABEL[f] || f)).join('، ') : esc(e.value ?? ''),
 });
-const fieldValue = (f, v) => (f === 'image_url' ? t(v ? 'New photo' : 'No photo') : f === 'price' ? money(v) : f === 'cold_chain' || f === 'active' ? t(v ? 'Yes' : 'No') : esc(v ?? '—'));
+const fieldValue = (f, v) => (f === 'image_url' ? t(v ? 'New photo' : 'No photo') : f === 'price' ? money(v) : f === 'cold_chain' || f === 'active' || f === 'rx_required' ? t(v ? 'Yes' : 'No') : esc(v ?? '—'));
 
 /** Rows read from an uploaded file (or the sample), kept while the preview is open. */
 const importState = { rows: null, fileName: null, hideMissing: false, skipErrors: false, result: null };
@@ -4176,7 +5048,7 @@ async function renderImport(view) {
     sample.onclick = action(async () => {
       // A realistic update: new prices and stock for some products, one new product, one mistake.
       const h = MaaImport.TEMPLATE_HEADERS;
-      const row = (p) => ({ [h[0]]: p.sku, [h[1]]: p.name, [h[2]]: p.generic_name || '', [h[3]]: p.category || '', [h[4]]: p.form || '', [h[5]]: p.strength || '', [h[6]]: p.pack_size || '', [h[7]]: (p.price / 100).toFixed(2), [h[8]]: String(p.stock), [h[9]]: String(p.min_order_qty), [h[10]]: p.cold_chain ? 'نعم' : 'لا', [h[11]]: p.barcode || '' });
+      const row = (p) => ({ [h[0]]: p.sku, [h[1]]: p.name, [h[2]]: p.generic_name || '', [h[3]]: p.category || '', [h[4]]: p.form || '', [h[5]]: p.strength || '', [h[6]]: p.pack_size || '', [h[7]]: (p.price / 100).toFixed(2), [h[8]]: String(p.stock), [h[9]]: String(p.min_order_qty), [h[10]]: p.cold_chain ? 'نعم' : 'لا', [h[11]]: p.rx_required ? 'نعم' : 'لا', [h[12]]: p.barcode || '' });
       st.rows = products.filter((p) => p.active).map((p, i) => (i < 3 ? row({ ...p, price: Math.round(p.price * 1.05), stock: p.stock + 100 }) : row(p)));
       st.rows.push(row({ sku: 'NEW-FUC-15', name: 'Fucidin', generic_name: 'Fusidic acid', category: 'مضادات حيوية', form: 'كريم', strength: '2%', pack_size: 'أنبوب 15 غ', price: 2200, stock: 80, min_order_qty: 5 }));
       st.rows.push({ ...row({ sku: 'NEW-ERR-1', name: 'Vitamin C', price: 0, stock: 10, min_order_qty: 1 }), [h[7]]: 'غير معروف' });
@@ -4194,7 +5066,7 @@ async function renderImport(view) {
       XLSX.writeFile(wb, name);
     };
     $('#tpl', view).onclick = () => save([MaaImport.TEMPLATE_HEADERS, MaaImport.TEMPLATE_EXAMPLE], 'maa-products-template.xlsx');
-    $('#export', view).onclick = () => save([MaaImport.TEMPLATE_HEADERS, ...products.map((p) => [p.sku, p.name, p.generic_name, p.category, p.form, p.strength, p.pack_size, (p.price / 100).toFixed(2), p.stock, p.min_order_qty, p.cold_chain ? 'نعم' : 'لا', p.barcode || '', /^https:/.test(p.image_url || '') ? p.image_url : ''])], 'maa-products.xlsx');
+    $('#export', view).onclick = () => save([MaaImport.TEMPLATE_HEADERS, ...products.map((p) => [p.sku, p.name, p.generic_name, p.category, p.form, p.strength, p.pack_size, (p.price / 100).toFixed(2), p.stock, p.min_order_qty, p.cold_chain ? 'نعم' : 'لا', p.rx_required ? 'نعم' : 'لا', p.barcode || '', /^https:/.test(p.image_url || '') ? p.image_url : ''])], 'maa-products.xlsx');
   }
 
   if (st.result) drawPreview();
@@ -4299,9 +5171,18 @@ Content-Type: application/json
 // ---------------------------------------------------------------- driver
 
 async function renderJobs(view) {
-  const { jobs } = await api('GET', '/api/deliveries/available');
+  const [{ jobs }, { jobs: shopJobs }] = await Promise.all([api('GET', '/api/deliveries/available'), api('GET', '/api/shop/deliveries/available')]);
   view.innerHTML = `
     <h1>${t('Available jobs')}</h1>
+    <div class="section-head"><h2>${t('Customer deliveries')}</h2><span class="small muted">${shopJobs.length}</span></div>
+    ${shopJobs.length ? `<div class="grid">${shopJobs.map((o) => `
+      <a class="card stack small" href="#sorder-${o.id}" style="text-decoration:none;color:inherit">
+        <div class="row spread"><strong>${t('Order #{id}', { id: o.id })}</strong><span class="price">${money(o.delivery_fee)}</span></div>
+        <div><span class="muted">${t('Pick up')}</span><br><strong>${esc(o.pharmacy_name)}</strong><br>${esc([o.pharmacy_address, o.pharmacy_city].filter(Boolean).join(', '))}</div>
+        <div><span class="muted">${t('Drop off')}</span><br>${esc(o.address || '')}</div>
+        <div class="row"><span class="tag">${t('Collect {amount}', { amount: money(o.total) })}</span></div>
+      </a>`).join('')}</div>` : `<div class="card empty">${t('No customer deliveries waiting.')}</div>`}
+    <div class="section-head"><h2>${t('Pharmacy supplies')}</h2><span class="small muted">${jobs.length}</span></div>
     ${jobs.length ? `<div class="grid">${jobs.map((j) => `
       <div class="card stack small">
         <div class="row spread"><strong>${t('Order #{id}', { id: j.id })}</strong><span class="price">${money(j.delivery_fee)}</span></div>
@@ -4427,6 +5308,7 @@ function renderGuide() {
         ${done ? `<div class="row guide-done"><span>${t('Done! The order was delivered. Try another order, or open the admin page.')}</span>
           <button class="primary small-btn" id="restart">${t('Start a new order')}</button></div>` : ''}
         <div class="row small also"><span class="muted">${t('Also try:')}</span>
+          <button class="link" data-also-customer="home">${t('Customer: find and buy medicine')}</button>
           <button class="link" data-also-pharmacy="new">${t('Pharmacy: order by photo or barcode')}</button>
           <button class="link" data-also="import">${t('Company: update products from Excel')}</button>
           <button class="link" data-also="settings">${t('Company: payment options')}</button></div>`}
@@ -4442,6 +5324,7 @@ function renderGuide() {
   $('#resetDemo', el).onclick = () => window.maaResetDemo();
   $$('[data-switch]', el).forEach((b) => { b.onclick = action(() => switchTo(b.dataset.switch)); });
   $$('[data-also]', el).forEach((b) => { b.onclick = action(() => switchTo('supplier@maa.test', `#${b.dataset.also}`)); });
+  $$('[data-also-customer]', el).forEach((b) => { b.onclick = action(() => switchTo('customer@maa.test', '#home')); });
   $$('[data-also-pharmacy]', el).forEach((b) => { b.onclick = action(() => switchTo('pharmacy@maa.test', `#${b.dataset.alsoPharmacy}`)); });
   const go = $('#goStep', el);
   if (go) {
@@ -4500,14 +5383,627 @@ async function bootShared() {
 
 // ---------------------------------------------------------------- boot
 
-(async function boot() {
+async function boot() {
   try { state.config = await api('GET', '/api/config'); } catch { /* use defaults */ }
   if (SHARED) { await bootShared(); return; }
   if (state.token) {
     try { state.user = (await api('GET', '/api/me')).user; } catch { state.token = null; localSet('maa.token', null); }
   }
   render();
-})();
+}
+// Start once every script on the page (shop.js included) has run.
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
+
+</script>
+  <script>
+'use strict';
+/*
+ * Maa for customers (B2C), and the pharmacy and driver sides of customer orders.
+ * Uses the helpers defined in app.js ($, t, api, money, thumb, openSheet, ICON, ...).
+ *
+ * The storefront never shows a pharmacy's costs, suppliers or exact stock: the
+ * server only sends retail prices and an availability level.
+ */
+
+// ---------------------------------------------------------------- cart (one pharmacy at a time)
+
+state.cart = readJson('maa.shopcart', null);
+const saveCart = () => localSet('maa.shopcart', state.cart ? JSON.stringify(state.cart) : null);
+function cartCount() {
+  return state.cart ? Object.values(state.cart.items).reduce((n, i) => n + i.qty, 0) : 0;
+}
+function cartTotals() {
+  const c = state.cart;
+  if (!c) return { subtotal: 0, items: [] };
+  const items = Object.entries(c.items).map(([id, i]) => ({ id: Number(id), ...i }));
+  return { items, subtotal: items.reduce((s, i) => s + i.price * i.qty, 0), rx: items.some((i) => i.rx_required) };
+}
+/** Add from an offer. A cart holds one pharmacy; switching asks first. */
+async function addToCart(offer, med, qty = 1) {
+  if (state.cart && state.cart.pharmacy_id !== offer.pharmacy_id && Object.keys(state.cart.items).length) {
+    const ok = await confirmSheet(t('Start a new cart?'), t('Your cart has medicines from {name}. An order comes from one pharmacy, so adding this one empties the cart.', { name: esc(state.cart.pharmacy_name) }), t('Start a new cart'));
+    if (!ok) return false;
+    state.cart = null;
+  }
+  state.cart ||= { pharmacy_id: offer.pharmacy_id, pharmacy_name: offer.pharmacy_name, delivery_fee: offer.delivery_fee, items: {} };
+  const cur = state.cart.items[offer.item_id];
+  state.cart.items[offer.item_id] = {
+    qty: Math.min(50, (cur?.qty || 0) + qty), name: med.name, strength: med.strength, pack_size: med.pack_size,
+    price: offer.price, image_url: med.image_url, rx_required: !!med.rx_required,
+  };
+  saveCart();
+  toast(t('Added {name} to your cart', { name: med.name }));
+  refreshCartBadge();
+  return true;
+}
+function refreshCartBadge() {
+  const btn = $('.cart-btn');
+  if (!btn) return;
+  const n = cartCount();
+  btn.innerHTML = `${ICON.bag}${n ? `<span class="count">${n}</span>` : ''}`;
+}
+function confirmSheet(title, text, yes) {
+  return new Promise((resolve) => {
+    const sh = openSheet(`<h2>${title}</h2><p>${text}</p><div class="row"><button class="primary" id="yes">${yes}</button><button id="no">${t('Cancel')}</button></div>`);
+    sh.onClose(() => resolve(false));
+    $('#yes', sh.el).onclick = () => { resolve(true); sh.close(); };
+    $('#no', sh.el).onclick = () => sh.close();
+  });
+}
+
+// ---------------------------------------------------------------- shared bits
+
+const CAT_ICON = {
+  'مسكنات': ['pill', 18], 'نزلات البرد': ['thermo', 200], 'الحساسية': ['leaf', 110], 'السكري': ['drop', 205],
+  'القلب والضغط': ['heart', 350], 'الجهاز الهضمي': ['stomach', 30], 'مضادات حيوية': ['capsule', 265], 'الحلق': ['throat', 330],
+  'الجهاز التنفسي': ['lungs', 185],
+};
+const catIcon = (name) => CAT_ICON[name] || ['pill', hue(name)];
+const availLabel = (a) => (a === 'low' ? `<span class="avail low">${t('Limited stock')}</span>` : `<span class="avail">${t('Available')}</span>`);
+const rxTag = (m) => (m.rx_required ? `<span class="tag rx">${ICON.rx.replace('width="20" height="20"', 'width="14" height="14"')}${t('Prescription')}</span>` : '');
+const medLine = (m) => [m.generic_name, m.form, m.pack_size].filter(Boolean).join(' · ');
+
+function medCard(m) {
+  return `<button class="med-card" data-key="${esc(m.product_key)}">
+    ${thumb(m)}
+    <span class="nm">${nm(m.name)} <span class="muted small">${esc(m.strength || '')}</span></span>
+    <span class="small muted">${esc(medLine(m))}</span>
+    <span class="row small">${rxTag(m)}</span>
+    <span class="from"><span class="small muted">${t('from')}</span><span class="price">${money(m.min_price)}</span></span>
+    <span class="small muted">${m.pharmacies === 1 ? t('at 1 pharmacy') : t('at {n} pharmacies', { n: m.pharmacies })}</span>
+  </button>`;
+}
+function resultRow(m) {
+  return `<button class="result" data-key="${esc(m.product_key)}">
+    ${thumb(m)}
+    <span class="pinfo">
+      <strong>${nm(m.name)} <span class="muted">${esc(m.strength || '')}</span></strong>
+      <span class="small muted">${esc(medLine(m))}</span>
+      <span class="row small">${rxTag(m)}<span class="muted">${m.pharmacies === 1 ? t('at 1 pharmacy') : t('at {n} pharmacies', { n: m.pharmacies })}</span></span>
+    </span>
+    <span class="price">${money(m.min_price)}</span>
+  </button>`;
+}
+function bindMedLinks(root) {
+  $$('[data-key]', root).forEach((b) => { b.onclick = () => { state.medKey = b.dataset.key; location.hash = '#medicine'; }; });
+}
+
+/** Find by photo: a pack, a strip or a prescription. */
+function photoSearch(file) {
+  const sheet = openSheet(`<h2>${t('Find by photo')}</h2>
+    <div class="photo-wrap"><img id="pv" alt=""></div><div id="pb"><p class="muted">${t('Reading the photo… this can take up to a minute.')}</p></div>`);
+  $('#pv', sheet.el).src = URL.createObjectURL(file);
+  (async () => {
+    try {
+      const r = await api('POST', '/api/shop/recognize', { image: await shrinkImage(file) });
+      if (!sheet.open()) return;
+      sheet.close();
+      state.photoResults = r;
+      state.search = { q: '', category: '' };
+      if (location.hash === '#search') render(); else location.hash = '#search';
+    } catch (e) {
+      if (!sheet.open()) return;
+      const code = e.details?.code;
+      $('#pb', sheet.el).innerHTML = `<p class="err">${esc(code === 'recognition_unavailable' ? t('Finding by photo is not set up yet.')
+        : code === 'not_granted' ? t('Photo reading needs your permission to use Claude. Allow it and try again.') : e.message)}</p><button id="cl">${t('Close')}</button>`;
+      $('#cl', sheet.el).onclick = sheet.close;
+    }
+  })();
+}
+const photoButton = (cls = 'camera') => `<label class="${cls}" for="findPhoto" title="${t('Find by photo')}" aria-label="${t('Find by photo')}">${ICON.camera.replace('width="18" height="18"', 'width="22" height="22"')}</label>
+  <input type="file" id="findPhoto" accept="image/*" hidden>`;
+function bindPhoto(root) {
+  const inp = $('#findPhoto', root);
+  if (inp) inp.onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) photoSearch(f); };
+}
+
+// ---------------------------------------------------------------- home
+
+async function renderStoreHome(view) {
+  const { categories, popular, pharmacies } = await api('GET', '/api/shop/home');
+  const u = state.user;
+  const first = u?.name ? u.name.split(/[\s(]/)[0] : '';
+  view.innerHTML = `
+    <section class="hero">
+      <h1>${first ? t('Hello {name}. What do you need today?', { name: esc(first) }) : t('Your medicine, found and delivered.')}</h1>
+      <p>${t('Search every pharmacy on Maa at once, compare prices, and get it delivered or ready for pickup.')}</p>
+      <form class="searchbox" id="hs" role="search">
+        <input id="hq" type="search" enterkeyhint="search" placeholder="${t('Medicine name, active ingredient or symptom')}" aria-label="${t('Search')}">
+        ${photoButton()}
+      </form>
+      <div class="trust">
+        <span>${ICON.shield.replace('width="20" height="20"', 'width="16" height="16"')}${t('Licensed pharmacies only')}</span>
+        <span>${ICON.rx.replace('width="20" height="20"', 'width="16" height="16"')}${t('Prescriptions checked by a pharmacist')}</span>
+        <span>${ICON.cash.replace('width="20" height="20"', 'width="16" height="16"')}${t('Pay on delivery')}</span>
+      </div>
+    </section>
+
+    ${categories.length ? `<div class="section-head"><h2>${t('Shop by need')}</h2></div>
+    <div class="cat-grid">${categories.map((c) => { const [ic, h] = catIcon(c.name); return `
+      <button class="cat-tile" data-cat="${esc(c.name)}"><span class="ic" style="--h:${h}">${ICON[ic]}</span>
+        <span>${esc(c.name)}<small>${t('{n} medicines', { n: c.n })}</small></span></button>`; }).join('')}</div>` : ''}
+
+    ${popular.length ? `<div class="section-head"><h2>${t('Popular now')}</h2><a href="#search" class="small">${t('See all')}</a></div>
+    <div class="h-scroll">${popular.map(medCard).join('')}</div>` : ''}
+
+    <div class="section-head"><h2>${t('Pharmacies on Maa')}</h2></div>
+    <div class="grid">${pharmacies.map((p) => `
+      <a class="card pharm-card" href="#pharmacy-${p.id}"><span class="ic">${ICON.store}</span>
+        <span><strong>${esc(p.name)}</strong><span class="small muted" style="display:block">${esc(p.city || '')}${p.hours ? ` · ${esc(p.hours)}` : ''}</span></span>
+        <span class="small muted">${t('{n} items', { n: p.items })}</span></a>`).join('') || `<div class="card empty">${t('No pharmacies are selling online yet.')}</div>`}
+    </div>
+    ${!u ? `<div class="card row spread" style="margin-top:1.2rem"><span><strong>${t('Are you a pharmacy or a medicine company?')}</strong>
+      <span class="small muted" style="display:block">${t('Order stock, get paid on your terms and sell to customers, all in Maa Business.')}</span></span>
+      <a class="btn" href="#business">${t('Maa Business')}</a></div>` : ''}`;
+  $('#hs', view).onsubmit = (e) => { e.preventDefault(); state.search = { q: $('#hq', view).value.trim(), category: '' }; state.photoResults = null; location.hash = '#search'; };
+  $$('[data-cat]', view).forEach((b) => { b.onclick = () => { state.search = { q: '', category: b.dataset.cat }; state.photoResults = null; location.hash = '#search'; }; });
+  bindMedLinks(view);
+  bindPhoto(view);
+}
+
+// ---------------------------------------------------------------- search
+
+async function renderSearch(view) {
+  const s = (state.search ||= { q: '', category: '' });
+  const photo = state.photoResults;
+  const params = new URLSearchParams();
+  if (s.q) params.set('q', s.q);
+  if (s.category) params.set('category', s.category);
+  const [{ results }, { categories }] = await Promise.all([
+    photo ? { results: photo.results } : api('GET', `/api/shop/search?${params}`), api('GET', '/api/shop/home'),
+  ]);
+  view.innerHTML = `
+    <form class="searchbox" id="ss" role="search" style="margin-bottom:.8rem">
+      <input id="sq" type="search" enterkeyhint="search" value="${esc(s.q)}" placeholder="${t('Medicine name, active ingredient or symptom')}" aria-label="${t('Search')}" style="box-shadow:var(--shadow-1);border:1px solid var(--line)">
+      ${photoButton('tool')}
+    </form>
+    <div class="chips"><button class="chip ${!s.category ? 'on' : ''}" data-c="">${t('All')}</button>
+      ${categories.map((c) => `<button class="chip ${s.category === c.name ? 'on' : ''}" data-c="${esc(c.name)}">${esc(c.name)}</button>`).join('')}</div>
+    ${photo ? `<div class="callout small row spread"><span>${t('Results from your photo')}${photo.not_found?.length ? ` · ${t('Not found on Maa:')} ${photo.not_found.map(esc).join('، ')}` : ''}</span>
+      <button class="link" id="clearPhoto">${t('Clear')}</button></div>` : ''}
+    <p class="small muted">${results.length === 1 ? t('1 medicine') : t('{n} medicines', { n: results.length })}</p>
+    ${results.length ? `<div class="results">${results.map(resultRow).join('')}</div>`
+      : `<div class="card empty">${t('Nothing found. Try the active ingredient (for example Paracetamol) or another spelling.')}</div>`}`;
+  const input = $('#sq', view);
+  let timer;
+  input.oninput = () => { clearTimeout(timer); timer = setTimeout(() => { state.search.q = input.value.trim(); state.photoResults = null; render(); }, 350); };
+  $('#ss', view).onsubmit = (e) => { e.preventDefault(); state.search.q = input.value.trim(); state.photoResults = null; render(); };
+  $$('[data-c]', view).forEach((b) => { b.onclick = () => { state.search.category = b.dataset.c; state.photoResults = null; render(); }; });
+  $('#clearPhoto', view)?.addEventListener('click', () => { state.photoResults = null; render(); });
+  bindMedLinks(view);
+  bindPhoto(view);
+  if (!photo) setTimeout(() => { const i = $('#sq'); if (i && document.activeElement !== i && s.q) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 0);
+}
+
+// ---------------------------------------------------------------- one medicine: where to buy it
+
+async function renderMedicine(view) {
+  if (!state.medKey) { location.hash = '#search'; return; }
+  const { medicine: m, offers, alternatives } = await api('GET', `/api/shop/medicine?key=${encodeURIComponent(state.medKey)}`);
+  const best = offers[0];
+  const back = `<p><a href="#search">${I18N.lang === 'ar' ? '→' : '←'} ${t('Back to search')}</a></p>`;
+  view.innerHTML = `${back}
+    <div class="med-hero">
+      ${thumb(m, 'xl')}
+      <div class="stack">
+        <div>
+          <h1>${nm(m.name)} <span class="muted">${esc(m.strength || '')}</span></h1>
+          <div class="muted">${esc(medLine(m))}</div>
+        </div>
+        <div class="row">${rxTag(m)}${m.category ? `<span class="tag">${esc(m.category)}</span>` : ''}</div>
+        ${best ? `<div class="best"><span><span class="tag sun">${t('Best price')}</span><span class="small" style="display:block;margin-top:.3rem">${esc(best.pharmacy_name)}</span></span>
+          <span class="price">${money(best.price)}</span></div>` : ''}
+        ${m.rx_required ? `<div class="safe-note">${ICON.rx}<span>${t('Prescription medicine: you will add a photo of your prescription at checkout, and the pharmacist checks it before preparing your order.')}</span></div>` : ''}
+        <div class="card">
+          <h2>${offers.length === 1 ? t('Available at 1 pharmacy') : t('Available at {n} pharmacies', { n: offers.length })}</h2>
+          ${offers.map((o) => `
+            <div class="offer">
+              <span><strong>${esc(o.pharmacy_name)}</strong>
+                <span class="small muted" style="display:block">${esc([o.city, o.hours].filter(Boolean).join(' · '))}</span>
+                <span class="row small">${availLabel(o.availability)}<span class="muted">${t('Delivery {fee}', { fee: money(o.delivery_fee) })}</span></span></span>
+              <span class="stack" style="justify-items:end;gap:.35rem"><span class="price">${money(o.price)}</span>
+                <button class="primary small-btn" data-offer="${o.item_id}">${t('Add to cart')}</button></span>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>
+    ${alternatives.length ? `<div class="section-head"><h2>${t('Same active ingredient')}</h2></div>
+      <div class="safe-note" style="margin-bottom:.7rem">${ICON.shield}<span>${t('These contain the same active ingredient. Ask your pharmacist before switching, especially for long-term treatment.')}</span></div>
+      <div class="h-scroll">${alternatives.map((a) => {
+        const save = best && a.min_price < best.price ? best.price - a.min_price : 0;
+        return medCard(a).replace('<span class="from">', save ? `<span class="tag sun">${t('Save {amount}', { amount: money(save) })}</span><span class="from">` : '<span class="from">');
+      }).join('')}</div>` : ''}`;
+  $$('[data-offer]', view).forEach((b) => {
+    b.onclick = action(async () => { await addToCart(offers.find((o) => String(o.item_id) === b.dataset.offer), m); });
+  });
+  bindMedLinks(view);
+}
+
+// ---------------------------------------------------------------- a pharmacy's shop
+
+async function renderPharmacyStore(view, id) {
+  const { pharmacy: p, items } = await api('GET', `/api/shop/pharmacies/${id}`);
+  view.innerHTML = `
+    <div class="card row spread" style="margin-bottom:1rem">
+      <span class="row"><span class="thumb ph" style="--h:${hue(p.name)}">${ICON.store}</span>
+        <span><h1 style="margin:0">${esc(p.name)}</h1><span class="small muted">${esc([p.address, p.city].filter(Boolean).join('، '))}</span>
+        <span class="row small muted">${p.hours ? `${ICON.clock.replace('width="20" height="20"', 'width="15" height="15"')} ${esc(p.hours)} · ` : ''}${t('Delivery {fee}', { fee: money(p.delivery_fee) })}</span></span></span>
+    </div>
+    <input id="pq" class="search" type="search" placeholder="${t('Search this pharmacy')}" aria-label="${t('Search')}">
+    <div class="results">${items.map((i) => `
+      <div class="result" data-name="${esc([i.name, i.generic_name, i.category].join(' ').toLowerCase())}">
+        ${thumb(i)}
+        <span class="pinfo"><strong>${nm(i.name)} <span class="muted">${esc(i.strength || '')}</span></strong>
+          <span class="small muted">${esc(medLine(i))}</span><span class="row small">${rxTag(i)}${availLabel(i.availability)}</span></span>
+        <span class="stack" style="justify-items:end;gap:.35rem"><span class="price">${money(i.price)}</span>
+          <button class="primary small-btn" data-item="${i.item_id}">${t('Add')}</button></span>
+      </div>`).join('') || `<div class="card empty">${t('Nothing on sale here right now.')}</div>`}</div>`;
+  $('#pq', view).oninput = (e) => { const q = e.target.value.trim().toLowerCase(); $$('[data-name]', view).forEach((r) => { r.hidden = q && !r.dataset.name.includes(q); }); };
+  $$('[data-item]', view).forEach((b) => {
+    const i = items.find((x) => String(x.item_id) === b.dataset.item);
+    b.onclick = action(() => addToCart({ ...i, pharmacy_id: p.id, pharmacy_name: p.name, delivery_fee: p.delivery_fee }, i));
+  });
+}
+
+// ---------------------------------------------------------------- cart & checkout
+
+async function renderCart(view) {
+  const c = state.cart;
+  const { items, subtotal, rx } = cartTotals();
+  if (!c || !items.length) {
+    view.innerHTML = `<div class="track-hero"><span class="ic">${ICON.bag}</span><h1>${t('Your cart is empty')}</h1>
+      <p class="muted">${t('Find a medicine and add it from the pharmacy with the best price.')}</p><a class="btn primary" href="#search">${t('Find medicine')}</a></div>`;
+    return;
+  }
+  const u = state.user;
+  const mode = state.fulfilment || 'delivery';
+  const fee = mode === 'delivery' ? c.delivery_fee : 0;
+  view.innerHTML = `
+    <h1>${t('Your cart')}</h1>
+    <div class="checkout">
+      <div class="stack">
+        <div class="card stack">
+          <div class="row spread"><h2 style="margin:0">${esc(c.pharmacy_name)}</h2><a class="small" href="#pharmacy-${c.pharmacy_id}">${t('Add more from this pharmacy')}</a></div>
+          ${items.map((i) => `
+            <div class="with-thumb" style="justify-content:space-between">
+              <span class="with-thumb">${thumb(i, 'sm')}<span><strong>${nm(i.name)}</strong> <span class="small muted">${esc([i.strength, i.pack_size].filter(Boolean).join(' · '))}</span>
+                <span class="row small">${rxTag(i)}<span class="muted">${money(i.price)}</span></span></span></span>
+              <span class="stepper"><button data-dec="${i.id}" aria-label="${t('Less')}">−</button><input value="${i.qty}" readonly aria-label="${t('Quantity')}"><button data-inc="${i.id}" aria-label="${t('More')}">+</button></span>
+            </div>`).join('')}
+          <div class="totals">
+            <div class="row spread"><span>${t('Medicines')}</span><span>${money(subtotal)}</span></div>
+            <div class="row spread"><span>${t('Delivery')}</span><span>${fee ? money(fee) : t('Free')}</span></div>
+            <div class="row spread grand"><strong>${t('Total')}</strong><strong class="price">${money(subtotal + fee)}</strong></div>
+          </div>
+        </div>
+      </div>
+      <form class="card stack" id="co">
+        <div class="seg" role="tablist"><button type="button" class="${mode === 'delivery' ? 'on' : ''}" data-mode="delivery">${t('Delivery')}</button>
+          <button type="button" class="${mode === 'pickup' ? 'on' : ''}" data-mode="pickup">${t('Pick up at the pharmacy')}</button></div>
+        ${mode === 'delivery' ? `<label>${t('Delivery address')}<input name="address" required value="${esc(u?.address || '')}" placeholder="${t('Area, street, building')}"></label>` : `<p class="small muted">${t('The pharmacy tells you when it is ready. Show your code at the counter.')}</p>`}
+        <label>${t('Phone')}<input name="phone" type="tel" dir="ltr" required value="${esc(u?.phone || '')}"></label>
+        ${rx ? `<div class="rx-box"><strong>${ICON.rx.replace('width="20" height="20"', 'width="16" height="16"')} ${t('Prescription needed')}</strong>
+          <span class="small">${t('Add a clear photo of your prescription. Only the pharmacist preparing your order can see it.')}</span>
+          <img id="rxPrev" alt="" hidden>
+          <label class="btn" for="rxFile">${ICON.camera}<span id="rxLbl">${t('Add prescription photo')}</span></label>
+          <input type="file" id="rxFile" accept="image/*" hidden></div>` : ''}
+        <label>${t('Notes for the pharmacy (optional)')}<textarea name="notes" rows="2" maxlength="500"></textarea></label>
+        <div class="safe-note">${ICON.cash}<span>${t('You pay in cash when you receive your order. Prices are set by the pharmacy.')}</span></div>
+        ${u ? `<button class="primary big" type="submit" id="placeOrder">${t('Place order · {amount}', { amount: money(subtotal + fee) })}</button>`
+          : `<button class="primary big" type="button" id="toLogin">${t('Sign in to order')}</button>`}
+      </form>
+    </div>`;
+  const change = (id, d) => {
+    const it = state.cart.items[id];
+    it.qty += d;
+    if (it.qty <= 0) delete state.cart.items[id];
+    if (!Object.keys(state.cart.items).length) state.cart = null;
+    saveCart(); render();
+  };
+  $$('[data-inc]', view).forEach((b) => { b.onclick = () => change(b.dataset.inc, 1); });
+  $$('[data-dec]', view).forEach((b) => { b.onclick = () => change(b.dataset.dec, -1); });
+  $$('[data-mode]', view).forEach((b) => { b.onclick = () => { state.fulfilment = b.dataset.mode; render(); }; });
+  let rxData = state.rxData || null;
+  const rxFile = $('#rxFile', view);
+  if (rxFile) {
+    const show = () => { if (rxData) { $('#rxPrev', view).src = rxData; $('#rxPrev', view).hidden = false; $('#rxLbl', view).textContent = t('Change photo'); } };
+    show();
+    rxFile.onchange = action(async (e) => { const f = e.target.files[0]; if (!f) return; rxData = state.rxData = await shrinkImage(f, 1800, 0.85); show(); });
+  }
+  $('#toLogin', view)?.addEventListener('click', () => { state.afterLogin = '#cart'; location.hash = '#login'; });
+  $('#co', view).onsubmit = action(async (e) => {
+    e.preventDefault();
+    if (!state.user) { state.afterLogin = '#cart'; location.hash = '#login'; return; }
+    if (rx && !rxData) throw new Error(t('Add a photo of your prescription first.'));
+    const d = Object.fromEntries(new FormData(e.currentTarget));
+    const { order } = await api('POST', '/api/shop/orders', {
+      pharmacy_id: c.pharmacy_id, items: items.map((i) => ({ item_id: i.id, qty: i.qty })), fulfilment: mode,
+      address: d.address, phone: d.phone, notes: d.notes || undefined, prescription: rx ? rxData : undefined,
+    });
+    state.cart = null; state.rxData = null; saveCart();
+    toast(t('Order placed. The pharmacy has it now.'));
+    location.hash = `#track-${order.id}`;
+  });
+}
+
+// ---------------------------------------------------------------- customer orders
+
+const RETAIL_STATUS = {
+  placed: 'Waiting for the pharmacy', confirmed: 'Being prepared', rejected: 'Not accepted', cancelled: 'Cancelled',
+  ready: 'Ready', assigned: 'Driver on the way to the pharmacy', picked_up: 'On the way to you', delivered: 'Delivered',
+};
+const retailLabel = (o) => (o.status === 'ready' ? t(o.fulfilment === 'pickup' ? 'Ready for pickup' : 'Waiting for a driver')
+  : o.status === 'delivered' && o.fulfilment === 'pickup' ? t('Collected') : t(RETAIL_STATUS[o.status] || o.status));
+const retailPill = (o) => `<span class="status ${o.status === 'confirmed' || o.status === 'ready' ? 'accepted' : o.status === 'picked_up' || o.status === 'assigned' ? 'assigned' : o.status}">${esc(retailLabel(o))}</span>`;
+function retailProgress(o) {
+  if (['rejected', 'cancelled'].includes(o.status)) return '';
+  const steps = o.fulfilment === 'pickup'
+    ? [['placed', 'Sent'], ['confirmed', 'Preparing'], ['ready', 'Ready'], ['delivered', 'Collected']]
+    : [['placed', 'Sent'], ['confirmed', 'Preparing'], ['ready', 'Packed'], ['picked_up', 'On the way'], ['delivered', 'Delivered']];
+  const rank = { placed: 0, confirmed: 1, ready: 2, assigned: 2, picked_up: o.fulfilment === 'pickup' ? 2 : 3, delivered: steps.length - 1 }[o.status];
+  return `<ol class="progress" style="--steps:${steps.length}">${steps.map(([, l], i) => `<li class="${i < rank || o.status === 'delivered' ? 'done' : i === rank ? 'current' : ''}"><span class="dot"></span><span>${t(l)}</span></li>`).join('')}</ol>`;
+}
+
+async function renderMyOrders(view) {
+  const { orders } = await api('GET', '/api/shop/orders');
+  view.innerHTML = `<h1>${t('My orders')}</h1>
+    ${orders.length ? `<div class="order-list">${orders.map((o) => `
+      <a class="card order-card" href="#track-${o.id}">
+        <div class="row spread"><strong>${esc(o.pharmacy_name)}</strong>${retailPill(o)}</div>
+        <div class="row small">${o.items.slice(0, 4).map((i) => thumb(i, 'sm')).join('')}<span class="muted">${o.items.map((i) => esc(i.name.split(' · ')[0])).join('، ')}</span></div>
+        <div class="row spread small"><span class="muted">${when(o.created_at)} · ${t(o.fulfilment === 'pickup' ? 'Pickup' : 'Delivery')}</span><strong class="price">${money(o.total)}</strong></div>
+      </a>`).join('')}</div>`
+      : `<div class="track-hero"><span class="ic">${ICON.bag}</span><h1>${t('No orders yet')}</h1><a class="btn primary" href="#search">${t('Find medicine')}</a></div>`}`;
+  state.refreshTimer = setInterval(() => { if (!document.hidden) render(); }, 20000);
+}
+
+/** The customer's live tracking page. */
+async function renderTrack(view, id) {
+  const { order: o } = await api('GET', `/api/shop/orders/${id}`);
+  const icon = { placed: 'clock', confirmed: 'box', ready: o.fulfilment === 'pickup' ? 'store' : 'box', assigned: 'truck', picked_up: 'truck', delivered: 'check', rejected: 'shield', cancelled: 'shield' }[o.status];
+  const sub = {
+    placed: o.rx_status === 'pending' ? 'The pharmacist is checking your prescription.' : 'The pharmacy will confirm your order shortly.',
+    confirmed: 'Your medicines are being prepared.',
+    ready: o.fulfilment === 'pickup' ? 'Come to the pharmacy and show your code at the counter.' : 'A driver will collect it soon.',
+    assigned: 'A driver is collecting your order from the pharmacy.',
+    picked_up: 'Your order is on its way. Give the driver your code when it arrives.',
+    delivered: 'Get well soon.',
+  }[o.status];
+  const showCode = !['delivered', 'rejected', 'cancelled'].includes(o.status);
+  const reason = ['rejected', 'cancelled'].includes(o.status) ? o.events[o.events.length - 1]?.note : null;
+  view.innerHTML = `
+    <p><a href="#my-orders">${I18N.lang === 'ar' ? '→' : '←'} ${t('My orders')}</a></p>
+    <div class="stack">
+      <div class="track-hero">
+        <span class="ic">${ICON[icon].replace('width="20" height="20"', 'width="30" height="30"')}</span>
+        <h1>${esc(retailLabel(o))}</h1>
+        ${sub ? `<p class="muted" style="margin:0">${t(sub)}</p>` : ''}
+        ${reason ? `<p class="err" style="margin:0">${esc(reason)}</p>` : ''}
+        ${showCode ? `<div class="codebox"><span class="small muted">${t(o.fulfilment === 'pickup' ? 'Your pickup code' : 'Your delivery code')}</span><span class="code" dir="ltr">${esc(o.code)}</span></div>` : ''}
+      </div>
+      ${retailProgress(o)}
+      ${o.driver_name && ['assigned', 'picked_up'].includes(o.status) ? `<div class="card row">${ICON.truck}<span><strong>${esc(o.driver_name)}</strong>${o.driver_vehicle ? ` · ${esc(o.driver_vehicle)}` : ''}${phone(o.driver_phone)}</span></div>` : ''}
+      <div class="card stack">
+        <div class="row spread"><h2 style="margin:0">${esc(o.pharmacy_name)}</h2><span class="small muted">${t('Order #{id}', { id: o.id })}</span></div>
+        <span class="small muted">${esc([o.pharmacy_address, o.pharmacy_city].filter(Boolean).join('، '))}</span>${phone(o.pharmacy_phone)}
+        ${o.items.map((i) => `<div class="with-thumb" style="justify-content:space-between"><span class="with-thumb">${thumb(i, 'sm')}<span>${nm(i.name)} × ${i.qty}</span></span><span>${money(i.line_total)}</span></div>`).join('')}
+        <div class="totals">
+          ${o.delivery_fee ? `<div class="row spread"><span>${t('Delivery')}</span><span>${money(o.delivery_fee)}</span></div>` : ''}
+          <div class="row spread grand"><strong>${t('Total, paid in cash')}</strong><strong class="price">${money(o.total)}</strong></div>
+        </div>
+        ${o.fulfilment === 'delivery' ? `<span class="small muted">${ICON.pin.replace('width="20" height="20"', 'width="15" height="15"')} ${esc(o.address)}</span>` : ''}
+        ${o.status === 'placed' ? `<button class="danger" id="cancelOrder">${t('Cancel order')}</button>` : ''}
+      </div>
+      <div class="card"><h2>${t('Tracking')}</h2><ul class="timeline">${o.events.map((e) => `<li><strong>${esc(retailLabel({ ...o, status: e.status }))}</strong><div class="small muted">${when(e.created_at)}</div></li>`).join('')}</ul></div>
+    </div>`;
+  $('#cancelOrder', view)?.addEventListener('click', action(async () => {
+    if (!(await confirmSheet(t('Cancel this order?'), t('The pharmacy has not started preparing it yet.'), t('Cancel order')))) return;
+    await api('POST', `/api/shop/orders/${o.id}/cancel`, {});
+    toast(t('Order cancelled')); render();
+  }));
+  if (!['delivered', 'rejected', 'cancelled'].includes(o.status)) state.refreshTimer = setInterval(() => { if (!document.hidden) render(); }, 12000);
+}
+
+async function renderAccount(view) {
+  const u = state.user;
+  view.innerHTML = `<h1>${t('Account')}</h1>
+    <div class="card stack">
+      <div class="with-thumb">${thumb({ name: u.name }, 'lg')}<span><strong style="font-size:1.1rem">${esc(u.name)}</strong>
+        <span class="small muted" style="display:block">${ltr(u.phone || '')} · ${ltr(u.email)}</span></span></div>
+      ${u.address ? `<div class="small">${ICON.pin.replace('width="20" height="20"', 'width="15" height="15"')} ${esc([u.address, u.city].filter(Boolean).join('، '))}</div>` : ''}
+      <div class="safe-note">${ICON.lock}<span>${t('Your address, phone and prescriptions are shared only with the pharmacy that serves your order, and the driver who delivers it.')}</span></div>
+      <div class="row"><a class="btn" href="#my-orders">${t('My orders')}</a>${SHARED ? '' : `<button class="danger" id="out">${t('Log out')}</button>`}</div>
+    </div>`;
+  $('#out', view)?.addEventListener('click', logout);
+}
+
+// ---------------------------------------------------------------- pharmacy: customer orders
+
+const SHOP_TABS = [['New', 'placed'], ['Preparing', 'confirmed'], ['Ready', 'ready,assigned,picked_up'], ['Done', 'delivered,rejected,cancelled'], ['All', '']];
+async function renderShopOrders(view) {
+  const tab = state.shopTab ?? 0;
+  const { orders } = await api('GET', `/api/shop/orders?status=${SHOP_TABS[tab][1]}`);
+  view.innerHTML = `<h1>${t('Customer orders')}</h1>
+    <div class="tabs">${SHOP_TABS.map(([l], i) => `<button data-tab="${i}" class="${i === tab ? 'on' : ''}">${t(l)}</button>`).join('')}</div>
+    ${orders.length ? `<div class="order-list">${orders.map((o) => `
+      <a class="card order-card" href="#sorder-${o.id}">
+        <div class="row spread"><strong>${t('Order #{id}', { id: o.id })} · ${esc(o.customer_name)}</strong>${retailPill(o)}</div>
+        <div class="row small">${o.rx_status === 'pending' ? `<span class="tag rx">${t('Check prescription')}</span>` : ''}
+          <span class="tag">${t(o.fulfilment === 'pickup' ? 'Pickup' : 'Delivery')}</span>
+          <span class="muted">${t('{n} items', { n: o.items.length })} · ${when(o.created_at)}</span><strong class="price" style="margin-inline-start:auto">${money(o.total)}</strong></div>
+      </a>`).join('')}</div>` : `<div class="card empty">${t('Nothing here yet.')}</div>`}`;
+  $$('[data-tab]', view).forEach((b) => { b.onclick = () => { state.shopTab = Number(b.dataset.tab); render(); }; });
+  state.refreshTimer = setInterval(() => { if (!document.hidden) render(); }, 15000);
+}
+
+/** One customer order, for the pharmacy (prepare, check prescription, hand over) or the driver (deliver). */
+async function renderRetailOrder(view, id) {
+  const { order: o } = await api('GET', `/api/shop/orders/${id}`);
+  const role = state.user.role;
+  const back = role === 'driver' ? '#jobs' : '#shop-orders';
+  let actions = '';
+  if (role === 'pharmacy') {
+    if (o.status === 'placed') {
+      actions = `${o.rx_status === 'pending' ? `<label class="check"><input type="checkbox" id="rxOk"> ${t('I checked the prescription and it matches the order')}</label>` : ''}
+        <div class="row"><button class="primary" id="confirm">${t('Accept and prepare')}</button><button class="danger" id="reject">${t('Decline')}</button></div>`;
+    } else if (o.status === 'confirmed') {
+      actions = `<div class="row"><button class="primary" id="ready">${t(o.fulfilment === 'pickup' ? 'Ready for pickup' : 'Packed · call a driver')}</button><button class="danger" id="cancel">${t('Cancel order')}</button></div>`;
+    } else if (o.status === 'ready' && o.fulfilment === 'pickup') {
+      actions = `<form id="handover" class="row"><input name="code" inputmode="numeric" maxlength="6" dir="ltr" placeholder="${t('Code the customer shows')}" required style="max-width:220px">
+        <button class="primary" type="submit">${t('Hand over')}</button></form>`;
+    }
+  } else if (role === 'driver') {
+    if (o.status === 'ready') actions = `<button class="primary" id="claim">${t('Take this delivery')}</button>`;
+    else if (o.status === 'assigned') actions = `<button class="primary" id="pickup">${t('Collected from the pharmacy')}</button>`;
+    else if (o.status === 'picked_up') {
+      actions = `<form id="deliverForm" class="row"><input name="code" inputmode="numeric" maxlength="6" dir="ltr" placeholder="${t('6-digit code from the customer')}" required style="max-width:240px">
+        <button class="primary" type="submit">${t('Confirm delivery')}</button></form>`;
+    }
+  }
+  view.innerHTML = `
+    <p><a href="${back}">${I18N.lang === 'ar' ? '→' : '←'} ${t('Back')}</a></p>
+    <div class="row spread"><h1>${t('Order #{id}', { id: o.id })}</h1>${retailPill(o)}</div>
+    ${retailProgress(o)}
+    <div class="stack">
+      ${actions ? `<div class="card stack actions">${actions}</div>` : ''}
+      ${role === 'driver' && o.fulfilment === 'delivery' ? `<div class="callout"><strong>${t('Collect {amount} in cash from the customer', { amount: money(o.total) })}</strong></div>` : ''}
+      ${role === 'pharmacy' && o.has_prescription ? `<div class="rx-box"><strong>${t('Prescription')}</strong><img id="rxImg" alt="${t('Prescription')}">
+        <span class="small muted">${t('Visible only to your pharmacy.')}</span></div>` : ''}
+      <div class="grid">
+        <div class="card stack small"><h2>${t('Customer')}</h2>
+          ${o.customer_name ? `<strong>${esc(o.customer_name)}</strong>` : `<span class="muted">${t('Shown once you take the job')}</span>`}
+          ${o.phone ? phone(o.phone) : ''}
+          ${o.fulfilment === 'delivery' ? `<span>${ICON.pin.replace('width="20" height="20"', 'width="15" height="15"')} ${esc(o.address || '')}</span>` : `<span class="tag">${t('Pickup at the pharmacy')}</span>`}
+        </div>
+        <div class="card stack small"><h2>${t('Pharmacy')}</h2><strong>${esc(o.pharmacy_name)}</strong><span>${esc([o.pharmacy_address, o.pharmacy_city].filter(Boolean).join('، '))}</span>${phone(o.pharmacy_phone)}</div>
+      </div>
+      <div class="card table-wrap"><h2>${t('Items')}</h2><table>
+        <tr><th>${t('Product')}</th><th>${t('Qty')}</th><th>${t('Total')}</th></tr>
+        ${o.items.map((i) => `<tr><td><div class="with-thumb">${thumb(i, 'sm')}<span>${nm(i.name)} ${i.rx_required ? `<span class="tag rx">${t('Prescription')}</span>` : ''}</span></div></td><td>${i.qty}</td><td>${money(i.line_total)}</td></tr>`).join('')}
+        ${o.delivery_fee ? `<tr><td colspan="2" class="muted">${t('Delivery')}</td><td>${money(o.delivery_fee)}</td></tr>` : ''}
+        <tr><td colspan="2"><strong>${t('Total')}</strong></td><td><strong>${money(o.total)}</strong></td></tr></table>
+        ${o.notes ? `<p class="small"><strong>${t('Notes:')}</strong> ${esc(o.notes)}</p>` : ''}</div>
+      <div class="card"><h2>${t('Tracking')}</h2><ul class="timeline">${o.events.map((e) => `<li><strong>${esc(retailLabel({ ...o, status: e.status }))}</strong>
+        <div class="small muted">${when(e.created_at)}${e.actor_name ? ` · ${esc(e.actor_name)}` : ''}</div>${e.note ? `<div class="small">${esc(I18N.tNote(e.note))}</div>` : ''}</li>`).join('')}</ul></div>
+    </div>`;
+
+  const post = async (path, body = {}) => { await api('POST', path, body); toast(t('Status updated')); render(); };
+  const rxImg = $('#rxImg', view);
+  if (rxImg) fetch(`/api/shop/orders/${o.id}/prescription`, { headers: { authorization: `Bearer ${state.token}` } })
+    .then((r) => (r.ok ? r.blob() : null)).then((b) => { if (b) rxImg.src = URL.createObjectURL(b); });
+  $('#confirm', view)?.addEventListener('click', action(async () => {
+    if ($('#rxOk', view) && !$('#rxOk', view).checked) throw new Error(t('Check the prescription first, then tick the box.'));
+    await post(`/api/shop/orders/${o.id}/confirm`);
+  }));
+  $('#reject', view)?.addEventListener('click', () => {
+    const sh = openSheet(`<h2>${t('Decline this order')}</h2><form id="rf" class="stack">
+      <label>${t('Reason (the customer sees it)')}<input id="rr" required maxlength="300"></label>
+      ${o.rx_status === 'pending' ? `<label class="check"><input type="checkbox" id="rxBad"> ${t('The problem is the prescription')}</label>` : ''}
+      <div class="row"><button class="danger" type="submit">${t('Decline')}</button><button type="button" id="nb">${t('Cancel')}</button></div></form>`);
+    $('#nb', sh.el).onclick = sh.close;
+    $('#rf', sh.el).onsubmit = action(async (e) => { e.preventDefault(); await api('POST', `/api/shop/orders/${o.id}/reject`, { reason: $('#rr', sh.el).value.trim(), prescription_problem: !!$('#rxBad', sh.el)?.checked }); sh.close(); toast(t('Status updated')); render(); });
+  });
+  $('#ready', view)?.addEventListener('click', action(() => post(`/api/shop/orders/${o.id}/ready`)));
+  $('#cancel', view)?.addEventListener('click', action(async () => {
+    if (!(await confirmSheet(t('Cancel this order?'), t('The medicines go back on your shelf.'), t('Cancel order')))) return;
+    await post(`/api/shop/orders/${o.id}/cancel`);
+  }));
+  $('#handover', view)?.addEventListener('submit', action(async (e) => { e.preventDefault(); await post(`/api/shop/orders/${o.id}/handover`, { code: String(toInt(new FormData(e.currentTarget).get('code'))).padStart(6, '0') }); }));
+  $('#claim', view)?.addEventListener('click', action(() => post(`/api/shop/deliveries/${o.id}/claim`)));
+  $('#pickup', view)?.addEventListener('click', action(() => post(`/api/shop/deliveries/${o.id}/pickup`)));
+  $('#deliverForm', view)?.addEventListener('submit', action(async (e) => { e.preventDefault(); await post(`/api/shop/deliveries/${o.id}/deliver`, { code: String(toInt(new FormData(e.currentTarget).get('code'))).padStart(6, '0') }); }));
+  if (!['delivered', 'rejected', 'cancelled'].includes(o.status)) state.refreshTimer = setInterval(() => { if (!document.hidden && !document.activeElement?.closest('form')) render(); }, 15000);
+}
+
+// ---------------------------------------------------------------- pharmacy: the shelf customers see
+
+async function renderShelf(view) {
+  const { items, settings: st } = await api('GET', '/api/pharmacy/shelf');
+  view.innerHTML = `<h1>${t('My shelf')}</h1>
+    <p class="muted">${t('What customers can buy from you. Medicines you receive through Maa are added here automatically with a suggested price.')}</p>
+    <form class="card stack" id="rs">
+      <label class="check opt"><input type="checkbox" name="retail_enabled" ${st.retail_enabled ? 'checked' : ''}>
+        <span><strong>${t('Sell to customers on Maa')}</strong><span class="small muted">${t('Customers see your prices and whether something is available, never your costs, suppliers or stock counts.')}</span></span></label>
+      <div class="form-grid">
+        <label>${t('Markup for new items (%)')}<input name="retail_markup" inputmode="numeric" dir="ltr" value="${st.retail_markup}"></label>
+        <label>${t('Delivery fee ({currency})', { currency: esc(state.config.currency) })}<input name="retail_delivery_fee" inputmode="decimal" dir="ltr" value="${(st.retail_delivery_fee / 100).toFixed(2)}"></label>
+        <label>${t('Opening hours')}<input name="retail_hours" value="${esc(st.retail_hours || '')}" placeholder="${t('e.g. Every day 9 am – 11 pm')}"></label>
+      </div>
+      <div class="row"><button class="primary" type="submit">${t('Save shop settings')}</button><button type="button" id="reprice">${t('Reprice all from cost')}</button></div>
+    </form>
+    <div class="section-head"><h2>${t('{n} items on your shelf', { n: items.length })}</h2><button class="link" id="addItem">${t('Add an item')}</button></div>
+    <input id="fq" class="search" type="search" placeholder="${t('Search your shelf')}" aria-label="${t('Search')}">
+    <div class="card table-wrap"><table>
+      <tr><th>${t('Product')}</th><th>${t('Price')}</th><th>${t('Stock')}</th><th>${t('Prescription')}</th><th>${t('On sale')}</th></tr>
+      ${items.map((i) => `<tr data-row="${i.id}" data-name="${esc([i.name, i.generic_name].join(' ').toLowerCase())}">
+        <td><div class="with-thumb">${thumb(i, 'sm')}<span><strong>${nm(i.name)}</strong> <span class="small muted">${esc([i.strength, i.pack_size].filter(Boolean).join(' · '))}</span></span></div></td>
+        <td><input class="num wide" data-f="retail_price" inputmode="decimal" dir="ltr" value="${(i.retail_price / 100).toFixed(2)}" aria-label="${t('Price')}"></td>
+        <td><input class="num" data-f="qty" inputmode="numeric" dir="ltr" value="${i.qty}" aria-label="${t('Stock')}"></td>
+        <td><input type="checkbox" data-f="rx_required" ${i.rx_required ? 'checked' : ''} aria-label="${t('Prescription')}" style="width:18px;height:18px"></td>
+        <td><input type="checkbox" data-f="visible" ${i.visible ? 'checked' : ''} aria-label="${t('On sale')}" style="width:18px;height:18px"></td>
+      </tr>`).join('')}
+    </table>${items.length ? '' : `<div class="empty">${t('Your shelf fills up as your Maa orders are delivered. You can also add items by hand.')}</div>`}</div>`;
+  $('#rs', view).onsubmit = action(async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.currentTarget));
+    await api('PUT', '/api/pharmacy/retail-settings', { retail_enabled: !!d.retail_enabled, retail_markup: toInt(d.retail_markup), retail_delivery_fee: toAmount(d.retail_delivery_fee), retail_hours: d.retail_hours });
+    toast(t('Shop settings saved'));
+  });
+  $('#reprice', view).onclick = action(async () => {
+    if (!(await confirmSheet(t('Reprice your shelf?'), t('Every item bought through Maa gets cost plus your markup. Prices you set by hand are replaced.'), t('Reprice')))) return;
+    const r = await api('POST', '/api/pharmacy/shelf/reprice', {});
+    toast(t('{n} prices updated', { n: r.repriced })); render();
+  });
+  // Save each change as it is made.
+  $$('[data-row]', view).forEach((row) => {
+    row.addEventListener('change', action(async (e) => {
+      const f = e.target.dataset.f;
+      if (!f) return;
+      const val = f === 'retail_price' ? toAmount(e.target.value) : f === 'qty' ? toInt(e.target.value) : e.target.checked;
+      if ((f === 'retail_price' || f === 'qty') && !(val >= 0)) throw new Error(t('Enter a whole number'));
+      await api('PATCH', `/api/pharmacy/shelf/${row.dataset.row}`, { [f]: val });
+      toast(t('Saved'));
+    }));
+  });
+  $('#fq', view).oninput = (e) => { const q = e.target.value.trim().toLowerCase(); $$('[data-row]', view).forEach((r) => { r.hidden = q && !r.dataset.name.includes(q); }); };
+  $('#addItem', view).onclick = () => {
+    const sh = openSheet(`<h2>${t('Add an item')}</h2><form id="af" class="stack"><div class="form-grid">
+      <label>${t('Brand name')}<input name="name" required></label><label>${t('Generic name')}<input name="generic_name"></label>
+      <label>${t('Strength')}<input name="strength"></label><label>${t('Form')}<input name="form"></label>
+      <label>${t('Pack size')}<input name="pack_size"></label><label>${t('Category')}<input name="category"></label>
+      <label>${t('Price ({currency})', { currency: esc(state.config.currency) })}<input name="retail_price" inputmode="decimal" dir="ltr" required></label>
+      <label>${t('Stock')}<input name="qty" inputmode="numeric" dir="ltr" value="0"></label></div>
+      <label class="check"><input type="checkbox" name="rx_required"> ${t('Prescription medicine')}</label>
+      <div class="row"><button class="primary" type="submit">${t('Add')}</button><button type="button" id="cx">${t('Cancel')}</button></div></form>`);
+    $('#cx', sh.el).onclick = sh.close;
+    $('#af', sh.el).onsubmit = action(async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(e.currentTarget));
+      await api('POST', '/api/pharmacy/shelf', { ...d, retail_price: toAmount(d.retail_price), qty: toInt(d.qty) || 0, rx_required: !!d.rx_required });
+      sh.close(); toast(t('Added')); render();
+    });
+  };
+}
 
 </script>
 </body>

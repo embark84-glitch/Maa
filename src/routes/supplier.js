@@ -7,7 +7,7 @@ const { normalizeProducts, planSync, toLatinDigits } = require('../../shared/imp
 const v = require('../validate');
 const { PRODUCT_COLS, shapeProduct } = require('./catalog');
 
-const EXISTING_COLS = 'id, sku, name, generic_name, category, form, strength, pack_size, price, stock, min_order_qty, cold_chain, active, barcode, image_url';
+const EXISTING_COLS = 'id, sku, name, generic_name, category, form, strength, pack_size, price, stock, min_order_qty, cold_chain, active, barcode, image_url, rx_required';
 const LIST_LIMIT = 300; // rows of detail returned in a preview; the counts are always complete
 
 /**
@@ -36,11 +36,11 @@ function runImport(db, orgId, rows, { hideMissing = false, dryRun = true, skipEr
 
   const bool = (b) => (b ? 1 : 0);
   tx(db, () => {
-    const ins = db.prepare(`INSERT INTO products (supplier_id, sku, name, generic_name, category, form, strength, pack_size, price, stock, min_order_qty, cold_chain, active, barcode, image_url)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+    const ins = db.prepare(`INSERT INTO products (supplier_id, sku, name, generic_name, category, form, strength, pack_size, price, stock, min_order_qty, cold_chain, active, barcode, image_url, rx_required)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
     for (const p of plan.create) {
       ins.run(orgId, p.sku, p.name, p.generic_name ?? null, p.category ?? null, p.form ?? null, p.strength ?? null, p.pack_size ?? null,
-        p.price, p.stock ?? 0, p.min_order_qty ?? 1, bool(p.cold_chain), p.active === false ? 0 : 1, p.barcode ?? null, p.image_url ?? null);
+        p.price, p.stock ?? 0, p.min_order_qty ?? 1, bool(p.cold_chain), p.active === false ? 0 : 1, p.barcode ?? null, p.image_url ?? null, bool(p.rx_required));
     }
     for (const u of plan.update) {
       const cols = Object.keys(u.changes);
@@ -77,6 +77,7 @@ module.exports = (app, { db }) => {
     take('stock', (x) => v.int(x ?? 0, 'stock', { min: 0, max: 10_000_000 }));
     take('min_order_qty', (x) => v.int(x ?? 1, 'min_order_qty', { min: 1, max: 100_000 }));
     take('cold_chain', (x) => (x ? 1 : 0));
+    take('rx_required', (x) => (x ? 1 : 0));
     take('active', (x) => (x === undefined ? 1 : x ? 1 : 0));
     take('barcode', (x) => {
       const b = x == null || x === '' ? null : toLatinDigits(String(x)).replace(/[\s-]/g, '');

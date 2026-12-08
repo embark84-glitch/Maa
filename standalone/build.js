@@ -25,7 +25,7 @@ const MODULES = [
   'standalone/demo-server', 'standalone/auth-browser', 'standalone/shared-sync',
   'src/http', 'src/store', 'src/validate', 'src/policy', 'src/seed',
   'src/routes/index', 'src/routes/auth', 'src/routes/catalog', 'src/routes/supplier',
-  'src/routes/orders', 'src/routes/deliveries', 'src/routes/admin',
+  'src/routes/orders', 'src/routes/deliveries', 'src/routes/admin', 'src/routes/shop', 'src/retail',
   'shared/payment', 'shared/import', 'shared/recognize',
 ];
 const SWAP = { 'src/auth': 'standalone/auth-browser' };
@@ -64,9 +64,10 @@ let html = read('public/index.html')
   .replace('<script src="shared/payment.js"></script>', () => '')
   .replace('<script src="shared/import.js"></script>', () => '')
   .replace('<script src="i18n.js"></script>', () => `<script src="${SQLJS}"></script>\n  <script>\n${safe(bundle())}\n</script>\n  <script>\n${safe(read('public/i18n.js'))}\n</script>`)
-  .replace('<script src="app.js"></script>', () => `<script>\n${safe(read('public/app.js'))}\n</script>`);
+  .replace('<script src="app.js"></script>', () => `<script>\n${safe(read('public/app.js'))}\n</script>`)
+  .replace('<script src="shop.js"></script>', () => `<script>\n${safe(read('public/shop.js'))}\n</script>`);
 
-for (const leftover of ['src="shared/', 'src="i18n.js"', 'src="app.js"', 'href="styles.css"']) {
+for (const leftover of ['src="shared/', 'src="i18n.js"', 'src="app.js"', 'src="shop.js"', 'href="styles.css"']) {
   if (html.includes(leftover)) throw new Error(`build: ${leftover} was not inlined; public/index.html changed?`);
 }
 

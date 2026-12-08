@@ -4,6 +4,7 @@ const { tx } = require('../store');
 const v = require('../validate');
 const { STATUS, setStatus, loadOrder } = require('./orders');
 const { collectOnDelivery } = require('../../shared/payment');
+const { stockShelfFromOrder } = require('../retail');
 
 /** Driver side: pick up packed orders from suppliers and hand them to pharmacies. */
 module.exports = (app, { db }) => {
@@ -58,7 +59,10 @@ module.exports = (app, { db }) => {
     const note = v.str(req.body?.note, 'note', { required: false, max: 300 });
     // Credit terms start counting from the day the goods arrive.
     const extra = o.payment_terms === 'credit' ? { due_date: new Date(Date.now() + o.credit_days * 86_400_000).toISOString().slice(0, 10) } : {};
-    tx(db, () => setStatus(db, o.id, [STATUS.PICKED_UP], STATUS.DELIVERED, req.user.id, note || 'Handed over to pharmacy', extra));
+    tx(db, () => {
+      setStatus(db, o.id, [STATUS.PICKED_UP], STATUS.DELIVERED, req.user.id, note || 'Handed over to pharmacy', extra);
+      stockShelfFromOrder(db, o.id); // the goods are now on the pharmacy's customer shelf
+    });
     respond(req, res, o.id);
   });
 };

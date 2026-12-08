@@ -1,4 +1,29 @@
-# Maa: pharmacy supply marketplace with built-in delivery
+# Maa: medicine marketplace for businesses and customers
+
+Maa is two apps on one platform:
+
+- **Maa Business (B2B)**: pharmacies buy from medicine companies, pay on each company's terms, and drivers deliver.
+- **Maa (B2C)**: customers search every pharmacy at once, compare prices, and order for delivery or pickup.
+
+The two are connected: when a wholesale order reaches a pharmacy, its medicines go **onto that pharmacy's
+customer shelf automatically**, with a suggested retail price (cost plus the pharmacy's markup).
+
+### B2C in short
+
+- Browse without an account: search by name, active ingredient, symptom category or barcode, or **find by photo**
+  (a pack, a strip or a prescription). Results are grouped per medicine: lowest price and how many pharmacies have it.
+- A medicine page lists every pharmacy (cheapest first, "available" or "limited stock") and **cheaper alternatives
+  with the same active ingredient**, with a reminder to ask the pharmacist before switching.
+- One pharmacy per order, cash on delivery or pickup; live tracking; a 6-digit handover code for the driver or the counter.
+- **Prescription medicines** need a prescription photo; the pharmacist ticks "checked" before preparing, or declines with a reason.
+- **Privacy by design** (`src/routes/shop.js`): customers never see a pharmacy's costs, suppliers or stock counts,
+  only retail prices and an availability level. A customer's address and phone go only to the pharmacy serving the
+  order and to the driver once they take the job; the prescription photo only to that pharmacy. Customers cannot
+  reach any B2B endpoint (tested in `test/shop.test.js`).
+- Pharmacies run their shop from **My shelf**: turn selling on, set markup, delivery fee and hours, edit prices,
+  stock, visibility and the prescription flag, reprice everything from cost.
+
+# Maa Business: pharmacy supply with built-in delivery
 
 Maa lets **pharmacies** order medicines from **pharmaceutical companies and distributors**, pay on
 each company's own terms, and receive the goods from **drivers working in the same app**.
@@ -22,7 +47,7 @@ npm start        # http://localhost:3000
 The cold-and-flu products and their pack photos come from a real Libyan pharmacy shelf; prices and barcodes are
 illustrative (barcodes use the GS1 `2…` internal-use range, so they never match a real pack).
 
-Demo logins (password `password123`): `pharmacy@maa.test`, `supplier@maa.test` (Al Wadi: full, 30 % deposit
+Demo logins (password `password123`): `customer@maa.test` (B2C), `pharmacy2@maa.test` (a second pharmacy), `pharmacy@maa.test`, `supplier@maa.test` (Al Wadi: full, 30 % deposit
 or 30-day credit up to 5,000 LYD, minimum order 100 LYD), `supplier2@maa.test` (Sahara: full or 15-day credit up
 to 2,000 LYD), `driver@maa.test`, `admin@maa.test`.
 

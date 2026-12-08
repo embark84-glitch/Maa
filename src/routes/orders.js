@@ -84,7 +84,8 @@ function listOrders(db, user, statusFilter) {
     case 'pharmacy': where = 'o.pharmacy_id = ?'; args = [user.org_id]; break;
     case 'supplier': where = 'o.supplier_id = ?'; args = [user.org_id]; break;
     case 'driver': where = 'o.driver_id = ?'; args = [user.id]; break;
-    default: where = '1 = 1'; args = [];
+    case 'admin': where = '1 = 1'; args = []; break;
+    default: where = '0 = 1'; args = []; // anyone else sees nothing
   }
   if (statusFilter) {
     const list = String(statusFilter).split(',').filter((s) => Object.values(STATUS).includes(s));
@@ -168,11 +169,13 @@ module.exports = (app, { db, deliveryFee }) => {
     res.status(201).json({ order: loadOrder(db, orderId, req.user) });
   });
 
-  app.get('/api/orders', requireRole(), (req, res) => {
+  // B2B orders: business roles only (customers have their own orders under /api/shop).
+  const business = requireRole('pharmacy', 'supplier', 'driver', 'admin');
+  app.get('/api/orders', business, (req, res) => {
     res.json({ orders: listOrders(db, req.user, req.query.status) });
   });
 
-  app.get('/api/orders/:id', requireRole(), (req, res) => {
+  app.get('/api/orders/:id', business, (req, res) => {
     const o = loadOrder(db, v.int(req.params.id, 'id', { min: 1 }), req.user);
     if (!o) throw new HttpError(404, 'Order not found');
     res.json({ order: o });

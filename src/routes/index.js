@@ -7,4 +7,5 @@ module.exports = function registerRoutes(app, ctx) {
   require('./orders')(app, ctx);
   require('./deliveries')(app, ctx);
   require('./admin')(app, ctx);
+  require('./shop')(app, ctx);
 };

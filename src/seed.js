@@ -2,6 +2,7 @@
 /** Fill the database with demo accounts and a starter catalog. Safe to re-run. */
 const { tx } = require('./store');
 const { hashPassword } = require('./auth');
+const { productKey, suggestPrice } = require('./retail');
 
 const DEMO_PASSWORD = 'password123';
 
@@ -68,6 +69,30 @@ function seed(db) {
       [s2, 'Larypro', null, 'الحلق', 'أقراص استحلاب', null, 'علبة 20', 'ML-LAR-20', 700, 320, 10, 0, 'img/products/larypro.jpg'],
     ];
     items.forEach((it, i) => product.run(...it.slice(0, 12), demoBarcode(i + 1), it[12]));
+    // Prescription-only medicines (antibiotics, insulin, heart and diabetes treatment).
+    db.prepare(`UPDATE products SET rx_required = 1 WHERE sku IN ('NP-AUG-1G','NP-CLI-300','NP-GLU-850','NP-MEL-25','NP-TAB-160','ML-LAN-100','ML-CON-5')`).run();
+
+    // ---- B2C: a second pharmacy, a customer, and both pharmacies' customer shelves ----
+    const pharmacy2 = org('pharmacy', 'صيدلية الحياة', 'PH-20877', 'حي الأندلس، شارع جرابة', 'طرابلس', '+218 91 000 0002');
+    user('هدى (صيدلانية)', 'pharmacy2@maa.test', 'pharmacy', pharmacy2, '+218 91 000 0002');
+    user('أحمد (زبون)', 'customer@maa.test', 'customer', null, '+218 93 000 0001');
+    db.prepare("UPDATE users SET address = ?, city = ? WHERE email = 'customer@maa.test'").run('حي دمشق، عمارة 4، الدور الثاني', 'طرابلس');
+    const shop = db.prepare('UPDATE organizations SET retail_enabled = 1, retail_markup = ?, retail_delivery_fee = ?, retail_hours = ? WHERE id = ?');
+    shop.run(25, 700, 'كل يوم 9 ص – 11 م', pharmacy);
+    shop.run(30, 500, 'كل يوم 8 ص – 12 م', pharmacy2);
+    const shelf = db.prepare(`INSERT INTO shelf_items (pharmacy_id, product_key, product_id, name, generic_name, category, form, strength,
+      pack_size, barcode, image_url, rx_required, retail_price, qty) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+    const stock = (pharmacyId, markup, skus) => {
+      for (const [sku, qty] of skus) {
+        const p = db.prepare('SELECT * FROM products WHERE sku = ?').get(sku);
+        shelf.run(pharmacyId, productKey(p), p.id, p.name, p.generic_name, p.category, p.form, p.strength, p.pack_size,
+          p.barcode, p.image_url, p.rx_required, suggestPrice(p.price, markup), qty);
+      }
+    };
+    stock(pharmacy, 25, [['ML-DOL-VC', 40], ['ML-ACT-RH', 25], ['ML-RHI-20', 18], ['ML-123-20', 30], ['ML-LAR-20', 4],
+      ['NP-PAN-500', 60], ['NP-BRU-400', 22], ['NP-AUG-1G', 8], ['ML-ZYR-10', 15], ['ML-NEX-40', 10], ['NP-VEN-100', 6]]);
+    stock(pharmacy2, 30, [['ML-DOL-VC', 12], ['ML-ACT-RH', 3], ['ML-123-20', 20], ['ML-LAR-20', 14], ['ML-PAN-500', 35],
+      ['NP-CLI-300', 6], ['ML-CON-5', 9], ['NP-TAB-160', 5], ['NP-MEL-25', 4], ['NP-GLU-850', 12], ['ML-ZYR-10', 9]]);
   });
   return true;
 }

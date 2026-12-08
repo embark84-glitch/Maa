@@ -5,8 +5,8 @@ const { POLICY_COLS, shapePolicy, creditOutstanding } = require('../policy');
 const v = require('../validate');
 
 const PRODUCT_COLS = `p.id, p.supplier_id, p.name, p.generic_name, p.category, p.form, p.strength, p.pack_size,
-  p.sku, p.price, p.stock, p.min_order_qty, p.cold_chain, p.active, p.barcode, p.image_url`;
-const shapeProduct = (p) => ({ ...p, cold_chain: !!p.cold_chain, active: !!p.active });
+  p.sku, p.price, p.stock, p.min_order_qty, p.cold_chain, p.active, p.barcode, p.image_url, p.rx_required`;
+const shapeProduct = (p) => ({ ...p, cold_chain: !!p.cold_chain, active: !!p.active, rx_required: !!p.rx_required });
 
 /** What pharmacies see: verified companies, their terms, and their products. */
 module.exports = (app, { db, recognize }) => {

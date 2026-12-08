@@ -17,7 +17,7 @@ function attachUser({ db, secret }, verifyToken) {
     const payload = token && verifyToken(token, secret);
     if (payload) {
       const user = db.prepare(`
-        SELECT u.id, u.name, u.email, u.phone, u.role, u.org_id, u.vehicle, u.approved, o.verified AS org_verified
+        SELECT u.id, u.name, u.email, u.phone, u.role, u.org_id, u.vehicle, u.approved, u.address, u.city, o.verified AS org_verified
           FROM users u LEFT JOIN organizations o ON o.id = u.org_id WHERE u.id = ?`).get(payload.uid);
       if (user) req.user = user;
     }

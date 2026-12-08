@@ -32,7 +32,7 @@ const when = (iso) => new Date(iso.replace(' ', 'T') + (iso.length > 10 ? 'Z' : 
 const day = (iso) => new Date(iso.slice(0, 10) + 'T00:00:00Z').toLocaleDateString(I18N.locale, { dateStyle: 'medium', timeZone: 'UTC' });
 const ltr = (s) => `<bdi dir="ltr">${esc(s)}</bdi>`;
 /** A product name keeps its own direction ("1-2-3" must not read "3-2-1" in Arabic). */
-const nm = (s) => `<bdi>${esc(s)}</bdi>`;
+const nm = (s) => (/[\u0600-\u06FF]/.test(String(s)) ? `<bdi>${esc(s)}</bdi>` : `<bdi dir="ltr">${esc(s)}</bdi>`);
 const phone = (p) => (p ? `<div><a href="tel:${esc(p.replace(/\s+/g, ''))}">${ltr(p)}</a></div>` : '');
 /** Whole number from user input, accepting Arabic-Indic digits. NaN when not a whole number. */
 const toInt = (s) => { const n = MaaImport.parseNumber(String(s ?? '').trim()); return Number.isInteger(n) ? n : NaN; };
@@ -157,20 +157,37 @@ function action(fn) {
 function logout() {
   state.token = null; state.user = null;
   localSet('maa.token', null);
-  location.hash = '#login';
+  location.hash = '#home';
   render();
 }
 
 // ---------------------------------------------------------------- routing
 
 const NAV = {
-  pharmacy: [['#new', 'New order'], ['#orders', 'My orders']],
-  supplier: [['#incoming', 'Orders'], ['#products', 'Products'], ['#import', 'Update products'], ['#settings', 'Payment & API']],
-  driver: [['#jobs', 'Available jobs'], ['#my-deliveries', 'My deliveries']],
-  admin: [['#admin', 'Verification'], ['#orders', 'All orders']],
+  pharmacy: [['#new', 'New order', 'box'], ['#orders', 'Purchases', 'list'], ['#shop-orders', 'Customer orders', 'bag'], ['#shelf', 'My shelf', 'store']],
+  supplier: [['#incoming', 'Orders', 'list'], ['#products', 'Products', 'box'], ['#import', 'Update products', 'upload'], ['#settings', 'Payment & API', 'card']],
+  driver: [['#jobs', 'Available jobs', 'truck'], ['#my-deliveries', 'My deliveries', 'list']],
+  admin: [['#admin', 'Verification', 'shield'], ['#orders', 'All orders', 'list']],
+  customer: [['#home', 'Home', 'home'], ['#search', 'Search', 'search'], ['#my-orders', 'My orders', 'bag'], ['#account', 'Account', 'user']],
+  guest: [['#home', 'Home', 'home'], ['#search', 'Search', 'search'], ['#login', 'Sign in', 'user']],
 };
-const HOME = { pharmacy: '#new', supplier: '#incoming', driver: '#jobs', admin: '#admin' };
-const ACTIVE_NAV = { shop: '#new', checkout: '#new', order: null };
+const HOME = { pharmacy: '#new', supplier: '#incoming', driver: '#jobs', admin: '#admin', customer: '#home' };
+const ACTIVE_NAV = { shop: '#new', checkout: '#new', order: null, medicine: '#search', pharmacy: '#home', cart: '#home', track: '#my-orders', sorder: '#shop-orders', register: '#login' };
+/** Pages anyone can open without an account: the storefront. */
+const PUBLIC_ROUTES = ['home', 'search', 'medicine', 'pharmacy', 'cart', 'login', 'register', 'business'];
+
+function drawChrome(role, route) {
+  const items = NAV[role] || [];
+  const activeHref = ACTIVE_NAV[route] !== undefined ? ACTIVE_NAV[route] : `#${route}`;
+  const link = ([href, label, icon]) => `<a href="${href}" class="${href === activeHref ? 'active' : ''}" ${href === activeHref ? 'aria-current="page"' : ''}>${ICON[icon] || ''}<span>${t(label)}</span></a>`;
+  $('#nav').innerHTML = items.map(link).join('');
+  $('#tabbar').innerHTML = items.map(link).join('');
+  document.body.classList.toggle('has-tabbar', items.length > 0);
+  const sub = $('#brandSub');
+  const business = ['pharmacy', 'supplier', 'driver', 'admin'].includes(role);
+  sub.hidden = !business;
+  sub.textContent = business ? t('Business') : '';
+}
 
 async function render() {
   clearInterval(state.refreshTimer);
@@ -179,37 +196,51 @@ async function render() {
   I18N.apply();
   // Routes are '#name' or '#name-12' so they survive being shared as a link.
   const h = location.hash.replace(/^#\/?/, '');
-  const m = h.match(/^(order|shop|checkout)-(\d+)$/);
-  const [route, param] = m ? [m[1], m[2]] : [h, undefined];
+  const m = h.match(/^(order|shop|checkout|sorder|track|pharmacy)-(\d+)$/);
+  let [route, param] = m ? [m[1], m[2]] : [h, undefined];
 
   const langBtn = `<button class="link" id="lang">${I18N.lang === 'ar' ? 'English' : 'العربية'}</button>`;
   const bindLang = () => { $('#lang').onclick = () => { I18N.setLang(I18N.lang === 'ar' ? 'en' : 'ar'); render(); }; };
+  const cartBtn = () => {
+    const n = cartCount();
+    return `<a class="cart-btn" href="#cart" aria-label="${t('Cart')}">${ICON.bag}${n ? `<span class="count">${n}</span>` : ''}</a>`;
+  };
 
   renderGuide();
-  if (!state.user) {
-    $('#nav').innerHTML = ''; $('#who').innerHTML = langBtn; bindLang();
-    if (SHARED) return state.sharedProblem ? renderSharedProblem(view) : renderRegister(view);
-    return route === 'register' ? renderRegister(view) : renderLogin(view);
+  const u = state.user;
+  if (!u) {
+    // Shared pilot: people arrive by invitation, so they register first (no anonymous browsing).
+    if (SHARED) { drawChrome(null, route); $('#who').innerHTML = langBtn; bindLang(); return state.sharedProblem ? renderSharedProblem(view) : renderRegister(view); }
+    if (!PUBLIC_ROUTES.includes(route)) route = 'home';
+    drawChrome('guest', route);
+    $('#who').innerHTML = `${langBtn}${route === 'login' || route === 'register' ? '' : `<a class="btn small-btn" href="#login">${t('Sign in')}</a>`}${cartBtn()}`;
+    bindLang();
+  } else {
+    if (u.role === 'customer' && route === 'login') route = 'home';
+    drawChrome(u.role, route);
+    $('#who').innerHTML = `<span class="name muted">${esc(u.organization?.name || u.name)}</span>${langBtn}${u.role === 'customer' ? cartBtn() : ''}${SHARED || u.role === 'customer' ? '' : `<button class="link" id="logout">${t('Log out')}</button>`}`;
+    $('#logout')?.addEventListener('click', logout);
+    bindLang();
+    if ((u.organization && !u.organization.verified) || !u.approved) return renderPending(view);
   }
 
-  const u = state.user;
-  const activeHref = ACTIVE_NAV[route] !== undefined ? ACTIVE_NAV[route] : `#${route}`;
-  $('#nav').innerHTML = (NAV[u.role] || []).map(([href, label]) =>
-    `<a href="${href}" class="${href === activeHref ? 'active' : ''}">${t(label)}</a>`).join('');
-  $('#who').innerHTML = `<span class="name muted">${esc(u.organization?.name || u.name)}</span>${langBtn}${SHARED ? '' : `<button class="link" id="logout">${t('Log out')}</button>`}`;
-  if (!SHARED) $('#logout').onclick = logout;
-  bindLang();
-
-  if ((u.organization && !u.organization.verified) || !u.approved) return renderPending(view);
-
   const routes = {
+    // storefront (customers and visitors)
+    home: renderStoreHome, search: renderSearch, medicine: renderMedicine, pharmacy: renderPharmacyStore, cart: renderCart,
+    login: renderLogin, register: renderRegister, business: renderLogin,
+    track: renderTrack, 'my-orders': renderMyOrders, account: renderAccount,
+    // business
     new: renderChooseSupplier, shop: renderShop, checkout: renderCheckout,
     orders: renderOrders, order: renderOrderDetail, incoming: renderOrders, 'my-deliveries': renderOrders,
     products: renderProducts, import: renderImport, settings: renderSettings,
-    jobs: renderJobs, admin: renderAdmin,
+    jobs: renderJobs, admin: renderAdmin, 'shop-orders': renderShopOrders, sorder: renderRetailOrder, shelf: renderShelf,
   };
+  const allowed = !u ? PUBLIC_ROUTES : u.role === 'customer' ? [...PUBLIC_ROUTES, 'track', 'my-orders', 'account'] : null;
   const fn = routes[route];
-  if (!fn) { location.hash = HOME[u.role]; return; }
+  if (!fn || (allowed && !allowed.includes(route)) || (u && u.role !== 'customer' && ['home', 'search', 'medicine', 'pharmacy', 'cart', 'track', 'my-orders', 'account', 'login', 'register', 'business'].includes(route))) {
+    location.hash = u ? HOME[u.role] : '#home';
+    return;
+  }
   // Each render builds a fresh page and only the newest one is shown, so a slow
   // earlier render can never overwrite the page the person has since moved to.
   const page = `${route}-${param ?? ''}`;
@@ -223,6 +254,7 @@ async function render() {
   $('#view').replaceWith(next);
   hydrateImages(next);
   highlightStep();
+  if (render.lastPage !== page) { window.scrollTo(0, 0); render.lastPage = page; }
 }
 
 render.seq = 0;
@@ -230,35 +262,47 @@ window.addEventListener('hashchange', render);
 
 // ---------------------------------------------------------------- sign in
 
-const DEMO = [
-  ['Pharmacy', 'pharmacy@maa.test'], ['Supplier', 'supplier@maa.test'],
+const DEMO_ACCOUNTS = window.maaDemo ? [
+  ['Customer', 'customer@maa.test'], ['Pharmacy', 'pharmacy@maa.test'], ['Supplier', 'supplier@maa.test'],
   ['Driver', 'driver@maa.test'], ['Admin', 'admin@maa.test'],
-];
+] : [];
 
 async function signedIn({ token, user }) {
   state.token = token; state.user = user;
   localSet('maa.token', token);
-  location.hash = HOME[user.role];
-  render();
+  const back = state.afterLogin; state.afterLogin = null;
+  const target = user.role === 'customer' && back ? back : HOME[user.role];
+  if (location.hash === target) render(); else location.hash = target;
 }
 
 function renderLogin(view) {
+  const business = location.hash === '#business';
   view.innerHTML = `
-    <div class="auth stack">
+    <div class="landing">
       <div class="card stack">
-        <h1>${t('Sign in')}</h1>
+        <h1>${t(business ? 'Maa Business' : 'Sign in')}</h1>
+        ${state.afterLogin ? `<p class="callout small">${t('Sign in or create an account to place your order. Your cart is kept.')}</p>` : ''}
         <form id="f" class="stack">
           <label>${t('Email')}<input name="email" type="email" dir="ltr" autocomplete="username" required></label>
           <label>${t('Password')}<input name="password" type="password" dir="ltr" autocomplete="current-password" required></label>
-          <button class="primary" type="submit">${t('Sign in')}</button>
+          <button class="primary big" type="submit">${t('Sign in')}</button>
         </form>
-        <p class="small muted">${t('New pharmacy, supplier company or driver?')} <a href="#register">${t('Create an account')}</a></p>
+        <p class="small muted">${t('New here?')} <a href="#register">${t('Create an account')}</a></p>
       </div>
-      <div class="card stack demo">
+      <div class="card stack">
+        <h2>${t('Maa Business')}</h2>
+        <p class="small muted">${t('For pharmacies, medicine companies and drivers.')}</p>
+        <div class="feature">${ICON.box}<span>${t('Pharmacies order from every company in one place, by list, photo or barcode.')}</span></div>
+        <div class="feature">${ICON.card}<span>${t('Each company sets its own terms: full payment, deposit or credit.')}</span></div>
+        <div class="feature">${ICON.store}<span>${t('What a pharmacy receives goes straight onto its shelf for customers.')}</span></div>
+        <div class="feature">${ICON.truck}<span>${t('Drivers deliver, confirmed with a code at the door.')}</span></div>
+        <a class="btn" href="#register" data-role="pharmacy">${t('Register your business')}</a>
+      </div>
+      ${DEMO_ACCOUNTS.length && !SHARED ? `<div class="card stack demo">
         <h2>${t('Demo accounts')}</h2>
         <p class="small muted">${t('Password for all demo accounts:')} <code dir="ltr">password123</code></p>
-        <div class="row">${DEMO.map(([l, e]) => `<button data-email="${e}">${t(l)}</button>`).join('')}</div>
-      </div>
+        <div class="row">${DEMO_ACCOUNTS.map(([l, e]) => `<button data-email="${e}">${t(l)}</button>`).join('')}</div>
+      </div>` : ''}
     </div>`;
   const f = $('#f', view);
   f.onsubmit = action(async (ev) => {
@@ -268,9 +312,11 @@ function renderLogin(view) {
   $$('[data-email]', view).forEach((b) => {
     b.onclick = action(async () => signedIn(await api('POST', '/api/auth/login', { email: b.dataset.email, password: 'password123' })));
   });
+  $$('[data-role]', view).forEach((a) => { a.onclick = () => { state.registerRole = a.dataset.role; }; });
 }
 
 function renderRegister(view) {
+  const role0 = state.registerRole || 'customer';
   view.innerHTML = `
     <div class="auth card stack">
       <h1>${t(SHARED ? 'Welcome to Maa' : 'Create an account')}</h1>
@@ -278,41 +324,52 @@ function renderRegister(view) {
       <form id="f" class="stack">
         <label>${t('I am a')}
           <select name="role" id="role">
+            <option value="customer">${t('Customer (buying medicine for myself or my family)')}</option>
             <option value="pharmacy">${t('Pharmacy (buyer)')}</option>
             <option value="supplier">${t('Pharmaceutical company / distributor (seller)')}</option>
             <option value="driver">${t('Delivery driver')}</option>
           </select>
         </label>
-        <label>${t('Your name')}<input name="name" required></label>
-        <label>${t('Email')}<input name="email" type="email" dir="ltr" required></label>
-        <label>${t('Phone')}<input name="phone" type="tel" dir="ltr" placeholder="+218 9x xxx xxxx" required></label>
-        ${SHARED ? '' : `<label>${t('Password (min 8 characters)')}<input name="password" type="password" dir="ltr" minlength="8" required></label>`}
-        <div id="org" class="stack">
-          <label>${t('Business name')}<input name="org_name" required></label>
-          <label>${t('License number')}<input name="license_no" required></label>
-          <label>${t('Address')}<input name="address" required></label>
+        <label>${t('Your name')}<input name="name" autocomplete="name" required></label>
+        <label>${t('Phone')}<input name="phone" type="tel" dir="ltr" autocomplete="tel" placeholder="+218 9x xxx xxxx" required></label>
+        <label>${t('Email')}<input name="email" type="email" dir="ltr" autocomplete="email" required></label>
+        ${SHARED ? '' : `<label>${t('Password (min 8 characters)')}<input name="password" type="password" dir="ltr" autocomplete="new-password" minlength="8" required></label>`}
+        <div id="cust" class="stack">
+          <label>${t('Delivery address')}<input name="address" autocomplete="street-address" placeholder="${t('Area, street, building')}"></label>
+          <label>${t('City')}<input name="cust_city" autocomplete="address-level2"></label>
+        </div>
+        <div id="org" class="stack" hidden>
+          <label>${t('Business name')}<input name="org_name"></label>
+          <label>${t('License number')}<input name="license_no"></label>
+          <label>${t('Address')}<input name="org_address"></label>
           <label>${t('City')}<input name="city"></label>
+          <p class="small muted">${t('Licenses are checked by Maa before you can buy or sell.')}</p>
         </div>
         <div id="veh" hidden><label>${t('Vehicle')}<input name="vehicle" placeholder="${t('e.g. Motorbike, Van')}"></label></div>
-        <p class="small muted">${t('Licenses are checked by Maa before you can buy or sell.')}</p>
-        <button class="primary" type="submit">${t('Create an account')}</button>
+        <button class="primary big" type="submit">${t('Create an account')}</button>
       </form>
-      ${SHARED ? '' : `<p class="small"><a href="#login">${t('Back to sign in')}</a></p>`}
+      ${SHARED ? '' : `<p class="small">${t('Already have an account?')} <a href="#login">${t('Sign in')}</a></p>`}
     </div>`;
   const f = $('#f', view);
-  $('#role', view).onchange = () => {
-    const driver = $('#role', view).value === 'driver';
-    $('#org', view).hidden = driver;
-    $('#veh', view).hidden = !driver;
-    $$('input[name=org_name], input[name=license_no], input[name=address]', view).forEach((i) => { i.required = !driver; });
+  const sync = () => {
+    const role = $('#role', view).value;
+    const org = role === 'pharmacy' || role === 'supplier';
+    $('#org', view).hidden = !org;
+    $('#cust', view).hidden = role !== 'customer';
+    $('#veh', view).hidden = role !== 'driver';
+    $$('input[name=org_name], input[name=license_no], input[name=org_address]', view).forEach((i) => { i.required = org; });
   };
+  $('#role', view).value = role0;
+  $('#role', view).onchange = sync;
+  sync();
   f.onsubmit = action(async (ev) => {
     ev.preventDefault();
     const d = Object.fromEntries(new FormData(f));
     // In the shared pilot the Claude account is the login; the password is never used.
     const password = SHARED ? Array.from(crypto.getRandomValues(new Uint8Array(18)), (b) => b.toString(16).padStart(2, '0')).join('') : d.password;
     const body = { role: d.role, name: d.name, email: d.email, phone: d.phone, password, vehicle: d.vehicle };
-    if (d.role !== 'driver') body.organization = { name: d.org_name, license_no: d.license_no, address: d.address, city: d.city };
+    if (d.role === 'customer') Object.assign(body, { address: d.address || undefined, city: d.cust_city || undefined });
+    if (d.role === 'pharmacy' || d.role === 'supplier') body.organization = { name: d.org_name, license_no: d.license_no, address: d.org_address, city: d.city };
     signedIn(await api('POST', '/api/auth/register', body));
   });
 }
@@ -743,7 +800,35 @@ function openSheet(html) {
   return { el: back.querySelector('.sheet'), close, open: () => isOpen, onClose: (f) => closers.push(f) };
 }
 
+const svg = (d, extra = '') => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 const ICON = {
+  home: svg('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>'),
+  search: svg('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>'),
+  bag: svg('<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'),
+  user: svg('<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>'),
+  list: svg('<path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/>'),
+  box: svg('<path d="m3.5 7.5 8.5-4 8.5 4v9l-8.5 4-8.5-4z"/><path d="m3.5 7.5 8.5 4 8.5-4M12 11.5v9"/>'),
+  store: svg('<path d="M4 9.5V20h16V9.5"/><path d="M3 9.5 5 4h14l2 5.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0"/><path d="M10 20v-5h4v5"/>'),
+  truck: svg('<path d="M3 6.5h11v10H3zM14 10h3.8l3.2 3.4v3.1H14"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>'),
+  upload: svg('<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4.5 15v4.5h15V15"/>'),
+  card: svg('<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/>'),
+  shield: svg('<path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>'),
+  pill: svg('<rect x="3.5" y="8.5" width="17" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="m9.6 8.6 4.8 6.8"/>'),
+  check: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+  clock: svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  pin: svg('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>'),
+  rx: svg('<path d="M6 20V4.5h5.5a3.7 3.7 0 0 1 0 7.4H6M10.5 12l7 8M17.5 13.5l-4 5"/>'),
+  lock: svg('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>'),
+  cash: svg('<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>'),
+  heart: svg('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/>'),
+  drop: svg('<path d="M12 3.5S6 10.2 6 14a6 6 0 0 0 12 0c0-3.8-6-10.5-6-10.5Z"/>'),
+  thermo: svg('<path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0Z"/><path d="M12 9v7"/>'),
+  leaf: svg('<path d="M5 19c0-8 5-13.5 14-14 0 8.5-5 14-12.5 14"/><path d="M5 19c3-4 6-6.5 9.5-8"/>'),
+  stomach: svg('<path d="M9 3.5v4c0 2-2.5 2.5-2.5 6a5.5 5.5 0 0 0 11 .5c0-3-3-3.5-3-6V3.5"/>'),
+  lungs: svg('<path d="M12 4v8M12 12c-1.5 1-2.5.5-3.5-1M12 12c1.5 1 2.5.5 3.5-1"/><path d="M8.5 8C5 8 4 13 4 16.5S5.5 20 7.5 20 10 18.5 10 16V10M15.5 8c3.5 0 4.5 5 4.5 8.5S18.5 20 16.5 20 14 18.5 14 16V10"/>'),
+  throat: svg('<path d="M8 3.5c0 5 1.5 7 4 7s4-2 4-7M9.5 20.5V14h5v6.5"/>'),
+  capsule: svg('<rect x="7.5" y="3" width="9" height="18" rx="4.5"/><path d="M7.5 12h9"/>'),
+  arrow: svg('<path d="M14 6l-6 6 6 6"/>', 'class="flip"'),
   camera: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
   barcode: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6v12M7 6v12M11 6v12M14 6v12M17 6v12M20 6v12"/></svg>',
 };
@@ -866,6 +951,13 @@ async function renderOrders(view) {
   $$('[data-tab]', view).forEach((b) => {
     b.onclick = () => { tabState[role] = Number(b.dataset.tab); localSet('maa.tabs', JSON.stringify(tabState)); render(); };
   });
+  if (role === 'driver') {
+    const { orders: mine } = await api('GET', '/api/shop/orders');
+    view.insertAdjacentHTML('beforeend', `<div class="section-head"><h2>${t('Customer deliveries')}</h2></div>
+      ${mine.length ? `<div class="order-list">${mine.map((o) => `<a class="card order-card" href="#sorder-${o.id}">
+        <div class="row spread"><strong>${t('Order #{id}', { id: o.id })} · ${esc(o.pharmacy_name)}</strong>${retailPill(o)}</div>
+        <div class="small muted">${esc(o.address || '')}</div></a>`).join('')}</div>` : `<div class="card empty">${t('Nothing here yet.')}</div>`}`);
+  }
   state.refreshTimer = setInterval(() => { if (!document.hidden) render(); }, 20000);
 }
 
@@ -1131,6 +1223,7 @@ async function renderProducts(view) {
         </div>` : `<p class="small muted">${t('You can add a photo after saving the product.')}</p>`}
         <div class="row">
           <label class="check"><input type="checkbox" name="cold_chain" ${e.cold_chain ? 'checked' : ''}> ${t('Needs cold chain')}</label>
+          <label class="check"><input type="checkbox" name="rx_required" ${e.rx_required ? 'checked' : ''}> ${t('Prescription medicine')}</label>
           <label class="check"><input type="checkbox" name="active" ${!e.id || e.active ? 'checked' : ''}> ${t('Listed for sale')}</label>
         </div>
         <div class="row">
@@ -1164,7 +1257,7 @@ async function renderProducts(view) {
       const d = Object.fromEntries(new FormData(f));
       const body = {
         ...d, price: toAmount(d.price), stock: toInt(d.stock), min_order_qty: toInt(d.min_order_qty),
-        cold_chain: !!d.cold_chain, active: !!d.active,
+        cold_chain: !!d.cold_chain, rx_required: !!d.rx_required, active: !!d.active,
       };
       if (e.id) await api('PATCH', `/api/supplier/products/${e.id}`, body);
       else await api('POST', '/api/supplier/products', body);
@@ -1200,7 +1293,7 @@ async function renderProducts(view) {
 const FIELD_LABEL = {
   sku: 'Product code (SKU)', name: 'Brand name', generic_name: 'Generic name', category: 'Category', form: 'Form', strength: 'Strength',
   pack_size: 'Pack size', price: 'Price', stock: 'Stock', min_order_qty: 'Minimum order', cold_chain: 'Needs cold chain', active: 'Listed for sale',
-  barcode: 'Barcode', image_url: 'Photo link',
+  barcode: 'Barcode', image_url: 'Photo link', rx_required: 'Prescription medicine',
 };
 const IMPORT_ERROR = {
   missing_columns: 'Required columns are missing: {value}', missing_sku: 'Product code is empty', duplicate_sku: 'Product code {value} appears more than once',
@@ -1213,7 +1306,7 @@ const IMPORT_ERROR = {
 const importError = (e) => t(IMPORT_ERROR[e.code] || e.message, {
   value: e.code === 'missing_columns' ? String(e.value).split(', ').map((f) => t(FIELD_LABEL[f] || f)).join('، ') : esc(e.value ?? ''),
 });
-const fieldValue = (f, v) => (f === 'image_url' ? t(v ? 'New photo' : 'No photo') : f === 'price' ? money(v) : f === 'cold_chain' || f === 'active' ? t(v ? 'Yes' : 'No') : esc(v ?? '—'));
+const fieldValue = (f, v) => (f === 'image_url' ? t(v ? 'New photo' : 'No photo') : f === 'price' ? money(v) : f === 'cold_chain' || f === 'active' || f === 'rx_required' ? t(v ? 'Yes' : 'No') : esc(v ?? '—'));
 
 /** Rows read from an uploaded file (or the sample), kept while the preview is open. */
 const importState = { rows: null, fileName: null, hideMissing: false, skipErrors: false, result: null };
@@ -1362,7 +1455,7 @@ async function renderImport(view) {
     sample.onclick = action(async () => {
       // A realistic update: new prices and stock for some products, one new product, one mistake.
       const h = MaaImport.TEMPLATE_HEADERS;
-      const row = (p) => ({ [h[0]]: p.sku, [h[1]]: p.name, [h[2]]: p.generic_name || '', [h[3]]: p.category || '', [h[4]]: p.form || '', [h[5]]: p.strength || '', [h[6]]: p.pack_size || '', [h[7]]: (p.price / 100).toFixed(2), [h[8]]: String(p.stock), [h[9]]: String(p.min_order_qty), [h[10]]: p.cold_chain ? 'نعم' : 'لا', [h[11]]: p.barcode || '' });
+      const row = (p) => ({ [h[0]]: p.sku, [h[1]]: p.name, [h[2]]: p.generic_name || '', [h[3]]: p.category || '', [h[4]]: p.form || '', [h[5]]: p.strength || '', [h[6]]: p.pack_size || '', [h[7]]: (p.price / 100).toFixed(2), [h[8]]: String(p.stock), [h[9]]: String(p.min_order_qty), [h[10]]: p.cold_chain ? 'نعم' : 'لا', [h[11]]: p.rx_required ? 'نعم' : 'لا', [h[12]]: p.barcode || '' });
       st.rows = products.filter((p) => p.active).map((p, i) => (i < 3 ? row({ ...p, price: Math.round(p.price * 1.05), stock: p.stock + 100 }) : row(p)));
       st.rows.push(row({ sku: 'NEW-FUC-15', name: 'Fucidin', generic_name: 'Fusidic acid', category: 'مضادات حيوية', form: 'كريم', strength: '2%', pack_size: 'أنبوب 15 غ', price: 2200, stock: 80, min_order_qty: 5 }));
       st.rows.push({ ...row({ sku: 'NEW-ERR-1', name: 'Vitamin C', price: 0, stock: 10, min_order_qty: 1 }), [h[7]]: 'غير معروف' });
@@ -1380,7 +1473,7 @@ async function renderImport(view) {
       XLSX.writeFile(wb, name);
     };
     $('#tpl', view).onclick = () => save([MaaImport.TEMPLATE_HEADERS, MaaImport.TEMPLATE_EXAMPLE], 'maa-products-template.xlsx');
-    $('#export', view).onclick = () => save([MaaImport.TEMPLATE_HEADERS, ...products.map((p) => [p.sku, p.name, p.generic_name, p.category, p.form, p.strength, p.pack_size, (p.price / 100).toFixed(2), p.stock, p.min_order_qty, p.cold_chain ? 'نعم' : 'لا', p.barcode || '', /^https:/.test(p.image_url || '') ? p.image_url : ''])], 'maa-products.xlsx');
+    $('#export', view).onclick = () => save([MaaImport.TEMPLATE_HEADERS, ...products.map((p) => [p.sku, p.name, p.generic_name, p.category, p.form, p.strength, p.pack_size, (p.price / 100).toFixed(2), p.stock, p.min_order_qty, p.cold_chain ? 'نعم' : 'لا', p.rx_required ? 'نعم' : 'لا', p.barcode || '', /^https:/.test(p.image_url || '') ? p.image_url : ''])], 'maa-products.xlsx');
   }
 
   if (st.result) drawPreview();
@@ -1485,9 +1578,18 @@ Content-Type: application/json
 // ---------------------------------------------------------------- driver
 
 async function renderJobs(view) {
-  const { jobs } = await api('GET', '/api/deliveries/available');
+  const [{ jobs }, { jobs: shopJobs }] = await Promise.all([api('GET', '/api/deliveries/available'), api('GET', '/api/shop/deliveries/available')]);
   view.innerHTML = `
     <h1>${t('Available jobs')}</h1>
+    <div class="section-head"><h2>${t('Customer deliveries')}</h2><span class="small muted">${shopJobs.length}</span></div>
+    ${shopJobs.length ? `<div class="grid">${shopJobs.map((o) => `
+      <a class="card stack small" href="#sorder-${o.id}" style="text-decoration:none;color:inherit">
+        <div class="row spread"><strong>${t('Order #{id}', { id: o.id })}</strong><span class="price">${money(o.delivery_fee)}</span></div>
+        <div><span class="muted">${t('Pick up')}</span><br><strong>${esc(o.pharmacy_name)}</strong><br>${esc([o.pharmacy_address, o.pharmacy_city].filter(Boolean).join(', '))}</div>
+        <div><span class="muted">${t('Drop off')}</span><br>${esc(o.address || '')}</div>
+        <div class="row"><span class="tag">${t('Collect {amount}', { amount: money(o.total) })}</span></div>
+      </a>`).join('')}</div>` : `<div class="card empty">${t('No customer deliveries waiting.')}</div>`}
+    <div class="section-head"><h2>${t('Pharmacy supplies')}</h2><span class="small muted">${jobs.length}</span></div>
     ${jobs.length ? `<div class="grid">${jobs.map((j) => `
       <div class="card stack small">
         <div class="row spread"><strong>${t('Order #{id}', { id: j.id })}</strong><span class="price">${money(j.delivery_fee)}</span></div>
@@ -1613,6 +1715,7 @@ function renderGuide() {
         ${done ? `<div class="row guide-done"><span>${t('Done! The order was delivered. Try another order, or open the admin page.')}</span>
           <button class="primary small-btn" id="restart">${t('Start a new order')}</button></div>` : ''}
         <div class="row small also"><span class="muted">${t('Also try:')}</span>
+          <button class="link" data-also-customer="home">${t('Customer: find and buy medicine')}</button>
           <button class="link" data-also-pharmacy="new">${t('Pharmacy: order by photo or barcode')}</button>
           <button class="link" data-also="import">${t('Company: update products from Excel')}</button>
           <button class="link" data-also="settings">${t('Company: payment options')}</button></div>`}
@@ -1628,6 +1731,7 @@ function renderGuide() {
   $('#resetDemo', el).onclick = () => window.maaResetDemo();
   $$('[data-switch]', el).forEach((b) => { b.onclick = action(() => switchTo(b.dataset.switch)); });
   $$('[data-also]', el).forEach((b) => { b.onclick = action(() => switchTo('supplier@maa.test', `#${b.dataset.also}`)); });
+  $$('[data-also-customer]', el).forEach((b) => { b.onclick = action(() => switchTo('customer@maa.test', '#home')); });
   $$('[data-also-pharmacy]', el).forEach((b) => { b.onclick = action(() => switchTo('pharmacy@maa.test', `#${b.dataset.alsoPharmacy}`)); });
   const go = $('#goStep', el);
   if (go) {
@@ -1686,11 +1790,13 @@ async function bootShared() {
 
 // ---------------------------------------------------------------- boot
 
-(async function boot() {
+async function boot() {
   try { state.config = await api('GET', '/api/config'); } catch { /* use defaults */ }
   if (SHARED) { await bootShared(); return; }
   if (state.token) {
     try { state.user = (await api('GET', '/api/me')).user; } catch { state.token = null; localSet('maa.token', null); }
   }
   render();
-})();
+}
+// Start once every script on the page (shop.js included) has run.
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);

@@ -1,7 +1,7 @@
 'use strict';
 /* Database schema and transaction helper. No Node-only APIs: also used by the browser demo. */
 
-const SCHEMA_VERSION = 4;
+const SCHEMA_VERSION = 5;
 
 const SCHEMA = `
 PRAGMA foreign_keys = ON;
@@ -25,6 +25,11 @@ CREATE TABLE IF NOT EXISTS organizations (
   min_order_value  INTEGER NOT NULL DEFAULT 0 CHECK (min_order_value >= 0),
   bank_details     TEXT,
   products_updated_at TEXT,
+  -- pharmacy selling to the public (ignored for suppliers)
+  retail_enabled      INTEGER NOT NULL DEFAULT 0,
+  retail_markup       INTEGER NOT NULL DEFAULT 25 CHECK (retail_markup BETWEEN 0 AND 300),  -- % over cost for new shelf items
+  retail_delivery_fee INTEGER NOT NULL DEFAULT 1000 CHECK (retail_delivery_fee >= 0),
+  retail_hours        TEXT,
   created_at    TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
@@ -34,11 +39,13 @@ CREATE TABLE IF NOT EXISTS users (
   email         TEXT NOT NULL UNIQUE COLLATE NOCASE,
   phone         TEXT,
   password_hash TEXT NOT NULL,
-  role          TEXT NOT NULL CHECK (role IN ('pharmacy','supplier','driver','admin')),
+  role          TEXT NOT NULL CHECK (role IN ('pharmacy','supplier','driver','admin','customer')),
   org_id        INTEGER REFERENCES organizations(id),
   vehicle       TEXT,
   approved      INTEGER NOT NULL DEFAULT 1,     -- drivers need admin approval
   claude_id     TEXT UNIQUE,                    -- shared-link pilot: the Claude account this login belongs to
+  address       TEXT,                           -- customers: default delivery address
+  city          TEXT,
   created_at    TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
@@ -58,6 +65,7 @@ CREATE TABLE IF NOT EXISTS products (
   cold_chain    INTEGER NOT NULL DEFAULT 0,
   active        INTEGER NOT NULL DEFAULT 1,
   barcode       TEXT,                             -- GTIN/EAN printed on the pack
+  rx_required   INTEGER NOT NULL DEFAULT 0,       -- prescription-only medicine
   image_url     TEXT,                             -- https link, bundled path, or api/product-images/<id>
   created_at    TEXT NOT NULL DEFAULT (datetime('now'))
 );
@@ -143,6 +151,79 @@ CREATE TABLE IF NOT EXISTS product_imports (
   created_at  TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+-- ---------- B2C: what a pharmacy sells to the public ----------
+-- A shelf item is filled automatically when a B2B order is delivered, or added by hand.
+-- Customers see its retail price and an availability level, never cost, supplier or exact stock.
+CREATE TABLE IF NOT EXISTS shelf_items (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  pharmacy_id   INTEGER NOT NULL REFERENCES organizations(id),
+  product_key   TEXT NOT NULL,                    -- same medicine across pharmacies: barcode, else name+strength+form
+  product_id    INTEGER REFERENCES products(id),  -- the wholesale product it came from, if any
+  name          TEXT NOT NULL,
+  generic_name  TEXT,
+  category      TEXT,
+  form          TEXT,
+  strength      TEXT,
+  pack_size     TEXT,
+  barcode       TEXT,
+  image_url     TEXT,
+  rx_required   INTEGER NOT NULL DEFAULT 0,
+  retail_price  INTEGER NOT NULL CHECK (retail_price >= 0),
+  qty           INTEGER NOT NULL DEFAULT 0 CHECK (qty >= 0),
+  visible       INTEGER NOT NULL DEFAULT 1,
+  updated_at    TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (pharmacy_id, product_key)
+);
+CREATE INDEX IF NOT EXISTS idx_shelf_key ON shelf_items(product_key);
+
+CREATE TABLE IF NOT EXISTS retail_orders (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  customer_id   INTEGER NOT NULL REFERENCES users(id),
+  pharmacy_id   INTEGER NOT NULL REFERENCES organizations(id),
+  status        TEXT NOT NULL,
+  fulfilment    TEXT NOT NULL CHECK (fulfilment IN ('delivery','pickup')),
+  subtotal      INTEGER NOT NULL,
+  delivery_fee  INTEGER NOT NULL,
+  total         INTEGER NOT NULL,
+  payment       TEXT NOT NULL DEFAULT 'cash' CHECK (payment IN ('cash')),
+  address       TEXT,
+  phone         TEXT NOT NULL,
+  notes         TEXT,
+  rx_status     TEXT NOT NULL DEFAULT 'none' CHECK (rx_status IN ('none','pending','approved','rejected')),
+  code          TEXT NOT NULL,                    -- the customer gives it at handover
+  driver_id     INTEGER REFERENCES users(id),
+  created_at    TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at    TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_retail_customer ON retail_orders(customer_id);
+CREATE INDEX IF NOT EXISTS idx_retail_pharmacy ON retail_orders(pharmacy_id);
+
+CREATE TABLE IF NOT EXISTS retail_order_items (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  order_id      INTEGER NOT NULL REFERENCES retail_orders(id) ON DELETE CASCADE,
+  shelf_item_id INTEGER NOT NULL REFERENCES shelf_items(id),
+  name          TEXT NOT NULL,
+  unit_price    INTEGER NOT NULL,
+  qty           INTEGER NOT NULL CHECK (qty > 0),
+  line_total    INTEGER NOT NULL,
+  rx_required   INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS retail_prescriptions (
+  order_id      INTEGER PRIMARY KEY REFERENCES retail_orders(id) ON DELETE CASCADE,
+  mime          TEXT NOT NULL,
+  data          BLOB NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS retail_events (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  order_id      INTEGER NOT NULL REFERENCES retail_orders(id) ON DELETE CASCADE,
+  status        TEXT NOT NULL,
+  note          TEXT,
+  actor_id      INTEGER REFERENCES users(id),
+  created_at    TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
 CREATE TABLE IF NOT EXISTS order_events (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   order_id    INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
@@ -162,6 +243,25 @@ const MIGRATIONS = {
   4: [
     'ALTER TABLE users ADD COLUMN claude_id TEXT',
     'CREATE UNIQUE INDEX IF NOT EXISTS idx_users_claude ON users(claude_id)',
+  ],
+  5: [
+    // Customers: the role check is part of the table, so the users table is rebuilt.
+    'PRAGMA foreign_keys = OFF',
+    `CREATE TABLE users_v5 (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE COLLATE NOCASE, phone TEXT,
+      password_hash TEXT NOT NULL, role TEXT NOT NULL CHECK (role IN ('pharmacy','supplier','driver','admin','customer')),
+      org_id INTEGER REFERENCES organizations(id), vehicle TEXT, approved INTEGER NOT NULL DEFAULT 1, claude_id TEXT UNIQUE,
+      address TEXT, city TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')))`,
+    `INSERT INTO users_v5 (id, name, email, phone, password_hash, role, org_id, vehicle, approved, claude_id, created_at)
+      SELECT id, name, email, phone, password_hash, role, org_id, vehicle, approved, claude_id, created_at FROM users`,
+    'DROP TABLE users',
+    'ALTER TABLE users_v5 RENAME TO users',
+    'PRAGMA foreign_keys = ON',
+    'ALTER TABLE products ADD COLUMN rx_required INTEGER NOT NULL DEFAULT 0',
+    'ALTER TABLE organizations ADD COLUMN retail_enabled INTEGER NOT NULL DEFAULT 0',
+    'ALTER TABLE organizations ADD COLUMN retail_markup INTEGER NOT NULL DEFAULT 25',
+    'ALTER TABLE organizations ADD COLUMN retail_delivery_fee INTEGER NOT NULL DEFAULT 1000',
+    'ALTER TABLE organizations ADD COLUMN retail_hours TEXT',
   ],
 };
 
