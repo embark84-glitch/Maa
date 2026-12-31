@@ -115,6 +115,10 @@ The tests cover the full lifecycle: registration, validation, upload rules, subm
 | `SECURE_COOKIES` | `false` | Set `true` behind HTTPS |
 | `TRUST_PROXY` | `false` | Set `true` behind a reverse proxy |
 
+### Time-limited trial copy
+
+`node scripts/build-demo.js trial.html --trial-until=2027-01-03T19:59:00Z` builds the browser demo with an end date. Until then, the bar shows "Trial version, available until …". After that, the page shows only a "trial ended" notice in English and Arabic. The check runs in the viewer's browser, so it stops normal use but is not a security control. Also withdraw the shared link when the trial ends.
+
 ## Project structure
 
 ```

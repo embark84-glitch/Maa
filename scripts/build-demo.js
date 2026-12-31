@@ -1,13 +1,21 @@
 'use strict';
 // Builds a single self-contained HTML file of the app that runs entirely in the browser
 // (no server, sample data included), for previews and stakeholder demos.
-// Usage: node scripts/build-demo.js [output.html]   (default: dist/promergon-demo.html)
+// Usage: node scripts/build-demo.js [output.html] [--trial-until=2027-01-03T20:00:00Z]
+//   (default output: dist/promergon-demo.html)
+// --trial-until makes a time-limited trial copy: the bar shows the end date, and after it
+// the page shows only a "trial ended" notice. The check runs in the viewer's browser, so it
+// stops normal use but is not a security control; also withdraw the shared link afterwards.
 const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
-const out = path.resolve(process.argv[2] || path.join(root, 'dist', 'promergon-demo.html'));
+const args = process.argv.slice(2);
+const trialArg = args.find((a) => a.startsWith('--trial-until='));
+const trialUntil = trialArg ? new Date(trialArg.split('=')[1]) : null;
+if (trialUntil && isNaN(trialUntil)) throw new Error('--trial-until must be an ISO date/time, e.g. 2027-01-03T20:00:00Z');
+const out = path.resolve(args.find((a) => !a.startsWith('--')) || path.join(root, 'dist', 'promergon-demo.html'));
 
 // Bundle the shared business rules as tiny CommonJS modules.
 const modules = { catalog: 'server/lib/catalog.js', profile: 'server/lib/profile.js', csv: 'server/lib/csv.js' };
@@ -56,7 +64,9 @@ const demoUi = `(function () {
   const roleName = (u) => u.role === 'VENDOR' ? t('Vendor') : ((state.meta && state.meta.roles && state.meta.roles[u.role]) || u.role);
   function labels() {
     document.getElementById('demo-bar').setAttribute('aria-label', t('Demo version.'));
-    document.getElementById('demo-t1').textContent = t('Demo version.');
+    document.getElementById('demo-t1').textContent = window.__prmTrialUntil
+      ? t('Trial version, available until {date}.', { date: new Date(window.__prmTrialUntil).toLocaleString(I18N.locale(), { dateStyle: 'long', timeStyle: 'short' }) })
+      : t('Demo version.');
     document.getElementById('demo-t2').textContent = t('Runs in your browser with sample data; nothing is sent anywhere.');
     document.getElementById('demo-t3').textContent = t('View as');
     document.getElementById('demo-reset').textContent = t('Reset sample data');
@@ -98,7 +108,35 @@ const demoUi = `(function () {
 })();`;
 
 const esc = (s) => s.replace(/<\/script/gi, '<\\/script');
-const html = `<title>PROMERGON Vendor Registration</title>
+const appScripts = [bundle, read('scripts/demo/demo-api.js'), read('public/i18n.js'), appJs, demoUi];
+const ended = `<div style="padding:15vh 16px"><div class="card" style="max-width:34rem;margin:0 auto;padding:2rem;text-align:center">
+  <h1>The trial period has ended</h1><p>Thank you for trying the PROMERGON vendor registration portal. Please contact us to continue.</p>
+  <h1 lang="ar" dir="rtl">انتهت الفترة التجريبية</h1><p lang="ar" dir="rtl">شكرًا لتجربتكم بوابة تسجيل الموردين لدى PROMERGON. يُرجى التواصل معنا للمتابعة.</p>
+</div></div>`;
+const scriptsHtml = trialUntil
+  ? appScripts.map((c) => `<script type="text/plain" class="prm-app">\n${esc(c)}\n</script>`).join('\n') + `
+<script>
+(function () {
+  window.__prmTrialUntil = ${JSON.stringify(trialUntil.toISOString())};
+  if (Date.now() > Date.parse(window.__prmTrialUntil)) {
+    document.getElementById('demo-bar').remove();
+    document.getElementById('app').innerHTML = ${JSON.stringify(ended)};
+    document.title = 'PROMERGON – trial ended';
+    return;
+  }
+  for (const s of document.querySelectorAll('script.prm-app')) {
+    const el = document.createElement('script');
+    el.textContent = s.textContent;
+    document.body.appendChild(el);
+  }
+})();
+</script>`
+  : appScripts.map((c) => `<script>\n${esc(c)}\n</script>`).join('\n');
+const html = `<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROMERGON Vendor Registration</title>
+<meta name="claude:search" content="A working demo of a supplier and subcontractor registration and prequalification portal for oil, gas and power projects. Vendors fill in a company application and upload documents; procurement staff review, score and approve them. Available in English and Arabic, with sample data.">
 <meta name="description" content="Demo of the PROMERGON supplier and subcontractor registration and prequalification portal.">
 <style>
 ${css}
@@ -107,21 +145,7 @@ ${demoCss}
 ${demoBar}
 <div id="app" aria-live="polite"><div class="boot">Loading…</div></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<script>
-${esc(bundle)}
-</script>
-<script>
-${esc(read('scripts/demo/demo-api.js'))}
-</script>
-<script>
-${esc(read('public/i18n.js'))}
-</script>
-<script>
-${esc(appJs)}
-</script>
-<script>
-${esc(demoUi)}
-</script>
+${scriptsHtml}
 `;
 
 fs.mkdirSync(path.dirname(out), { recursive: true });

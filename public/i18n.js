@@ -336,6 +336,7 @@
 
     // Demo build only
     'Demo version.': 'نسخة تجريبية.',
+    'Trial version, available until {date}.': 'نسخة تجريبية متاحة حتى {date}.',
     'Runs in your browser with sample data; nothing is sent anywhere.': 'تعمل في متصفحك ببيانات نموذجية، ولا يُرسل أي شيء إلى أي جهة.',
     'View as': 'العرض بصفة',
     '— signed out —': '— غير مسجّل الدخول —',
