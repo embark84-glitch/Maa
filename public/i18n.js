@@ -50,7 +50,7 @@ const I18N = (() => {
     'Order placed': 'تم إرسال الطلب', '{n} orders placed, one per supplier': 'تم إرسال الطلبات (العدد: {n})، طلب لكل مورّد',
 
     // order lists
-    'Active': 'الجارية', 'Delivered': 'المُسلَّمة', 'Closed': 'المغلقة', 'All': 'الكل', 'New': 'جديدة', 'To pack': 'قيد التجهيز',
+    'Active': 'الجارية', 'Delivered': 'تم التسليم', 'Delivered orders': 'المُسلَّمة', 'Closed': 'المغلقة', 'All': 'الكل', 'New': 'جديدة', 'To pack': 'قيد التجهيز',
     'Awaiting driver': 'بانتظار سائق', 'In transit': 'في الطريق', 'Done': 'المنتهية', 'Current': 'الحالية', 'Completed': 'المكتملة',
     'Incoming orders': 'الطلبات الواردة', 'Route': 'المسار', 'Items': 'الأصناف', 'Status': 'الحالة', 'Updated': 'آخر تحديث',
     'Nothing here yet.': 'لا يوجد شيء هنا بعد.',
@@ -330,6 +330,87 @@ const I18N = (() => {
     'Collected from the pharmacy, on the way': 'تم الاستلام من الصيدلية، في الطريق', 'Handed over to the customer': 'تم التسليم للزبون', 'Collected at the pharmacy': 'استُلم من الصيدلية',
 
     'Request failed ({status})': 'تعذّر تنفيذ العملية ({status})',
+
+    // shell
+    'Larger text': 'تكبير الخط', 'Order delivered': 'تم تسليم الطلب', '1 order': 'طلب واحد', 'Today': 'اليوم',
+    'Good morning': 'صباح الخير', 'Good afternoon': 'مساء الخير', 'Good evening': 'مساء الخير',
+    // sign up
+    'Medicine company': 'شركة أدوية', 'Delivery driver': 'سائق توصيل',
+    'Buying medicine for myself or my family': 'أشتري الدواء لنفسي أو لعائلتي',
+    'Buying stock and selling to customers': 'أشتري البضاعة وأبيع للزبائن',
+    'Selling to pharmacies': 'أبيع للصيدليات', 'Delivering orders': 'أوصّل الطلبات',
+    // storefront: how it works
+    'How it works': 'كيف يعمل', 'Choose a pharmacy': 'اختر الصيدلية', 'Receive it': 'استلم دواءك',
+    'Type the medicine name, or take a photo of the box.': 'اكتب اسم الدواء، أو صوّر العلبة.',
+    'See every price side by side. The cheapest is first.': 'ترى كل الأسعار معاً، والأرخص أولاً.',
+    'At your door or at the counter. Pay in cash when you get it.': 'عند باب بيتك أو من الصيدلية، وتدفع نقداً عند الاستلام.',
+    // shelf
+    'Shop settings': 'إعدادات المتجر', 'Open to customers': 'المتجر مفتوح للزبائن', 'Hidden from customers': 'المتجر مخفي عن الزبائن', 'Markup {pct}%': 'هامش الربح {pct}%',
+
+    // Today
+    'All caught up': 'لا شيء بانتظارك', 'Needs you now': 'بانتظارك الآن', 'At a glance': 'نظرة سريعة',
+    'Here is what needs you today.': 'هذا ما يحتاج انتباهك اليوم.',
+    'Your pharmacy is running smoothly.': 'صيدليتك تسير على ما يرام.',
+    'Every order is moving. Nothing is waiting on you.': 'كل الطلبات تسير، ولا شيء ينتظرك.',
+    'No orders or payments are waiting for you. New customer orders appear here instantly.': 'لا توجد طلبات أو دفعات بانتظارك. تظهر طلبات الزبائن الجديدة هنا فوراً.',
+    'New orders from pharmacies appear here the moment they are sent.': 'تظهر طلبات الصيدليات هنا لحظة إرسالها.',
+    'Review': 'راجِع', 'Pay': 'ادفع', 'Show code': 'اعرض الرمز', 'Open': 'افتح', 'View': 'عرض', 'Reorder': 'اطلب الآن', 'Record': 'سجّل', 'Update': 'حدّث',
+    '1 customer order to handle': 'طلب زبون واحد بانتظارك', '1 item running low': 'صنف واحد قارب على النفاد', '1 new order to review': 'طلب جديد بانتظار مراجعتك',
+    'Includes a prescription to check': 'بينها وصفة طبية تحتاج مراجعتك',
+    'Customers are waiting for your confirmation': 'الزبائن بانتظار تأكيدك',
+    'Send the deposit for order #{id}': 'أرسل العربون للطلب رقم {id}',
+    '{company} sends your order after it receives {amount}': 'ترسل {company} طلبك بعد استلام {amount}',
+    'Delivery on its way from {company}': 'شحنة في الطريق إليك من {company}',
+    'Have your delivery code ready for the driver': 'جهّز رمز الاستلام لتعطيه للسائق',
+    'Prepare {n} accepted orders': 'جهّز الطلبات المقبولة ({n})', 'Prepare 1 accepted order': 'جهّز الطلب المقبول',
+    'Mark each one ready when it is packed': 'اضغط «جاهز» لكل طلب بعد تغليفه',
+    '{n} orders waiting at the counter': 'طلبات تنتظر الاستلام من الصيدلية ({n})', '1 order waiting at the counter': 'طلب ينتظر الاستلام من الصيدلية',
+    'Ask for the pickup code when the customer arrives': 'اطلب رمز الاستلام عند وصول الزبون',
+    'Credit payment overdue to {company}': 'دفعة آجلة متأخرة لـ {company}', 'Credit payment due {date}': 'دفعة آجلة مستحقة في {date}',
+    '{amount} to {company}': '{amount} لـ {company}',
+    'Customer sales today': 'مبيعات الزبائن اليوم', 'Purchases in progress': 'مشتريات قيد التنفيذ', 'Owed on credit': 'المستحق عليك بالأجل',
+    'to {n} companies': 'لعدد {n} من الشركات', 'to 1 company': 'لشركة واحدة',
+    'Items for sale': 'أصناف معروضة للبيع', 'Shop open on Maa': 'متجرك مفتوح على Maa', 'Shop hidden from customers': 'متجرك مخفي عن الزبائن',
+    'From {names}': 'من {names}',
+    'Confirm the deposit for order #{id}': 'أكّد استلام العربون للطلب رقم {id}',
+    'Record {amount} from {pharmacy} when it arrives': 'سجّل {amount} من {pharmacy} عند وصولها',
+    'Pack {n} orders': 'جهّز الطلبات للشحن ({n})', 'Pack 1 order': 'جهّز طلباً واحداً للشحن',
+    'Mark each one ready so a driver can collect it': 'اضغط «جاهز» ليأتي السائق ويستلمه',
+    '{n} credit payments overdue': 'دفعات آجلة متأخرة ({n})', '1 credit payment overdue': 'دفعة آجلة متأخرة',
+    '{amount} in total': 'المجموع {amount}',
+    '{n} products low in stock': 'منتجات قارب مخزونها على النفاد ({n})', '1 product low in stock': 'منتج قارب مخزونه على النفاد',
+    'Delivered this month': 'سُلّم هذا الشهر', 'Outstanding credit': 'ديون قائمة لك', '{n} overdue': 'متأخرة: {n}',
+    'Products listed': 'المنتجات المعروضة', 'Updated {date}': 'آخر تحديث {date}',
+
+    // next step on an order
+    'Your turn': 'دورك الآن', 'Waiting for {who}': 'بانتظار {who}',
+    'the company': 'الشركة', 'the pharmacy': 'الصيدلية', 'a driver': 'سائق', 'the driver': 'السائق', 'The driver': 'السائق',
+    'The company declined this order': 'اعتذرت الشركة عن هذا الطلب', 'This order was cancelled': 'أُلغي هذا الطلب',
+    '{amount} is due on credit by {date}.': 'المبلغ {amount} مستحق بالأجل قبل {date}.',
+    'The items were added to your shelf for customers.': 'أُضيفت الأصناف إلى رفّك ليشتريها الزبائن.',
+    'The company is reviewing your order': 'الشركة تراجع طلبك', 'You will see it here as soon as they accept it.': 'ستراه هنا فور قبوله.',
+    'Send the deposit: {amount}': 'أرسل العربون: {amount}',
+    'Transfer it to the company, then add the receipt number below. They send the order once it arrives.': 'حوّله إلى الشركة ثم أضف رقم الإيصال بالأسفل. تُرسل الشركة طلبك فور وصوله.',
+    'The company is packing your order': 'الشركة تجهّز طلبك', 'Next, a driver collects it.': 'بعدها يستلمه سائق ويوصله إليك.',
+    'Packed and waiting for a driver': 'جاهز وبانتظار سائق', 'Drivers nearby can see it now.': 'يراه السائقون القريبون الآن.',
+    '{name} is collecting your order': '{name} في طريقه لاستلام طلبك', 'Keep your delivery code ready.': 'جهّز رمز الاستلام.',
+    'Your order is on its way': 'طلبك في الطريق إليك', 'When it arrives, check the boxes and give the driver your code.': 'عند الوصول، تأكّد من الكراتين ثم أعطِ السائق الرمز.',
+    'Accept or decline this order': 'اقبل الطلب أو اعتذر عنه', 'Check the items and payment terms. The pharmacy is notified immediately.': 'راجع الأصناف وشروط الدفع، وستصل الصيدلية إشعاراً فورياً.',
+    'Record the deposit when it arrives': 'سجّل العربون عند وصوله',
+    '{amount} is due before dispatch. Record it below; then you can pack.': 'يلزم استلام {amount} قبل الشحن. سجّله بالأسفل، ثم جهّز الطلب.',
+    'Pack the order and mark it ready': 'جهّز الطلب واضغط «جاهز»', 'A driver is told as soon as you mark it ready.': 'يُبلَّغ السائق فور ضغطك «جاهز».',
+    'Keep the boxes ready at your counter.': 'جهّز الكراتين عند نقطة الاستلام.',
+    '{name} is on the way to collect it': '{name} في الطريق لاستلامه', 'On the way to the pharmacy': 'في الطريق إلى الصيدلية',
+    'Collect from the company and deliver to the pharmacy.': 'استلم من الشركة وسلّم للصيدلية.',
+    'Collect the order from the company': 'استلم الطلب من الشركة', 'Tap the button once the boxes are with you.': 'اضغط الزر بعد أن تصبح الكراتين معك.',
+    'Deliver to the pharmacy': 'سلّم الطلب للصيدلية', 'Ask the pharmacist for their 6-digit code.': 'اطلب من الصيدلي الرمز المكوّن من 6 أرقام.',
+    'Check the prescription, then accept': 'راجع الوصفة ثم اقبل الطلب', 'Accept the order and start preparing': 'اقبل الطلب وابدأ التجهيز',
+    'The customer sees your answer right away.': 'يرى الزبون ردّك فوراً.', 'Prepare the medicines': 'جهّز الأدوية',
+    'Mark it ready and the customer is told to come.': 'اضغط «جاهز» ليُبلَّغ الزبون بالحضور.', 'Mark it packed and a driver is called.': 'اضغط «تم التغليف» ليُطلب سائق.',
+    'Hand over at the counter': 'سلّم الطلب في الصيدلية', 'Ask for the customer’s pickup code and type it below.': 'اطلب رمز الاستلام من الزبون واكتبه بالأسفل.',
+    'A driver is coming to collect it': 'سائق في الطريق لاستلامه', 'On the way to the customer': 'في الطريق إلى الزبون',
+    'Collect from the pharmacy': 'استلم من الصيدلية', 'Deliver to the customer': 'سلّم للزبون',
+    'Collect the cash and ask for their 6-digit code.': 'استلم المبلغ نقداً واطلب الرمز المكوّن من 6 أرقام.',
   };
 
   // Error messages sent by the server (English) → Arabic. First match wins.
@@ -396,7 +477,34 @@ const I18N = (() => {
 
   const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => (vars && k in vars ? vars[k] : `{${k}}`));
 
-  function t(en, vars) { return fill(lang === 'ar' ? AR[en] ?? en : en, vars); }
+  /*
+   * Arabic counts change the noun: 1 صيدلية واحدة, 2 صيدليتان, 3–10 صيدليات, 11+ صيدلية.
+   * Each entry: [one, two, few (3–10, and 0), many (11+)].
+   */
+  const PLURAL = {
+    '{n} products': ['صنف واحد', 'صنفان', '{n} أصناف', '{n} صنفاً'],
+    '{n} items': ['صنف واحد', 'صنفان', '{n} أصناف', '{n} صنفاً'],
+    'Draft: {n} items': ['مسودة: صنف واحد', 'مسودة: صنفان', 'مسودة: {n} أصناف', 'مسودة: {n} صنفاً'],
+    '{n} medicines': ['دواء واحد', 'دواءان', '{n} أدوية', '{n} دواءً'],
+    'at {n} pharmacies': ['في صيدلية واحدة', 'في صيدليتين', 'في {n} صيدليات', 'في {n} صيدلية'],
+    'Available at {n} pharmacies': ['متوفر في صيدلية واحدة', 'متوفر في صيدليتين', 'متوفر في {n} صيدليات', 'متوفر في {n} صيدلية'],
+    '{n} items on your shelf': ['صنف واحد على رفّك', 'صنفان على رفّك', '{n} أصناف على رفّك', '{n} صنفاً على رفّك'],
+    '{n} prices updated': ['تم تحديث سعر واحد', 'تم تحديث سعرين', 'تم تحديث {n} أسعار', 'تم تحديث {n} سعراً'],
+    'Added {n} products to the order': ['أُضيف صنف واحد إلى الطلب', 'أُضيف صنفان إلى الطلب', 'أُضيفت {n} أصناف إلى الطلب', 'أُضيف {n} صنفاً إلى الطلب'],
+    'Found {n} products from {company}. Check the quantities, then add them.': ['وجدنا صنفاً واحداً من {company}. راجع الكمية ثم أضفه.', 'وجدنا صنفين من {company}. راجع الكميات ثم أضفهما.', 'وجدنا {n} أصناف من {company}. راجع الكميات ثم أضفها.', 'وجدنا {n} صنفاً من {company}. راجع الكميات ثم أضفها.'],
+    '{n} orders placed, one per supplier': ['تم إرسال طلب واحد', 'تم إرسال طلبين، طلب لكل مورّد', 'تم إرسال {n} طلبات، طلب لكل مورّد', 'تم إرسال {n} طلباً، طلب لكل مورّد'],
+    'Delivery ({n} shipments)': ['التوصيل (شحنة واحدة)', 'التوصيل (شحنتان)', 'التوصيل ({n} شحنات)', 'التوصيل ({n} شحنة)'],
+    '{n} orders': ['طلب واحد', 'طلبان', '{n} طلبات', '{n} طلباً'],
+    '{n} customer orders to handle': ['طلب زبون واحد بانتظارك', 'طلبا زبائن بانتظارك', '{n} طلبات زبائن بانتظارك', '{n} طلباً من الزبائن بانتظارك'],
+    '{n} new orders to review': ['طلب جديد بانتظار مراجعتك', 'طلبان جديدان بانتظار مراجعتك', '{n} طلبات جديدة بانتظار مراجعتك', '{n} طلباً جديداً بانتظار مراجعتك'],
+    '{n} items running low': ['صنف واحد قارب على النفاد', 'صنفان قاربا على النفاد', '{n} أصناف قاربت على النفاد', '{n} صنفاً قارب على النفاد'],
+  };
+  const pluralForm = (n) => (n === 1 ? 0 : n === 2 ? 1 : (n % 100 >= 3 && n % 100 <= 10) || n === 0 ? 2 : 3);
+
+  function t(en, vars) {
+    if (lang === 'ar' && PLURAL[en] && typeof vars?.n === 'number') return fill(PLURAL[en][pluralForm(vars.n)], vars);
+    return fill(lang === 'ar' ? AR[en] ?? en : en, vars);
+  }
 
   function tError(msg) {
     if (lang !== 'ar') return msg;

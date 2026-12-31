@@ -65,9 +65,10 @@ let html = read('public/index.html')
   .replace('<script src="shared/import.js"></script>', () => '')
   .replace('<script src="i18n.js"></script>', () => `<script src="${SQLJS}"></script>\n  <script>\n${safe(bundle())}\n</script>\n  <script>\n${safe(read('public/i18n.js'))}\n</script>`)
   .replace('<script src="app.js"></script>', () => `<script>\n${safe(read('public/app.js'))}\n</script>`)
-  .replace('<script src="shop.js"></script>', () => `<script>\n${safe(read('public/shop.js'))}\n</script>`);
+  .replace('<script src="shop.js"></script>', () => `<script>\n${safe(read('public/shop.js'))}\n</script>`)
+  .replace('<script src="today.js"></script>', () => `<script>\n${safe(read('public/today.js'))}\n</script>`);
 
-for (const leftover of ['src="shared/', 'src="i18n.js"', 'src="app.js"', 'src="shop.js"', 'href="styles.css"']) {
+for (const leftover of ['src="shared/', 'src="i18n.js"', 'src="app.js"', 'src="shop.js"', 'src="today.js"', 'href="styles.css"']) {
   if (html.includes(leftover)) throw new Error(`build: ${leftover} was not inlined; public/index.html changed?`);
 }
 
@@ -91,11 +92,26 @@ function fragment(page, { title, mode }) {
   return `<title>${title}</title>\n${head}\n${body}\n`;
 }
 
-if (process.argv[2]) {
+const SEARCH = {
+  'Maa Pharmacy Supply': 'Maa is a medicine marketplace demo in Arabic: citizens search every pharmacy at once, compare prices and order for delivery or pickup, while pharmacies order stock from medicine companies with full, deposit or credit payment and drivers deliver with a handover code. Teal water-drop identity, phone-first app with a Today screen for each business.',
+  'Maa Pharmacy Network': 'Shared pilot of Maa, an Arabic medicine marketplace: invited pharmacies, medicine companies and drivers work on one shared database. Pharmacies order stock and sell to customers, companies accept orders and record payments, drivers deliver. Teal water-drop identity, phone-first app.',
+};
+/** The page as a complete document with its own title and search summary (for hosts that take whole pages). */
+function fullPage(page, { title, mode }) {
+  let out = page.replace(/<title>[^<]*<\/title>/, () => `<title>${title}</title>\n  <meta name="claude:search" content="${SEARCH[title]}">`);
+  if (mode) out = out.replace(`<script src="${SQLJS}"></script>`, () => `<script>window.MAA_MODE = ${JSON.stringify(mode)};</script>\n  <script src="${SQLJS}"></script>`);
+  return out;
+}
+
+if (process.argv[2] === '--pages') {
+  fs.writeFileSync(process.argv[3], fullPage(html, { title: 'Maa Pharmacy Supply' }));
+  fs.writeFileSync(process.argv[4], fullPage(html, { title: 'Maa Pharmacy Network', mode: 'shared' }));
+  console.log(`Wrote demo page ${process.argv[3]} and shared pilot page ${process.argv[4]}`);
+} else if (process.argv[2]) {
   fs.writeFileSync(process.argv[2], fragment(html, { title: 'Maa Pharmacy Supply' }));
   console.log(`Wrote demo fragment ${process.argv[2]}`);
 }
-if (process.argv[3]) {
+if (process.argv[3] && process.argv[2] !== '--pages') {
   fs.writeFileSync(process.argv[3], fragment(html, { title: 'Maa Pharmacy Network', mode: 'shared' }));
   console.log(`Wrote shared pilot fragment ${process.argv[3]}`);
 }

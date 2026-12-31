@@ -63,13 +63,13 @@ const CAT_ICON = {
 const catIcon = (name) => CAT_ICON[name] || ['pill', hue(name)];
 const availLabel = (a) => (a === 'low' ? `<span class="avail low">${t('Limited stock')}</span>` : `<span class="avail">${t('Available')}</span>`);
 const rxTag = (m) => (m.rx_required ? `<span class="tag rx">${ICON.rx.replace('width="20" height="20"', 'width="14" height="14"')}${t('Prescription')}</span>` : '');
-const medLine = (m) => [m.generic_name, m.form, m.pack_size].filter(Boolean).join(' · ');
+const medLine = (m) => medMeta(m.generic_name, m.form, m.pack_size);
 
 function medCard(m) {
   return `<button class="med-card" data-key="${esc(m.product_key)}">
     ${thumb(m)}
-    <span class="nm">${nm(m.name)} <span class="muted small">${esc(m.strength || '')}</span></span>
-    <span class="small muted">${esc(medLine(m))}</span>
+    <span class="nm">${medName(m)}</span>
+    <span class="small muted">${medLine(m)}</span>
     <span class="row small">${rxTag(m)}</span>
     <span class="from"><span class="small muted">${t('from')}</span><span class="price">${money(m.min_price)}</span></span>
     <span class="small muted">${m.pharmacies === 1 ? t('at 1 pharmacy') : t('at {n} pharmacies', { n: m.pharmacies })}</span>
@@ -79,8 +79,8 @@ function resultRow(m) {
   return `<button class="result" data-key="${esc(m.product_key)}">
     ${thumb(m)}
     <span class="pinfo">
-      <strong>${nm(m.name)} <span class="muted">${esc(m.strength || '')}</span></strong>
-      <span class="small muted">${esc(medLine(m))}</span>
+      <strong>${medName(m)}</strong>
+      <span class="small muted">${medLine(m)}</span>
       <span class="row small">${rxTag(m)}<span class="muted">${m.pharmacies === 1 ? t('at 1 pharmacy') : t('at {n} pharmacies', { n: m.pharmacies })}</span></span>
     </span>
     <span class="price">${money(m.min_price)}</span>
@@ -112,7 +112,7 @@ function photoSearch(file) {
     }
   })();
 }
-const photoButton = (cls = 'camera') => `<label class="${cls}" for="findPhoto" title="${t('Find by photo')}" aria-label="${t('Find by photo')}">${ICON.camera.replace('width="18" height="18"', 'width="22" height="22"')}</label>
+const photoButton = (cls = 'camera') => `<label class="${cls}" for="findPhoto" title="${t('Find by photo')}">${ICON.camera.replace('width="18" height="18"', 'width="22" height="22"')}<span class="sr-only">${t('Find by photo')}</span></label>
   <input type="file" id="findPhoto" accept="image/*" hidden>`;
 function bindPhoto(root) {
   const inp = $('#findPhoto', root);
@@ -140,6 +140,11 @@ async function renderStoreHome(view) {
       </div>
     </section>
 
+    ${!u ? `<ol class="how" aria-label="${t('How it works')}">
+      <li><strong>${t('Search')}</strong>${t('Type the medicine name, or take a photo of the box.')}</li>
+      <li><strong>${t('Choose a pharmacy')}</strong>${t('See every price side by side. The cheapest is first.')}</li>
+      <li><strong>${t('Receive it')}</strong>${t('At your door or at the counter. Pay in cash when you get it.')}</li>
+    </ol>` : ''}
     ${categories.length ? `<div class="section-head"><h2>${t('Shop by need')}</h2></div>
     <div class="cat-grid">${categories.map((c) => { const [ic, h] = catIcon(c.name); return `
       <button class="cat-tile" data-cat="${esc(c.name)}"><span class="ic" style="--h:${h}">${ICON[ic]}</span>
@@ -209,8 +214,8 @@ async function renderMedicine(view) {
       ${thumb(m, 'xl')}
       <div class="stack">
         <div>
-          <h1>${nm(m.name)} <span class="muted">${esc(m.strength || '')}</span></h1>
-          <div class="muted">${esc(medLine(m))}</div>
+          <h1>${medName(m)}</h1>
+          <div class="muted">${medLine(m)}</div>
         </div>
         <div class="row">${rxTag(m)}${m.category ? `<span class="tag">${esc(m.category)}</span>` : ''}</div>
         ${best ? `<div class="best"><span><span class="tag sun">${t('Best price')}</span><span class="small" style="display:block;margin-top:.3rem">${esc(best.pharmacy_name)}</span></span>
@@ -255,8 +260,8 @@ async function renderPharmacyStore(view, id) {
     <div class="results">${items.map((i) => `
       <div class="result" data-name="${esc([i.name, i.generic_name, i.category].join(' ').toLowerCase())}">
         ${thumb(i)}
-        <span class="pinfo"><strong>${nm(i.name)} <span class="muted">${esc(i.strength || '')}</span></strong>
-          <span class="small muted">${esc(medLine(i))}</span><span class="row small">${rxTag(i)}${availLabel(i.availability)}</span></span>
+        <span class="pinfo"><strong>${medName(i)}</strong>
+          <span class="small muted">${medLine(i)}</span><span class="row small">${rxTag(i)}${availLabel(i.availability)}</span></span>
         <span class="stack" style="justify-items:end;gap:.35rem"><span class="price">${money(i.price)}</span>
           <button class="primary small-btn" data-item="${i.item_id}">${t('Add')}</button></span>
       </div>`).join('') || `<div class="card empty">${t('Nothing on sale here right now.')}</div>`}</div>`;
@@ -288,7 +293,7 @@ async function renderCart(view) {
           <div class="row spread"><h2 style="margin:0">${esc(c.pharmacy_name)}</h2><a class="small" href="#pharmacy-${c.pharmacy_id}">${t('Add more from this pharmacy')}</a></div>
           ${items.map((i) => `
             <div class="with-thumb" style="justify-content:space-between">
-              <span class="with-thumb">${thumb(i, 'sm')}<span><strong>${nm(i.name)}</strong> <span class="small muted">${esc([i.strength, i.pack_size].filter(Boolean).join(' · '))}</span>
+              <span class="with-thumb">${thumb(i, 'sm')}<span><strong>${medName(i)}</strong> <span class="small muted">${medMeta(i.pack_size)}</span>
                 <span class="row small">${rxTag(i)}<span class="muted">${money(i.price)}</span></span></span></span>
               <span class="stepper"><button data-dec="${i.id}" aria-label="${t('Less')}">−</button><input value="${i.qty}" readonly aria-label="${t('Quantity')}"><button data-inc="${i.id}" aria-label="${t('More')}">+</button></span>
             </div>`).join('')}
@@ -392,12 +397,16 @@ async function renderTrack(view, id) {
     delivered: 'Get well soon.',
   }[o.status];
   const showCode = !['delivered', 'rejected', 'cancelled'].includes(o.status);
+  const mine = o.status === 'picked_up' || (o.status === 'ready' && o.fulfilment === 'pickup');
+  const waitWho = { placed: t('the pharmacy'), confirmed: t('the pharmacy'), ready: t('a driver'), assigned: t('the driver') }[o.status];
+  const turnBadge = mine ? `<span class="turn mine">${t('Your turn')}</span>` : waitWho && o.status !== 'placed' ? `<span class="turn">${t('Waiting for {who}', { who: waitWho })}</span>` : '';
   const reason = ['rejected', 'cancelled'].includes(o.status) ? o.events[o.events.length - 1]?.note : null;
   view.innerHTML = `
     <p><a href="#my-orders">${I18N.lang === 'ar' ? '→' : '←'} ${t('My orders')}</a></p>
     <div class="stack">
       <div class="track-hero">
         <span class="ic">${ICON[icon].replace('width="20" height="20"', 'width="30" height="30"')}</span>
+        ${turnBadge}
         <h1>${esc(retailLabel(o))}</h1>
         ${sub ? `<p class="muted" style="margin:0">${t(sub)}</p>` : ''}
         ${reason ? `<p class="err" style="margin:0">${esc(reason)}</p>` : ''}
@@ -408,7 +417,7 @@ async function renderTrack(view, id) {
       <div class="card stack">
         <div class="row spread"><h2 style="margin:0">${esc(o.pharmacy_name)}</h2><span class="small muted">${t('Order #{id}', { id: o.id })}</span></div>
         <span class="small muted">${esc([o.pharmacy_address, o.pharmacy_city].filter(Boolean).join('، '))}</span>${phone(o.pharmacy_phone)}
-        ${o.items.map((i) => `<div class="with-thumb" style="justify-content:space-between"><span class="with-thumb">${thumb(i, 'sm')}<span>${nm(i.name)} × ${i.qty}</span></span><span>${money(i.line_total)}</span></div>`).join('')}
+        ${o.items.map((i) => `<div class="with-thumb" style="justify-content:space-between"><span class="with-thumb">${thumb(i, 'sm')}${lineName(i.name)}<span class="muted small">× ${i.qty}</span></span><span>${money(i.line_total)}</span></div>`).join('')}
         <div class="totals">
           ${o.delivery_fee ? `<div class="row spread"><span>${t('Delivery')}</span><span>${money(o.delivery_fee)}</span></div>` : ''}
           <div class="row spread grand"><strong>${t('Total, paid in cash')}</strong><strong class="price">${money(o.total)}</strong></div>
@@ -487,7 +496,7 @@ async function renderRetailOrder(view, id) {
     <div class="row spread"><h1>${t('Order #{id}', { id: o.id })}</h1>${retailPill(o)}</div>
     ${retailProgress(o)}
     <div class="stack">
-      ${actions ? `<div class="card stack actions">${actions}</div>` : ''}
+      ${nextCard(retailNext(o, role), actions)}
       ${role === 'driver' && o.fulfilment === 'delivery' ? `<div class="callout"><strong>${t('Collect {amount} in cash from the customer', { amount: money(o.total) })}</strong></div>` : ''}
       ${role === 'pharmacy' && o.has_prescription ? `<div class="rx-box"><strong>${t('Prescription')}</strong><img id="rxImg" alt="${t('Prescription')}">
         <span class="small muted">${t('Visible only to your pharmacy.')}</span></div>` : ''}
@@ -499,11 +508,11 @@ async function renderRetailOrder(view, id) {
         </div>
         <div class="card stack small"><h2>${t('Pharmacy')}</h2><strong>${esc(o.pharmacy_name)}</strong><span>${esc([o.pharmacy_address, o.pharmacy_city].filter(Boolean).join('، '))}</span>${phone(o.pharmacy_phone)}</div>
       </div>
-      <div class="card table-wrap"><h2>${t('Items')}</h2><table>
+      <div class="card table-wrap"><h2>${t('Items')}</h2><table class="stack-table">
         <tr><th>${t('Product')}</th><th>${t('Qty')}</th><th>${t('Total')}</th></tr>
-        ${o.items.map((i) => `<tr><td><div class="with-thumb">${thumb(i, 'sm')}<span>${nm(i.name)} ${i.rx_required ? `<span class="tag rx">${t('Prescription')}</span>` : ''}</span></div></td><td>${i.qty}</td><td>${money(i.line_total)}</td></tr>`).join('')}
-        ${o.delivery_fee ? `<tr><td colspan="2" class="muted">${t('Delivery')}</td><td>${money(o.delivery_fee)}</td></tr>` : ''}
-        <tr><td colspan="2"><strong>${t('Total')}</strong></td><td><strong>${money(o.total)}</strong></td></tr></table>
+        ${o.items.map((i) => `<tr><td><div class="with-thumb">${thumb(i, 'sm')}${lineName(i.name)} ${i.rx_required ? `<span class="tag rx">${t('Prescription')}</span>` : ''}</div></td><td data-label="${t('Qty')}">${i.qty}</td><td data-label="${t('Total')}">${money(i.line_total)}</td></tr>`).join('')}
+        ${o.delivery_fee ? `<tr class="sum"><td colspan="2" class="muted">${t('Delivery')}</td><td>${money(o.delivery_fee)}</td></tr>` : ''}
+        <tr class="sum"><td colspan="2"><strong>${t('Total')}</strong></td><td><strong>${money(o.total)}</strong></td></tr></table>
         ${o.notes ? `<p class="small"><strong>${t('Notes:')}</strong> ${esc(o.notes)}</p>` : ''}</div>
       <div class="card"><h2>${t('Tracking')}</h2><ul class="timeline">${o.events.map((e) => `<li><strong>${esc(retailLabel({ ...o, status: e.status }))}</strong>
         <div class="small muted">${when(e.created_at)}${e.actor_name ? ` · ${esc(e.actor_name)}` : ''}</div>${e.note ? `<div class="small">${esc(I18N.tNote(e.note))}</div>` : ''}</li>`).join('')}</ul></div>
@@ -543,7 +552,9 @@ async function renderShelf(view) {
   const { items, settings: st } = await api('GET', '/api/pharmacy/shelf');
   view.innerHTML = `<h1>${t('My shelf')}</h1>
     <p class="muted">${t('What customers can buy from you. Medicines you receive through Maa are added here automatically with a suggested price.')}</p>
-    <form class="card stack" id="rs">
+    <details class="card settings-box" ${st.retail_enabled ? '' : 'open'}>
+      <summary><span><strong>${t('Shop settings')}</strong><span class="small muted">${st.retail_enabled ? t('Open to customers') : t('Hidden from customers')} · ${t('Markup {pct}%', { pct: st.retail_markup })} · ${t('Delivery {fee}', { fee: money(st.retail_delivery_fee) })}</span></span></summary>
+    <form class="stack" id="rs">
       <label class="check opt"><input type="checkbox" name="retail_enabled" ${st.retail_enabled ? 'checked' : ''}>
         <span><strong>${t('Sell to customers on Maa')}</strong><span class="small muted">${t('Customers see your prices and whether something is available, never your costs, suppliers or stock counts.')}</span></span></label>
       <div class="form-grid">
@@ -552,17 +563,17 @@ async function renderShelf(view) {
         <label>${t('Opening hours')}<input name="retail_hours" value="${esc(st.retail_hours || '')}" placeholder="${t('e.g. Every day 9 am – 11 pm')}"></label>
       </div>
       <div class="row"><button class="primary" type="submit">${t('Save shop settings')}</button><button type="button" id="reprice">${t('Reprice all from cost')}</button></div>
-    </form>
+    </form></details>
     <div class="section-head"><h2>${t('{n} items on your shelf', { n: items.length })}</h2><button class="link" id="addItem">${t('Add an item')}</button></div>
     <input id="fq" class="search" type="search" placeholder="${t('Search your shelf')}" aria-label="${t('Search')}">
-    <div class="card table-wrap"><table>
+    <div class="card table-wrap"><table class="stack-table">
       <tr><th>${t('Product')}</th><th>${t('Price')}</th><th>${t('Stock')}</th><th>${t('Prescription')}</th><th>${t('On sale')}</th></tr>
       ${items.map((i) => `<tr data-row="${i.id}" data-name="${esc([i.name, i.generic_name].join(' ').toLowerCase())}">
-        <td><div class="with-thumb">${thumb(i, 'sm')}<span><strong>${nm(i.name)}</strong> <span class="small muted">${esc([i.strength, i.pack_size].filter(Boolean).join(' · '))}</span></span></div></td>
-        <td><input class="num wide" data-f="retail_price" inputmode="decimal" dir="ltr" value="${(i.retail_price / 100).toFixed(2)}" aria-label="${t('Price')}"></td>
-        <td><input class="num" data-f="qty" inputmode="numeric" dir="ltr" value="${i.qty}" aria-label="${t('Stock')}"></td>
-        <td><input type="checkbox" data-f="rx_required" ${i.rx_required ? 'checked' : ''} aria-label="${t('Prescription')}" style="width:18px;height:18px"></td>
-        <td><input type="checkbox" data-f="visible" ${i.visible ? 'checked' : ''} aria-label="${t('On sale')}" style="width:18px;height:18px"></td>
+        <td><div class="with-thumb">${thumb(i, 'sm')}<span><strong>${medName(i)}</strong> <span class="small muted">${medMeta(i.pack_size)}</span></span></div></td>
+        <td data-label="${t('Price')}"><input class="num wide" data-f="retail_price" inputmode="decimal" dir="ltr" value="${(i.retail_price / 100).toFixed(2)}" aria-label="${t('Price')}"></td>
+        <td data-label="${t('Stock')}"><input class="num" data-f="qty" inputmode="numeric" dir="ltr" value="${i.qty}" aria-label="${t('Stock')}"></td>
+        <td data-label="${t('Prescription')}"><input type="checkbox" data-f="rx_required" ${i.rx_required ? 'checked' : ''} aria-label="${t('Prescription')}" style="width:18px;height:18px"></td>
+        <td data-label="${t('On sale')}"><input type="checkbox" data-f="visible" ${i.visible ? 'checked' : ''} aria-label="${t('On sale')}" style="width:18px;height:18px"></td>
       </tr>`).join('')}
     </table>${items.length ? '' : `<div class="empty">${t('Your shelf fills up as your Maa orders are delivered. You can also add items by hand.')}</div>`}</div>`;
   $('#rs', view).onsubmit = action(async (e) => {

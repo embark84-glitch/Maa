@@ -10,6 +10,10 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+/** Larger text for anyone who finds the default small; remembered on this device. */
+function setTextSize(large) { document.documentElement.dataset.text = large ? 'large' : ''; try { large ? localStorage.setItem('maa.text', 'large') : localStorage.removeItem('maa.text'); } catch { /* not saved */ } }
+try { if (localStorage.getItem('maa.text') === 'large') document.documentElement.dataset.text = 'large'; } catch { /* default */ }
+
 function localGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
 function localSet(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* private mode */ } }
 function readJson(k, fallback) { try { return JSON.parse(localGet(k)) ?? fallback; } catch { return fallback; } }
@@ -27,12 +31,31 @@ const SHARED = window.MAA_MODE === 'shared';
 
 // ---------------------------------------------------------------- formatting
 
-const money = (minor) => new Intl.NumberFormat(I18N.locale, { style: 'currency', currency: state.config.currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format((minor || 0) / 100);
+/** "12.50 د.ل" in Arabic, "LYD 12.50" in English: Western digits and a decimal point, as on Libyan receipts. */
+const CURRENCY_AR = { LYD: 'د.ل' };
+const money = (minor) => {
+  const n = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format((minor || 0) / 100);
+  const c = state.config.currency;
+  return I18N.lang === 'ar' ? `${n}\u00a0${CURRENCY_AR[c] || c}` : `${c}\u00a0${n}`;
+};
 const when = (iso) => new Date(iso.replace(' ', 'T') + (iso.length > 10 ? 'Z' : '')).toLocaleString(I18N.locale, iso.length > 10 ? { dateStyle: 'medium', timeStyle: 'short' } : { dateStyle: 'medium' });
 const day = (iso) => new Date(iso.slice(0, 10) + 'T00:00:00Z').toLocaleDateString(I18N.locale, { dateStyle: 'medium', timeZone: 'UTC' });
 const ltr = (s) => `<bdi dir="ltr">${esc(s)}</bdi>`;
 /** A product name keeps its own direction ("1-2-3" must not read "3-2-1" in Arabic). */
 const nm = (s) => (/[\u0600-\u06FF]/.test(String(s)) ? `<bdi>${esc(s)}</bdi>` : `<bdi dir="ltr">${esc(s)}</bdi>`);
+const hasArabic = (s) => /[\u0600-\u06FF]/.test(String(s));
+/** Brand name and strength read as one unit ("Brufen 400 mg"), whatever the page direction. */
+const medName = (p) => (!p.strength ? nm(p.name)
+  : hasArabic(p.name) ? `<bdi>${esc(p.name)}</bdi> <bdi dir="ltr" class="str">${esc(p.strength)}</bdi>`
+  : `<bdi dir="ltr">${esc(p.name)} <span class="str">${esc(p.strength)}</span></bdi>`);
+/** An order line's saved name ("Brufen · 400 mg · أقراص · علبة 30"): brand and strength first, the rest muted. */
+const lineName = (name) => {
+  const [brand, ...rest] = String(name).split(' · ');
+  const strength = rest.length && /\d/.test(rest[0]) && !hasArabic(rest[0]) ? rest.shift() : '';
+  return `<span class="line-name"><strong>${medName({ name: brand, strength })}</strong>${rest.length ? `<span class="small muted">${medMeta(...rest)}</span>` : ''}</span>`;
+};
+/** Secondary facts (ingredient, form, pack), each kept in its own direction. */
+const medMeta = (...parts) => parts.filter(Boolean).map((x) => (hasArabic(x) ? `<bdi>${esc(x)}</bdi>` : `<bdi dir="ltr">${esc(x)}</bdi>`)).join(' · ');
 const phone = (p) => (p ? `<div><a href="tel:${esc(p.replace(/\s+/g, ''))}">${ltr(p)}</a></div>` : '');
 /** Whole number from user input, accepting Arabic-Indic digits. NaN when not a whole number. */
 const toInt = (s) => { const n = MaaImport.parseNumber(String(s ?? '').trim()); return Number.isInteger(n) ? n : NaN; };
@@ -164,14 +187,14 @@ function logout() {
 // ---------------------------------------------------------------- routing
 
 const NAV = {
-  pharmacy: [['#new', 'New order', 'box'], ['#orders', 'Purchases', 'list'], ['#shop-orders', 'Customer orders', 'bag'], ['#shelf', 'My shelf', 'store']],
-  supplier: [['#incoming', 'Orders', 'list'], ['#products', 'Products', 'box'], ['#import', 'Update products', 'upload'], ['#settings', 'Payment & API', 'card']],
+  pharmacy: [['#today', 'Today', 'sun'], ['#new', 'New order', 'box'], ['#orders', 'Purchases', 'list'], ['#shop-orders', 'Customer orders', 'bag'], ['#shelf', 'My shelf', 'store']],
+  supplier: [['#today', 'Today', 'sun'], ['#incoming', 'Orders', 'list'], ['#products', 'Products', 'box'], ['#import', 'Update products', 'upload'], ['#settings', 'Payment & API', 'card']],
   driver: [['#jobs', 'Available jobs', 'truck'], ['#my-deliveries', 'My deliveries', 'list']],
   admin: [['#admin', 'Verification', 'shield'], ['#orders', 'All orders', 'list']],
   customer: [['#home', 'Home', 'home'], ['#search', 'Search', 'search'], ['#my-orders', 'My orders', 'bag'], ['#account', 'Account', 'user']],
   guest: [['#home', 'Home', 'home'], ['#search', 'Search', 'search'], ['#login', 'Sign in', 'user']],
 };
-const HOME = { pharmacy: '#new', supplier: '#incoming', driver: '#jobs', admin: '#admin', customer: '#home' };
+const HOME = { pharmacy: '#today', supplier: '#today', driver: '#jobs', admin: '#admin', customer: '#home' };
 const ACTIVE_NAV = { shop: '#new', checkout: '#new', order: null, medicine: '#search', pharmacy: '#home', cart: '#home', track: '#my-orders', sorder: '#shop-orders', register: '#login' };
 /** Pages anyone can open without an account: the storefront. */
 const PUBLIC_ROUTES = ['home', 'search', 'medicine', 'pharmacy', 'cart', 'login', 'register', 'business'];
@@ -199,8 +222,13 @@ async function render() {
   const m = h.match(/^(order|shop|checkout|sorder|track|pharmacy)-(\d+)$/);
   let [route, param] = m ? [m[1], m[2]] : [h, undefined];
 
-  const langBtn = `<button class="link" id="lang">${I18N.lang === 'ar' ? 'English' : 'العربية'}</button>`;
-  const bindLang = () => { $('#lang').onclick = () => { I18N.setLang(I18N.lang === 'ar' ? 'en' : 'ar'); render(); }; };
+  const large = document.documentElement.dataset.text === 'large';
+  const langBtn = `<button class="icon-btn" id="textSize" aria-pressed="${large}" title="${t('Larger text')}" aria-label="${t('Larger text')}">${ICON.text}</button>
+    <button class="lang-btn" id="lang" lang="${I18N.lang === 'ar' ? 'en' : 'ar'}">${I18N.lang === 'ar' ? 'English' : 'العربية'}</button>`;
+  const bindLang = () => {
+    $('#lang').onclick = () => { I18N.setLang(I18N.lang === 'ar' ? 'en' : 'ar'); render(); };
+    $('#textSize').onclick = () => { setTextSize(!large); render(); };
+  };
   const cartBtn = () => {
     const n = cartCount();
     return `<a class="cart-btn" href="#cart" aria-label="${t('Cart')}">${ICON.bag}${n ? `<span class="count">${n}</span>` : ''}</a>`;
@@ -213,7 +241,7 @@ async function render() {
     if (SHARED) { drawChrome(null, route); $('#who').innerHTML = langBtn; bindLang(); return state.sharedProblem ? renderSharedProblem(view) : renderRegister(view); }
     if (!PUBLIC_ROUTES.includes(route)) route = 'home';
     drawChrome('guest', route);
-    $('#who').innerHTML = `${langBtn}${route === 'login' || route === 'register' ? '' : `<a class="btn small-btn" href="#login">${t('Sign in')}</a>`}${cartBtn()}`;
+    $('#who').innerHTML = `${langBtn}${route === 'login' || route === 'register' ? '' : `<a class="btn small-btn hide-phone" href="#login">${t('Sign in')}</a>`}${cartBtn()}`;
     bindLang();
   } else {
     if (u.role === 'customer' && route === 'login') route = 'home';
@@ -230,7 +258,7 @@ async function render() {
     login: renderLogin, register: renderRegister, business: renderLogin,
     track: renderTrack, 'my-orders': renderMyOrders, account: renderAccount,
     // business
-    new: renderChooseSupplier, shop: renderShop, checkout: renderCheckout,
+    today: renderToday, new: renderChooseSupplier, shop: renderShop, checkout: renderCheckout,
     orders: renderOrders, order: renderOrderDetail, incoming: renderOrders, 'my-deliveries': renderOrders,
     products: renderProducts, import: renderImport, settings: renderSettings,
     jobs: renderJobs, admin: renderAdmin, 'shop-orders': renderShopOrders, sorder: renderRetailOrder, shelf: renderShelf,
@@ -244,7 +272,7 @@ async function render() {
   // Each render builds a fresh page and only the newest one is shown, so a slow
   // earlier render can never overwrite the page the person has since moved to.
   const page = `${route}-${param ?? ''}`;
-  if (render.page !== page) view.innerHTML = `<p class="muted">${t('Loading…')}</p>`;
+  if (render.page !== page) view.innerHTML = `<div class="skeleton" aria-busy="true" aria-label="${t('Loading…')}"><i class="h"></i><i></i><i class="b"></i><i class="b"></i></div>`;
   render.page = page;
   const next = document.createElement('main');
   next.id = 'view';
@@ -322,14 +350,15 @@ function renderRegister(view) {
       <h1>${t(SHARED ? 'Welcome to Maa' : 'Create an account')}</h1>
       ${SHARED ? `<p class="callout small">${t('Create your account once. It is linked to the Claude account you are signed in with, so there is no password to remember.')}</p>` : ''}
       <form id="f" class="stack">
-        <label>${t('I am a')}
-          <select name="role" id="role">
-            <option value="customer">${t('Customer (buying medicine for myself or my family)')}</option>
-            <option value="pharmacy">${t('Pharmacy (buyer)')}</option>
-            <option value="supplier">${t('Pharmaceutical company / distributor (seller)')}</option>
-            <option value="driver">${t('Delivery driver')}</option>
-          </select>
-        </label>
+        <fieldset class="role-pick" id="role">
+          <legend>${t('I am a')}</legend>
+          ${[['customer', 'user', 'Customer', 'Buying medicine for myself or my family'],
+             ['pharmacy', 'store', 'Pharmacy', 'Buying stock and selling to customers'],
+             ['supplier', 'box', 'Medicine company', 'Selling to pharmacies'],
+             ['driver', 'truck', 'Delivery driver', 'Delivering orders']].map(([v, ic, l, d]) => `
+            <label class="role-card"><input type="radio" name="role" value="${v}">
+              <span class="ic">${ICON[ic]}</span><span><strong>${t(l)}</strong><span class="small muted">${t(d)}</span></span></label>`).join('')}
+        </fieldset>
         <label>${t('Your name')}<input name="name" autocomplete="name" required></label>
         <label>${t('Phone')}<input name="phone" type="tel" dir="ltr" autocomplete="tel" placeholder="+218 9x xxx xxxx" required></label>
         <label>${t('Email')}<input name="email" type="email" dir="ltr" autocomplete="email" required></label>
@@ -352,14 +381,14 @@ function renderRegister(view) {
     </div>`;
   const f = $('#f', view);
   const sync = () => {
-    const role = $('#role', view).value;
+    const role = $('input[name=role]:checked', view).value;
     const org = role === 'pharmacy' || role === 'supplier';
     $('#org', view).hidden = !org;
     $('#cust', view).hidden = role !== 'customer';
     $('#veh', view).hidden = role !== 'driver';
     $$('input[name=org_name], input[name=license_no], input[name=org_address]', view).forEach((i) => { i.required = org; });
   };
-  $('#role', view).value = role0;
+  $(`input[name=role][value="${role0}"]`, view).checked = true;
   $('#role', view).onchange = sync;
   sync();
   f.onsubmit = action(async (ev) => {
@@ -474,9 +503,9 @@ async function renderShop(view, sid) {
         <div class="prow" data-pid="${p.id}" data-search="${esc([p.name, p.generic_name, p.sku, p.barcode].join(' ').toLowerCase())}" data-cat="${esc(p.category || '')}">
           ${thumb(p)}
           <div class="pinfo">
-            <div><strong>${nm(p.name)}</strong> <span class="muted">${esc(p.strength || '')}</span>
+            <div><strong>${medName(p)}</strong>
               ${p.cold_chain ? `<span class="tag cold">${t('Cold chain')}</span>` : ''}</div>
-            <div class="small muted">${esc([p.generic_name, p.form, p.pack_size].filter(Boolean).join(' · '))}</div>
+            <div class="small muted">${medMeta(p.generic_name, p.form, p.pack_size)}</div>
             <div class="small"><span class="price">${money(p.price)}</span>
               <span class="muted">· ${p.stock > 0 ? t('{n} in stock', { n: p.stock }) : t('Out of stock')} · ${t('min {n}', { n: p.min_order_qty })}</span></div>
             <div class="small err" data-err></div>
@@ -644,7 +673,7 @@ async function openPhotoOrder(s, file, shop) {
         return `<label class="found ${m.confidence}">
           <input type="checkbox" data-pick="${p.id}" ${m.confidence === 'low' ? '' : 'checked'}>
           ${thumb(p, 'sm')}
-          <span class="pinfo"><strong>${nm(p.name)}</strong> <span class="small muted">${esc([p.strength, p.pack_size].filter(Boolean).join(' · '))}</span>
+          <span class="pinfo"><strong>${medName(p)}</strong> <span class="small muted">${medMeta(p.pack_size)}</span>
             ${m.confidence !== 'high' ? `<span class="small warn-text">${t('Check this: read as “{seen}”', { seen: esc(m.name_seen) })}</span>` : ''}</span>
           <input class="qty-in" data-pq="${p.id}" inputmode="numeric" value="${q}" aria-label="${t('Quantity')}">
         </label>`;
@@ -815,6 +844,9 @@ const ICON = {
   shield: svg('<path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>'),
   pill: svg('<rect x="3.5" y="8.5" width="17" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="m9.6 8.6 4.8 6.8"/>'),
   check: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+  sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'),
+  alert: svg('<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.1"/>'),
+  text: svg('<path d="M3.5 18 8 6l4.5 12M5.2 13.5h5.6"/><path d="M14 18l3.2-8.5L20.5 18M15.1 15.3h4.3"/>'),
   clock: svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
   pin: svg('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>'),
   rx: svg('<path d="M6 20V4.5h5.5a3.7 3.7 0 0 1 0 7.4H6M10.5 12l7 8M17.5 13.5l-4 5"/>'),
@@ -863,7 +895,7 @@ async function renderCheckout(view, sid) {
           <div class="row spread"><h2>${esc(s.name)}</h2><a href="#shop-${sid}" class="small">${t('Edit items')}</a></div>
           <div class="table-wrap"><table>
             <tr><th>${t('Product')}</th><th>${t('Qty')}</th><th>${t('Total')}</th></tr>
-            ${lines.map((l) => `<tr><td><div class="with-thumb">${thumb(l.p, 'sm')}<div>${nm(l.p.name)} <span class="small muted">${esc([l.p.strength, l.p.pack_size].filter(Boolean).join(' · '))}</span>
+            ${lines.map((l) => `<tr><td><div class="with-thumb">${thumb(l.p, 'sm')}<div>${medName(l.p)} <span class="small muted">${medMeta(l.p.pack_size)}</span>
               <div class="small muted">${money(l.p.price)}</div></div></div></td><td>${l.q}</td><td>${money(l.p.price * l.q)}</td></tr>`).join('')}
           </table></div>
           <div class="totals">
@@ -921,7 +953,7 @@ async function renderCheckout(view, sid) {
 // ---------------------------------------------------------------- order lists
 
 const ORDER_TABS = {
-  pharmacy: [['Active', 'placed,accepted,ready_for_pickup,assigned,picked_up'], ['Delivered', 'delivered'], ['Closed', 'rejected,cancelled'], ['All', '']],
+  pharmacy: [['Active', 'placed,accepted,ready_for_pickup,assigned,picked_up'], ['Delivered orders', 'delivered'], ['Closed', 'rejected,cancelled'], ['All', '']],
   supplier: [['New', 'placed'], ['To pack', 'accepted'], ['Awaiting driver', 'ready_for_pickup'], ['In transit', 'assigned,picked_up'], ['Done', 'delivered,rejected,cancelled'], ['All', '']],
   driver: [['Current', 'assigned,picked_up'], ['Completed', 'delivered'], ['All', '']],
   admin: [['Active', 'placed,accepted,ready_for_pickup,assigned,picked_up'], ['All', '']],
@@ -1040,9 +1072,8 @@ async function renderOrderDetail(view, id) {
   if (role === 'supplier') {
     if (o.status === 'placed') actions.push(`<button class="primary" data-act="accept">${t('Accept order and payment terms')}</button>`, `<button class="danger" data-act="reject">${t('Reject')}</button>`);
     if (o.status === 'accepted') {
-      actions.push(owedNow > 0
-        ? `<button class="primary" disabled>${t('Packed · ready for pickup')}</button><span class="small warn-text">${t('Record the upfront payment below first')}</span>`
-        : `<button class="primary" data-act="ready">${t('Packed · ready for pickup')}</button>`);
+      if (owedNow <= 0) actions.push(`<button class="primary" data-act="ready">${t('Packed · ready for pickup')}</button>`);
+      else actions.push(`<button class="primary" id="toPay" type="button">${t('Record payment')}</button>`);
     }
     if (['accepted', 'ready_for_pickup'].includes(o.status)) actions.push(`<button class="danger" data-act="cancel">${t('Cancel order')}</button>`);
   }
@@ -1058,10 +1089,6 @@ async function renderOrderDetail(view, id) {
         </form>`);
     }
   }
-  const nextHint = {
-    pharmacy: { placed: 'The company is reviewing your order.', accepted: owedNow > 0 ? 'Waiting for the company to confirm your payment.' : 'The company is packing your order.', ready_for_pickup: 'Waiting for a driver to collect it.' },
-    supplier: { placed: 'Check the items and payment terms, then accept or reject.' },
-  }[role]?.[o.status];
   const showCode = role === 'pharmacy' && ['assigned', 'picked_up'].includes(o.status) && o.delivery_code;
 
   view.innerHTML = `
@@ -1069,14 +1096,13 @@ async function renderOrderDetail(view, id) {
     <div class="row spread"><h1>${t('Order #{id}', { id: o.id })}</h1>${statusPill(o.status)}</div>
     ${progressBar(o)}
     <div class="stack">
-      ${nextHint ? `<div class="callout small">${t(nextHint)}</div>` : ''}
+      ${nextCard(b2bNext(o, role), actions.join(''))}
       ${showCode ? `
         <div class="callout stack">
           <div><strong>${t('Your delivery code')}</strong> · ${t('give this to the driver when the goods arrive')}</div>
           <div class="code" dir="ltr">${esc(o.delivery_code)}</div>
         </div>` : ''}
       ${role === 'driver' && o.collect_on_delivery ? `<div class="callout"><strong>${t('Collect {amount} in cash from the pharmacy', { amount: money(o.collect_on_delivery) })}</strong></div>` : ''}
-      ${actions.length ? `<div class="card row actions">${actions.join('')}</div>` : ''}
       ${role !== 'driver' ? paymentPanel(o, role) : ''}
       <div class="grid">
         <div class="card stack small">
@@ -1099,11 +1125,11 @@ async function renderOrderDetail(view, id) {
       </div>
       <div class="card table-wrap">
         <h2>${t('Items')}</h2>
-        <table>
+        <table class="stack-table">
           <tr><th>${t('Product')}</th><th>${t('Unit')}</th><th>${t('Qty')}</th><th>${t('Total')}</th></tr>
-          ${o.items.map((i) => `<tr><td><div class="with-thumb">${thumb(i, 'sm')}<span>${esc(i.name)}</span></div></td><td>${money(i.unit_price)}</td><td>${i.qty}</td><td>${money(i.line_total)}</td></tr>`).join('')}
-          <tr><td colspan="3" class="muted">${t('Delivery')}</td><td>${money(o.delivery_fee)}</td></tr>
-          <tr><td colspan="3"><strong>${t('Total')}</strong></td><td><strong>${money(o.total)}</strong></td></tr>
+          ${o.items.map((i) => `<tr><td><div class="with-thumb">${thumb(i, 'sm')}${lineName(i.name)}</div></td><td data-label="${t('Unit')}">${money(i.unit_price)}</td><td data-label="${t('Qty')}">${i.qty}</td><td data-label="${t('Total')}">${money(i.line_total)}</td></tr>`).join('')}
+          <tr class="sum"><td colspan="3" class="muted">${t('Delivery')}</td><td>${money(o.delivery_fee)}</td></tr>
+          <tr class="sum"><td colspan="3"><strong>${t('Total')}</strong></td><td><strong>${money(o.total)}</strong></td></tr>
         </table>
         ${o.notes ? `<p class="small"><strong>${t('Notes:')}</strong> ${esc(o.notes)}</p>` : ''}
       </div>
@@ -1129,7 +1155,7 @@ async function renderOrderDetail(view, id) {
     if (act !== 'reject' && act !== 'cancel') { b.onclick = action(() => send(act)); return; }
     // Reject/cancel ask for a reason in the page itself (browser pop-ups are not reliable everywhere).
     b.onclick = () => {
-      const bar = b.closest('.card');
+      const bar = b.closest('.next-actions');
       const required = act === 'reject';
       bar.innerHTML = `
         <form id="reasonForm" class="stack" style="width:100%">
@@ -1158,6 +1184,7 @@ async function renderOrderDetail(view, id) {
       render();
     });
   }
+  $('#toPay', view)?.addEventListener('click', () => { $('#payForm', view)?.scrollIntoView({ block: 'center', behavior: 'smooth' }); $('#payAmount', view)?.focus({ preventScroll: true }); });
   const pf = $('#payForm', view);
   if (pf) {
     pf.onsubmit = action(async (ev) => {
@@ -1237,7 +1264,7 @@ async function renderProducts(view) {
         <tr><th>${t('Product')}</th><th>${t('SKU')}</th><th>${t('Price')}</th><th>${t('Stock')}</th><th>${t('Min')}</th><th>${t('Status')}</th><th></th></tr>
         ${products.map((p) => `
           <tr data-search="${esc([p.name, p.generic_name, p.sku].join(' ').toLowerCase())}">
-            <td><div class="with-thumb">${thumb(p, 'sm')}<div><strong>${nm(p.name)}</strong> <span class="small muted">${esc([p.strength, p.form, p.pack_size].filter(Boolean).join(' · '))}</span>
+            <td><div class="with-thumb">${thumb(p, 'sm')}<div><strong>${medName(p)}</strong> <span class="small muted">${medMeta(p.form, p.pack_size)}</span>
               ${p.cold_chain ? ` <span class="tag cold">${t('Cold')}</span>` : ''}</div></div></td>
             <td class="small">${ltr(p.sku)}${p.barcode ? `<div class="muted">${ltr(p.barcode)}</div>` : ''}</td>
             <td>${money(p.price)}</td>
